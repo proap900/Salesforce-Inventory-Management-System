@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Display_an_error_if_sp_is_less_than_cp</fullName>
+    <active>true</active>
+    <errorConditionFormula>Cost_Price__c  &gt;=  Selling_Price__c</errorConditionFormula>
+    <errorDisplayField>Selling_Price__c</errorDisplayField>
+    <errorMessage>Selling Price should be greater than Cost Price.</errorMessage>
+</ValidationRule>

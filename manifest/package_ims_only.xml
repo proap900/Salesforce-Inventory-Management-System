@@ -1,0 +1,90 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Package xmlns="http://soap.sforce.com/2006/04/metadata">
+    <!-- IMS Custom Objects -->
+    <types>
+        <members>Inventory__c</members>
+        <members>Invoice__c</members>
+        <members>Order__c</members>
+        <members>Order_Line__c</members>
+        <members>Order_Line_Item__c</members>
+        <members>PO_Line__c</members>
+        <members>Product__c</members>
+        <members>Purchase_Order__c</members>
+        <members>Stock_Transaction__c</members>
+        <members>Stock_Transaction_Request__c</members>
+        <members>Supplier__c</members>
+        <members>Warehouse__c</members>
+        <name>CustomObject</name>
+    </types>
+    
+    <!-- IMS Apex Classes -->
+    <types>
+        <members>StockTransactionRequestTriggerHandler</members>
+        <members>StockTransactionTriggerHandler</members>
+        <members>OrderLineItemTriggerHandler</members>
+        <members>ProductTriggerHandler</members>
+        <name>ApexClass</name>
+    </types>
+    
+    <!-- IMS Apex Triggers -->
+    <types>
+        <members>Stock_Transaction_Request_Trigger</members>
+        <members>Stock_Transaction_Trigger</members>
+        <members>Order_Line_Item_Trigger</members>
+        <members>Product_Trigger</members>
+        <name>ApexTrigger</name>
+    </types>
+    
+    <!-- IMS Flows -->
+    <types>
+        <members>Invoice_Auto_Generate</members>
+        <members>Stock_Transaction_Handler</members>
+        <members>Low_Stock_Alert</members>
+        <members>Order_Stock_Reservation</members>
+        <members>Daily_Stock_Report</members>
+        <members>Auto_Create_PO</members>
+        <members>Record_Stock_Transaction</members>
+        <name>Flow</name>
+    </types>
+    
+    <!-- IMS Permission Sets -->
+    <types>
+        <members>IMS_Staff</members>
+        <members>IMS_Inv_Manager</members>
+        <members>IMS_Procurement</members>
+        <members>IMS_Sales</members>
+        <name>PermissionSet</name>
+    </types>
+    
+    <!-- IMS Validation Rules -->
+    <types>
+        <members>Inventory__c.Quantity_must_not_be_null_or_negative</members>
+        <members>Inventory__c.Reserved_qty_less_or_equal_to_quantity</members>
+        <members>Stock_Transaction_Request__c.quantity_must_be_positive</members>
+        <members>Stock_Transaction_Request__c.out_reason_required_for_out</members>
+        <members>Stock_Transaction_Request__c.source_required_for_in</members>
+        <members>Stock_Transaction_Request__c.approver_details_required_on_approval</members>
+        <members>Stock_Transaction_Request__c.request_cannot_use_purchase_order_source</members>
+        <name>ValidationRule</name>
+    </types>
+    
+    <!-- IMS Layouts (custom layouts for IMS objects only) -->
+    <types>
+        <members>Inventory__c-Inventory Layout</members>
+        <members>Stock_Transaction__c-Stock Transaction Layout</members>
+        <members>Stock_Transaction_Request__c-Stock Transaction Request Layout</members>
+        <members>Product__c-Product Layout</members>
+        <members>Warehouse__c-Warehouse Layout</members>
+        <members>Order__c-Order Layout</members>
+        <members>Purchase_Order__c-Purchase Order Layout</members>
+        <name>Layout</name>
+    </types>
+    
+    <!-- IMS Approval Processes -->
+    <types>
+        <members>Stock_Transaction_Request__c.Stock_Request_Approval</members>
+        <name>ApprovalProcess</name>
+    </types>
+    
+    <version>66.0</version>
+</Package>

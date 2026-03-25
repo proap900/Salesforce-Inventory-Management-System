@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Is_Fully_Received__c</fullName>
+    <formula>AND(
+    NOT(ISBLANK(Quantity__c)),
+    NOT(ISBLANK(Received_Qty__c)),
+    Received_Qty__c &gt;= Quantity__c
+)</formula>
+    <label>Is Fully Received</label>
+    <trackTrending>false</trackTrending>
+    <type>Checkbox</type>
+</CustomField>

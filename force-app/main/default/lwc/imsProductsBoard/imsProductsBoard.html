@@ -1,0 +1,74 @@
+<template>
+    <section class="board-wrap">
+        <div class="board-header">
+            <div>
+                <h1 class="title">Product Catalog</h1>
+                <p class="subtitle">Visual product grid with rich details and smart image rendering.</p>
+            </div>
+            <div class="header-actions">
+                <span class="count-pill">{productCountLabel}</span>
+                <lightning-button
+                    variant="brand"
+                    label="New Product"
+                    title="Create new product"
+                    onclick={handleNewProduct}
+                ></lightning-button>
+            </div>
+        </div>
+
+        <div class="toolbar">
+            <lightning-input
+                type="search"
+                label="Search products"
+                placeholder="Search by name, SKU, category"
+                onchange={handleSearch}
+            ></lightning-input>
+            <div class="button-row">
+                <button class={allButtonClass} onclick={showAll}>All</button>
+                <button class={activeButtonClass} onclick={showActive}>Active</button>
+                <button class={inactiveButtonClass} onclick={showInactive}>Inactive</button>
+            </div>
+        </div>
+
+        <template if:true={hasProducts}>
+            <div class="grid">
+                <template for:each={visibleProducts} for:item="product">
+                    <article key={product.id} class={product.cardClass}>
+                        <div class="image-wrap">
+                            <img src={product.imageUrl} alt={product.name} />
+                        </div>
+                        <div class="card-body">
+                            <div class="card-top">
+                                <h3>{product.name}</h3>
+                                <span class="status">{product.statusLabel}</span>
+                            </div>
+                            <p class="meta">SKU: {product.sku}</p>
+                            <p class="meta">Category: {product.category}</p>
+                            <p class="meta">Unit: {product.unitOfMeasure}</p>
+                            <p class="desc">{product.description}</p>
+                            <div class="price-row">
+                                <div>
+                                    <label>Selling</label>
+                                    <div>{product.sellingPrice}</div>
+                                </div>
+                                <div>
+                                    <label>Cost</label>
+                                    <div>{product.costPrice}</div>
+                                </div>
+                            </div>
+                            <div class="card-actions">
+                                <button class="slds-button slds-button_neutral" data-id={product.id} onclick={handleViewProduct}>View</button>
+                                <button class="slds-button slds-button_neutral" data-id={product.id} onclick={handleEditProduct}>Edit</button>
+                                <button class="slds-button slds-button_destructive" data-id={product.id} onclick={handleDeleteProduct}>Delete</button>
+                            </div>
+                        </div>
+                    </article>
+                </template>
+            </div>
+        </template>
+
+        <template if:false={hasProducts}>
+            <div class="empty">No products match the selected filters.</div>
+        </template>
+    </section>
+</template>

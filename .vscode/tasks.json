@@ -1,0 +1,260 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "deploy-product-grid-tab",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_product_grid.xml",
+				"--wait",
+				"80"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-standard-product-tab-customization",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_product_standard_tab.xml",
+				"--wait",
+				"80"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-standard-product-tab-safe",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_product_standard_tab_safe.xml",
+				"--wait",
+				"80"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-sku-validation-fix",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_sku_fix.xml",
+				"--wait",
+				"60"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-margin-formula-fix",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_margin_fix.xml",
+				"--wait",
+				"60"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-procurement-hub",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_hub.xml",
+				"--wait",
+				"80"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-procurement-hub-enhancements",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_hub_enhance.xml",
+				"--wait",
+				"80"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-procurement-process-fix",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_process_fix.xml",
+				"--wait",
+				"100"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "redeploy-procurement-process-fix",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_process_fix.xml",
+				"--wait",
+				"100"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "redeploy-procurement-process-fix-v2",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_process_fix.xml",
+				"--wait",
+				"100"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "redeploy-procurement-process-fix-v3",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_process_fix.xml",
+				"--wait",
+				"100"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "redeploy-procurement-process-fix-v4",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_process_fix.xml",
+				"--wait",
+				"100"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "verify-procurement-process-fix-final",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_process_fix.xml",
+				"--wait",
+				"60"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-po-new-override-fix",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_po_new_override_fix.xml",
+				"--wait",
+				"60"
+			],
+			"isBackground": false
+		},
+		{
+			"label": "deploy-procurement-edit-fix",
+			"type": "shell",
+			"command": "sf",
+			"args": [
+				"project",
+				"deploy",
+				"start",
+				"--target-org",
+				"imsorg",
+				"--manifest",
+				"manifest/package_procurement_edit_fix.xml",
+				"--wait",
+				"80"
+			],
+			"isBackground": false
+		}
+	]
+}

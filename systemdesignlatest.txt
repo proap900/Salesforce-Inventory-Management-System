@@ -1,0 +1,1499 @@
+================================================================================
+  INVENTORY MANAGEMENT SYSTEM (IMS) — SALESFORCE DEVELOPER EDITION
+  Complete System Design Document & Project Report
+  Version: 3.0 | Date: 2026-03-12
+  Platform: Salesforce Developer Edition (Free Tier)
+  Methodology: Waterfall SDLC with iterative prototyping
+================================================================================
+
+TABLE OF CONTENTS
+─────────────────
+  1. Introduction
+  2. Scope
+  3. System Development Life Cycle (SDLC)
+  4. IMS Lifecycle (Inventory Management Lifecycle)
+  5. Practicality Analysis & Feasibility Assessment
+  6. Actors & Stakeholders
+  7. Functional & Non-Functional Requirements
+  8. Use Cases (UML2 — see usecase_diagram.png)
+  9. Data Model / ERD (Custom & Standard Objects)
+  10. Data Flow Diagram (UML2 — see dataflow_diagram.png)
+  11. System Architecture & Modules
+  12. Automation, Flows & Apex Design
+  13. Integration / API Design
+  14. Security Architecture
+  15. Error Handling & Exception Strategy
+  16. Testing Strategy
+  17. Deployment Strategy
+  18. Software Engineering Principles
+  19. 9-Day Project Timeline (45 hrs total)
+  20. Risk Register & Mitigation
+  21. Appendix — Naming Conventions & Standards
+
+
+================================================================================
+1. INTRODUCTION
+================================================================================
+
+1.1 PURPOSE
+───────────
+  This document serves as the comprehensive System Design Document and Project
+  Report for the Inventory Management System (IMS), a cloud-based application
+  built entirely on the Salesforce Developer Edition platform. It details the
+  complete architecture — from requirements to deployment — following industry-
+  standard software engineering principles and the SDLC methodology.
+
+1.2 WHAT IS AN INVENTORY MANAGEMENT SYSTEM?
+───────────────────────────────────────────
+  An Inventory Management System (IMS) is a technology solution that tracks
+  goods throughout the entire supply chain — from procurement to warehousing
+  to order fulfillment. It provides real-time visibility into stock levels,
+  automates reordering, prevents stockouts and overstocking, and generates
+  actionable reports for business decision-making.
+
+  Core functions of any IMS:
+  • Product Catalog Management — maintain SKUs(stock keeping unit: a unique alphanumeric code a retailer assign to each of its product),
+	 pricing, categories
+  • Warehouse & Location Tracking — manage physical storage locations
+  • Stock Level Monitoring — real-time quantity per product per warehouse
+  • Inbound Processing — receiving goods from suppliers (Stock IN)
+  • Outbound Processing — dispatching goods for orders (Stock OUT)
+  • Transfer Management — moving stock between warehouses
+  • Procurement — purchase order lifecycle with supplier management
+  • Order Fulfillment — reserving and allocating inventory for orders
+  • Alerting — automatic low-stock notifications and reorder triggers
+  • Reporting & Analytics — dashboards, KPIs, trend analysis
+  • Audit Trail — complete history of every inventory movement
+
+1.3 WHY SALESFORCE FOR IMS?
+───────────────────────────
+  Salesforce provides a rapid application development (RAD) platform that
+  eliminates the need for traditional infrastructure provisioning, database
+  administration, and front-end framework setup. Key reasons for choosing
+  Salesforce:
+
+  • NO-CODE / LOW-CODE: 70-80% of the IMS can be built declaratively
+    using Custom Objects, Flows, Validation Rules, and Formulas — reducing
+    development time from months to days.
+  • BUILT-IN SECURITY: Enterprise-grade authentication, role-based access,
+    field-level security, and audit logging are native to the platform.
+  • MOBILE-READY: The Salesforce Mobile App provides immediate access for
+    warehouse staff without building a separate mobile application.
+  • SCALABLE & RELIABLE: 99.9% uptime SLA, automatic backups, and global
+    data center infrastructure.
+  • EXTENSIBLE: Apex (Java-like language) and Lightning Web Components
+    (LWC) allow custom business logic and UI when declarative tools are
+    insufficient.
+  • INTEGRATION-READY: Native REST/SOAP APIs and Platform Events enable
+    integration with ERP, e-commerce, and shipping systems.
+
+1.4 ABOUT SALESFORCE DEVELOPER EDITION
+──────────────────────────────────────
+  The Salesforce Developer Edition is a FREE, fully functional Salesforce
+  org designed for development, testing, and learning. This project is
+  built entirely within this edition.
+
+  DEVELOPER EDITION SPECIFICATIONS:
+  ┌─────────────────────────┬──────────────────────────────────────────────┐
+  │ Feature                 │ Developer Edition Limit                      │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Cost                    │ FREE (sign up at developer.salesforce.com)   │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Data Storage            │ 5 MB (approx. 10,000 records)                │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ File Storage            │ 20 MB                                        │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Custom Objects          │ Up to 400 (more than sufficient for IMS)     │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Custom Fields per Object│ Up to 500                                    │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Apex Code               │ Full Apex support (triggers, classes, tests) │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Flows                   │ Full Flow Builder (Record-Triggered,         │
+  │                         │ Screen, Scheduled, Auto-Launched)            │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Lightning Web Components│ Full LWC development support                 │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ REST / SOAP APIs        │ Fully available                              │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Reports & Dashboards    │ Full support                                 │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Approval Processes      │ Fully available                              │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Platform Events         │ Available (daily limit: 10,000 events)       │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Users                   │ 2 full licenses (Admin + 1 test user)        │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Sandboxes               │ NONE — develop directly in the org           │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ API Calls / 24 hrs      │ 15,000                                       │
+  ├─────────────────────────┼──────────────────────────────────────────────┤
+  │ Email Sends / Day       │ 15 single emails                             │
+  └─────────────────────────┴──────────────────────────────────────────────┘
+
+  DEVELOPER EDITION CONSTRAINTS & DESIGN ADAPTATIONS:
+  ┌─────────────────────────────┬──────────────────────────────────────────┐
+  │ Constraint                  │ Adaptation for this IMS                  │
+  ├─────────────────────────────┼──────────────────────────────────────────┤
+  │ 5 MB data storage           │ Use minimal seed data (10 products,     │
+  │                             │ 3 warehouses, ~100 stock txns). Archive │
+  │                             │ old records. Designed for demo/POC       │
+  │                             │ scale, not production volumes.           │
+  ├─────────────────────────────┼──────────────────────────────────────────┤
+  │ 2 user licenses             │ One Admin user performs all roles during │
+  │                             │ development. Use Permission Sets to      │
+  │                             │ simulate role-based access. Test multi-  │
+  │                             │ user flows via runAs() in Apex tests.    │
+  ├─────────────────────────────┼──────────────────────────────────────────┤
+  │ No Sandboxes                │ Develop directly in the Dev Edition org. │
+  │                             │ Use VS Code + Salesforce CLI (sf) with   │
+  │                             │ source tracking for version control.     │
+  │                             │ Local Git repo serves as backup.         │
+  ├─────────────────────────────┼──────────────────────────────────────────┤
+  │ 15 emails/day               │ Low stock alerts: use in-app             │
+  │                             │ notifications (Bell icon) + Tasks as     │
+  │                             │ primary alert. Email as secondary.       │
+  ├─────────────────────────────┼──────────────────────────────────────────┤
+  │ No Experience Cloud portal  │ Customer portal deferred to Phase 2.    │
+  │                             │ Internal users handle all orders.        │
+  ├─────────────────────────────┼──────────────────────────────────────────┤
+  │ Standard Order object needs │ Use custom Order__c object instead of   │
+  │ Sales Cloud license         │ standard Order (not available in Dev     │
+  │                             │ Edition without Sales Cloud features).   │
+  └─────────────────────────────┴──────────────────────────────────────────┘
+
+1.5 TOOLS & TECHNOLOGIES USED
+─────────────────────────────
+  • Platform:      Salesforce Developer Edition (Lightning Experience)
+  • IDE:           Visual Studio Code + Salesforce Extension Pack
+  • CLI:           Salesforce CLI (sf) — metadata deploy/retrieve
+  • Language:      Apex (server-side), SOQL (queries), JavaScript (LWC)
+  • Declarative:   Flow Builder, Validation Rules, Approval Processes
+  • Version Ctrl:  Git (local repository for source backup)
+  • API Testing:   Postman / Salesforce Workbench / Developer Console
+  • Documentation: This system design document, UML2 diagrams (PNG)
+
+
+================================================================================
+2. SCOPE
+================================================================================
+
+2.1 PROJECT SCOPE (IN-SCOPE — Phase 1)
+──────────────────────────────────────
+  The following functionality will be delivered within the 12-day 
+  project timeline on Salesforce Developer Edition:
+
+  MODULE                    │ SCOPE DETAILS
+  ─────────────────────────────────────────────────────────────────────────
+  Product Management        │ Full CRUD: name, SKU(Stock keeping unit), category, UOM(unit of measurement), pricing,
+                            │ active/inactive status, validation rules.
+
+  Warehouse Management      │ Full CRUD: name, location, manager, capacity.
+                            │ Geolocation for mapping.
+
+  Inventory Tracking        │ Real-time stock per product-warehouse pair.
+                            │ Reorder level, max level, stock status formula.
+                            │ Available quantity (on-hand minus reserved).
+
+  Stock Transactions        │ Record Stock IN / OUT / Transfer / Adjustment.
+                            │ Auto-update inventory quantities via trigger.
+                            │ Complete audit trail with user and timestamp.
+
+  Procurement               │ Supplier management (CRUD).
+                            │ Purchase Order lifecycle (Draft → Approved →
+                            │ Received → Closed) with approval process.
+                            │ PO line items with product, qty, and pricing.
+
+  Order Fulfillment         │ Custom Order__c and Order_Line__c objects.
+                            │ Inventory reservation on order creation.
+                            │ Stock deduction on fulfillment.
+
+  Invoicing                 │ Auto-create invoice when order is fulfilled.
+                            │ Invoice tracking (Draft → Sent → Paid).
+
+  Low Stock Alerts          │ Record-triggered and scheduled notifications.
+                            │ In-app notifications + Task creation.
+                            │ Auto-draft PO when stock is critically low.
+
+  Reports & Dashboards      │ Stock level reports, movement history,
+                            │ supplier performance, dashboard with charts.
+
+  REST API   (!)               │ Expose endpoints for stock check, stock-in,
+                            │ stock-out, and reservation.
+
+  Security                  │ Profiles, Permission Sets, OWD, Role Hierarchy,
+                            │ Sharing Rules, Field-Level Security.
+
+  Automation                │ Record-Triggered Flows, Scheduled Flows,
+                            │ Approval Processes, Apex triggers.
+
+2.2 OUT OF SCOPE (Phase 2 — Future Enhancement)
+───────────────────────────────────────────────
+  • Customer-facing Experience Cloud portal
+  • Barcode / QR-code scanning integration
+  • Multi-currency support
+  • Lot / serial number tracking
+  • Expiry date management with FEFO (First Expired First Out)
+  • Mobile-native app (beyond Salesforce Mobile App)
+  • Integration with specific ERP systems (SAP, Oracle)
+  • Multi-org / multi-tenant architecture
+  • Advanced analytics (Einstein Analytics / Tableau CRM)
+  • Shipping carrier API integration (FedEx, UPS)
+
+2.3 ASSUMPTIONS & CONSTRAINTS
+─────────────────────────────
+  ASSUMPTIONS:
+  • Developer has access to a Salesforce Developer Edition org
+  • Single-currency (USD) is sufficient for Phase 1
+  • English language only
+  • Maximum 3 warehouses and 50 products for demo/POC data
+  • One developer working 5 hours/day for 9 days
+  • All users access via web browser (Lightning Experience)
+
+  CONSTRAINTS:
+  • 5 MB data storage (Developer Edition limit)
+  • 2 user licenses (simulate multiple roles via Permission Sets)
+  • No Sandbox environments (develop directly in org)
+  • 15 outbound emails per day
+  • 15,000 API calls per 24 hours
+  • 10,000 platform events per 24 hours
+
+
+================================================================================
+3. SYSTEM DEVELOPMENT LIFE CYCLE (SDLC)
+================================================================================
+
+  This project follows the WATERFALL SDLC MODEL with elements of iterative
+  prototyping for UI refinement. The Waterfall model is appropriate here
+  because the requirements are well-defined, the scope is fixed, and the
+  timeline is tight (9 days).
+
+3.1 SDLC MODEL: WATERFALL WITH ITERATIVE PROTOTYPING
+─────────────────────────────────────────────────────
+
+  ┌──────────────────────────────────────────────────────────────────────┐
+  │                                                                      │
+  │   ┌─────────────────────┐                                            │
+  │   │ 1. REQUIREMENTS     │  Day 1 (5 hrs)                             │
+  │   │    ANALYSIS         │  Gather, document, and validate             │
+  │   │                     │  functional & non-functional requirements   │
+  │   └────────┬────────────┘                                            │
+  │            │                                                         │
+  │            ▼                                                         │
+  │   ┌─────────────────────┐                                            │
+  │   │ 2. SYSTEM           │  Day 2 (5 hrs)                             │
+  │   │    DESIGN           │  Data model, architecture, UML diagrams,   │
+  │   │                     │  security model, API contracts              │
+  │   └────────┬────────────┘                                            │
+  │            │                                                         │
+  │            ▼                                                         │
+  │   ┌─────────────────────┐                                            │
+  │   │ 3. IMPLEMENTATION   │  Days 3–6 (20 hrs)                         │
+  │   │    (BUILD)          │  Custom objects, Apex, Flows, UI,           │
+  │   │                     │  automation, API, reports                   │
+  │   └────────┬────────────┘                                            │
+  │            │                                                         │
+  │            ▼                                                         │
+  │   ┌─────────────────────┐                                            │
+  │   │ 4. TESTING          │  Days 7–8 (10 hrs)                         │
+  │   │    & QA             │  Unit tests, integration tests, UAT,       │
+  │   │                     │  security testing, bug fixes                │
+  │   └────────┬────────────┘                                            │
+  │            │                                                         │
+  │            ▼                                                         │
+  │   ┌─────────────────────┐                                            │
+  │   │ 5. DEPLOYMENT       │  Day 9 (5 hrs)                             │
+  │   │    & MAINTENANCE    │  Final validation, documentation,           │
+  │   │                     │  handover, training                         │
+  │   └─────────────────────┘                                            │
+  │                                                                      │
+  │   ◄── Iterative feedback loops for UI prototyping during Build ──►   │
+  │                                                                      │
+  └──────────────────────────────────────────────────────────────────────┘
+
+3.2 SDLC PHASE DETAILS
+──────────────────────
+
+  PHASE 1: REQUIREMENTS ANALYSIS (Day 1 — 5 hrs)
+  ───────────────────────────────────────────────
+  • Identify all stakeholders and their roles
+  • Define functional requirements (FR-01 to FR-12)
+  • Define non-functional requirements (NFR-01 to NFR-08)
+  • Document use cases with acceptance criteria
+  • Identify Developer Edition constraints and adaptations
+  • Set up Developer Edition org and development environment
+  • Install VS Code + Salesforce Extension Pack + Salesforce CLI
+  DELIVERABLE: Requirements Specification Document
+
+  PHASE 2: SYSTEM DESIGN (Day 2 — 5 hrs)
+  ──────────────────────────────────────
+  • Design data model (ERD) — all custom objects, fields, relationships
+  • Create UML2 Use Case Diagram
+  • Create UML2 Data Flow Diagram (Level 0 and Level 1)
+  • Design system architecture and module decomposition
+  • Define automation rules (Flows, Triggers, Approval Processes)
+  • Design API contracts (endpoints, request/response payloads)
+  • Design security model (OWD, Role Hierarchy, Permission Sets)
+  • Define error handling strategy
+  DELIVERABLE: System Design Document (this file) + UML diagrams
+
+  PHASE 3: IMPLEMENTATION / BUILD (Days 3–6 — 20 hrs)
+  ───────────────────────────────────────────────────
+  Day 3: Data Layer — Custom Objects, fields, validation rules, formulas
+  Day 4: UI & CRUD — Lightning App, page layouts, list views, Screen Flows
+  Day 5: Automation — Apex classes, triggers, Record-Triggered Flows
+  Day 6: Integration — REST API, Platform Events, Reports & Dashboards
+  DELIVERABLE: Fully functional IMS in Developer Edition org
+
+  PHASE 4: TESTING & QA (Days 7–8 — 10 hrs)
+  ─────────────────────────────────────────
+  • Apex unit tests (75%+ coverage, target 90%)
+  • Flow testing in debug mode
+  • Integration testing (API endpoints via Postman)
+  • User Acceptance Testing (execute all use cases)
+  • Security testing (validate Permission Sets)
+  • Bug fixes and refinements
+  DELIVERABLE: Test results, bug fix log, coverage report
+
+  PHASE 5: DEPLOYMENT & MAINTENANCE (Day 9 — 5 hrs)
+  ─────────────────────────────────────────────────
+  • Final validation in the Developer Edition org
+  • Source backup to Git repository
+  • Write Admin Guide and User Guide
+  • Create demo walkthrough / presentation
+  • Document known limitations and Phase 2 roadmap
+  • Handover to stakeholders
+  DELIVERABLE: Production-ready system, documentation package
+
+  NOTE ON DEVELOPER EDITION DEPLOYMENT:
+  Since Developer Edition has no Sandbox, the development org IS the
+  production environment. Version control via Salesforce CLI + Git
+  provides the safety net. For a real enterprise deployment, metadata
+  would be extracted via package.xml and deployed to a Production org.
+
+3.3 WHY WATERFALL FOR THIS PROJECT?
+───────────────────────────────────
+  ┌────────────────────┬────────────────────────────────────────────────┐
+  │ Reason             │ Explanation                                    │
+  ├────────────────────┼────────────────────────────────────────────────┤
+  │ Fixed Requirements │ IMS requirements are well-understood and       │
+  │                    │ stable — no expected requirement changes.      │
+  ├────────────────────┼────────────────────────────────────────────────┤
+  │ Fixed Timeline     │ 9 days is non-negotiable; Waterfall's linear  │
+  │                    │ flow ensures each phase completes on schedule.│
+  ├────────────────────┼────────────────────────────────────────────────┤
+  │ Single Developer   │ No team coordination overhead that would      │
+  │                    │ benefit from Agile ceremonies (standups,      │
+  │                    │ sprint planning, retrospectives).              │
+  ├────────────────────┼────────────────────────────────────────────────┤
+  │ Clear Deliverables │ Each phase has documented outputs that serve  │
+  │                    │ as entry criteria for the next phase.          │
+  ├────────────────────┼────────────────────────────────────────────────┤
+  │ Documentation      │ Waterfall emphasizes thorough documentation   │
+  │                    │ upfront — ideal for academic/project reports. │
+  └────────────────────┴────────────────────────────────────────────────┘
+
+
+================================================================================
+4. IMS LIFECYCLE (INVENTORY MANAGEMENT LIFECYCLE)
+================================================================================
+
+  The IMS Lifecycle describes the end-to-end flow of inventory through
+  the system — from procurement to consumption. This lifecycle drives
+  the functional design of every module in the system.
+
+4.1 LIFECYCLE STAGES
+────────────────────
+
+  ┌─────────────────────────────────────────────────────────────────────────┐
+  │                                                                         │
+  │  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐          │
+  │  │  PLAN    │───►│ PROCURE  │───►│ RECEIVE  │───►│  STORE   │          │
+  │  │          │    │          │    │          │    │          │          │
+  │  └──────────┘    └──────────┘    └──────────┘    └──────────┘          │
+  │       ▲                                               │                │
+  │       │                                               ▼                │
+  │  ┌──────────┐    ┌──────────┐    ┌──────────┐    ┌──────────┐          │
+  │  │ ANALYZE  │◄───│  AUDIT   │◄───│ FULFILL  │◄───│ ALLOCATE │          │
+  │  │          │    │          │    │          │    │          │          │
+  │  └──────────┘    └──────────┘    └──────────┘    └──────────┘          │
+  │                                                                         │
+  │              CONTINUOUS CYCLE — repeats indefinitely                     │
+  └─────────────────────────────────────────────────────────────────────────┘
+
+4.2 LIFECYCLE STAGE DETAILS
+──────────────────────────
+
+  STAGE 1: PLAN (Demand Forecasting & Reorder Planning)
+  ─────────────────────────────────────────────────────
+  • Analyze historical consumption data from reports & dashboards
+  • Set reorder levels (Reorder_Level__c) per product-warehouse
+  • Set maximum stock levels (Max_Level__c) to prevent overstocking
+  • System auto-generates draft Purchase Orders when stock is low
+  IMS Module: Inventory Tracking, Reports & Dashboards
+  Salesforce: Scheduled Flows, Record-Triggered Flows, Dashboards
+
+  STAGE 2: PROCURE (Purchase Order Creation & Approval)
+  ────────────────────────────────────────────────────
+  • Procurement Manager creates Purchase Order for a supplier
+  • Selects products, quantities, and destination warehouse
+  • Submits PO for approval → Approval Process routes to approver
+  • Approved PO is sent to supplier (email notification)
+  IMS Module: Procurement Management
+  Salesforce: Purchase_Order__c, PO_Line__c, Approval Process
+
+  STAGE 3: RECEIVE (Goods Receipt & Stock IN)
+  ──────────────────────────────────────────
+  • Supplier delivers goods to the designated warehouse
+  • Warehouse Staff records goods receipt (Stock IN transaction)
+  • System verifies received qty against PO line quantities
+  • Inventory automatically updated via Apex trigger
+  • PO status updated to 'Received' (or 'Partially Received')
+  IMS Module: Stock Transactions, Procurement
+  Salesforce: Stock_Transaction__c (Type = IN), Apex Trigger
+
+  STAGE 4: STORE (Warehouse Storage & Monitoring)
+  ──────────────────────────────────────────────
+  • Products are stored in designated warehouse
+  • System tracks real-time quantity, utilization percentage
+  • Stock Status formula field shows: OK / Low / Over
+  • Dashboard displays warehouse utilization heat map
+  IMS Module: Inventory Tracking, Warehouse Management
+  Salesforce: Inventory__c, Warehouse__c, Formula Fields, Dashboards
+
+  STAGE 5: ALLOCATE (Order Reservation)
+  ────────────────────────────────────
+  • Sales team creates customer order
+  • System checks product availability (Available_Qty__c formula)
+  • If sufficient stock: Reserved_Qty__c incremented automatically
+  • If insufficient: order is flagged; back-order process triggered
+  IMS Module: Order Fulfillment
+  Salesforce: Order__c, Order_Line__c, Record-Triggered Flow
+
+  STAGE 6: FULFILL (Pick, Pack, Ship — Stock OUT)
+  ──────────────────────────────────────────────
+  • Warehouse Staff picks and packs items per order
+  • Stock OUT transaction recorded → inventory decremented
+  • Order status updated to 'Fulfilled' (or 'Partially Fulfilled')
+  • Invoice auto-generated upon fulfillment
+  • Reserved_Qty__c decremented after fulfillment
+  IMS Module: Stock Transactions, Order Fulfillment, Invoicing
+  Salesforce: Stock_Transaction__c (Type = OUT), Invoice__c, Flows
+
+  STAGE 7: AUDIT (Physical Count & Reconciliation)
+  ───────────────────────────────────────────────
+  • Periodic physical inventory count performed by Warehouse Staff
+  • Actual count compared against system quantity
+  • Discrepancies recorded as Adjustment transactions
+  • Adjustments require Inventory Manager approval
+  • Last_Count_Date__c updated on Inventory record
+  IMS Module: Stock Transactions (Adjustment), Inventory Tracking
+  Salesforce: Stock_Transaction__c (Type = Adjustment), Approval Process
+
+  STAGE 8: ANALYZE (Reporting & Continuous Improvement)
+  ───────────────────────────────────────────────────
+  • Generate reports: stock levels, movement history, aging inventory
+  • Analyze supplier performance (lead time, accuracy)
+  • Review reorder levels and adjust thresholds
+  • Identify slow-moving or dead stock
+  • Feed insights back into PLAN stage → cycle repeats
+  IMS Module: Reports & Dashboards
+  Salesforce: Report Types, Dashboards, List Views
+
+4.3 IMS LIFECYCLE ↔ SYSTEM MODULE MAPPING
+─────────────────────────────────────────
+  ┌──────────────┬─────────────────────┬───────────────────────────────────┐
+  │ Lifecycle    │ System Module       │ Key Salesforce Component          │
+  │ Stage        │                     │                                   │
+  ├──────────────┼─────────────────────┼───────────────────────────────────┤
+  │ Plan         │ Inventory Tracking  │ Scheduled Flow, Dashboard         │
+  │ Procure      │ Procurement         │ Purchase_Order__c, Approval       │
+  │ Receive      │ Stock Transactions  │ Stock_Transaction__c (IN), Apex   │
+  │ Store        │ Warehouse Mgmt      │ Inventory__c, Formula Fields      │
+  │ Allocate     │ Order Fulfillment   │ Order__c, Record-Triggered Flow   │
+  │ Fulfill      │ Stock Transactions  │ Stock_Transaction__c (OUT), Flow  │
+  │ Audit        │ Stock Transactions  │ Stock_Transaction__c (Adjust)     │
+  │ Analyze      │ Reports & Dashboards│ Report Types, Dashboard           │
+  └──────────────┴─────────────────────┴───────────────────────────────────┘
+
+4.4 LIFECYCLE INTEGRATION WITH SDLC
+───────────────────────────────────
+  The IMS Lifecycle (business process) directly informs the SDLC:
+
+  • Requirements Phase: Each lifecycle stage generates functional reqs
+  • Design Phase: Each stage maps to system modules and data objects
+  • Build Phase: Each stage is implemented as a Salesforce feature
+  • Test Phase: Test cases mirror lifecycle scenarios end-to-end
+  • Deploy Phase: Lifecycle walkthrough is the final demo/validation
+
+================================================================================
+5. PRACTICALITY ANALYSIS & FEASIBILITY ASSESSMENT
+================================================================================
+
+5.1 IS SALESFORCE DEVELOPER EDITION PRACTICAL FOR IMS?
+──────────────────────────────────────────────────────
+  VERDICT: YES — Salesforce Developer Edition is fully capable of building
+  a complete, functional IMS for development, demonstration, and POC purposes.
+
+  STRENGTHS OF DEVELOPER EDITION FOR IMS:
+  • ZERO COST — no license fees, ideal for student/developer projects
+  • Full Apex support — write triggers, classes, REST APIs, batch jobs
+  • Full Flow Builder — Record-Triggered, Screen, Scheduled, Auto-Launched
+  • Custom Objects — up to 400 objects (IMS needs only 8-10)
+  • Reports & Dashboards — full functionality for inventory analytics
+  • Lightning Experience — modern UI with responsive page layouts
+  • API Access — 15,000 REST/SOAP calls per 24 hours
+  • Platform Events — real-time event-driven notifications
+  • Salesforce Mobile App — warehouse staff mobile access included
+
+  DEVELOPER EDITION LIMITATIONS & MITIGATIONS:
+  ┌─────────────────────────────┬──────────────────────────────────────────────┐
+  │ Limitation                  │ Mitigation for IMS                           │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ 5 MB data storage (vs 10GB  │ Use lean seed data (10 products, 3 WHs).    │
+  │ in Enterprise)              │ Delete old stock txns periodically. This is │
+  │                             │ sufficient for demo/POC (~10K records).     │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ 2 user licenses only        │ Admin user performs all roles. Simulate      │
+  │                             │ multi-user with Permission Set switching.   │
+  │                             │ Use System.runAs() in Apex tests.           │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ No Sandboxes                │ Develop in-org directly. Use SF CLI + Git   │
+  │                             │ for source tracking and version control.    │
+  │                             │ Git commit after each feature = rollback.   │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ 15 emails/day limit         │ Primary alerts via in-app notification      │
+  │                             │ (Bell icon) + Task creation. Email as       │
+  │                             │ secondary channel for critical alerts only. │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ Standard Order object may   │ Use custom Order__c object instead of       │
+  │ require Sales Cloud license │ standard Order. Full control over fields    │
+  │                             │ and automation without license dependency.  │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ Governor Limits (SOQL 100,  │ Bulkified Apex, batch jobs for large ops.   │
+  │ DML 150, CPU 10s)           │ Same limits as Enterprise — good practice. │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ No Experience Cloud portal  │ Customer portal deferred to Phase 2.        │
+  │                             │ Internal users handle all interactions.     │
+  ├─────────────────────────────┼──────────────────────────────────────────────┤
+  │ No Big Objects for archival │ Periodically delete old Stock Transactions  │
+  │                             │ (>6 months) to stay within storage limit.   │
+  └─────────────────────────────┴──────────────────────────────────────────────┘
+
+5.2 DEVELOPER EDITION VS ENTERPRISE EDITION COMPARISON
+─────────────────────────────────────────────────────
+  ┌──────────────────────┬───────────────────┬─────────────────────────────┐
+  │ Feature              │ Developer Edition │ Enterprise Edition          │
+  ├──────────────────────┼───────────────────┼─────────────────────────────┤
+  │ Cost                 │ FREE              │ $165/user/month             │
+  │ Data Storage         │ 5 MB              │ 10 GB + 20 MB/user          │
+  │ Users                │ 2                 │ Unlimited (per license)     │
+  │ Sandboxes            │ None              │ 25 Developer + 1 Full-Copy  │
+  │ Custom Objects       │ 400               │ 400                         │
+  │ Apex / Flows         │ Full              │ Full                        │
+  │ APIs                 │ 15,000/day        │ 100,000/day                 │
+  │ Platform Events      │ 10,000/day        │ 250,000/day                 │
+  │ Approval Processes   │ Full              │ Full                        │
+  │ Reports / Dashboards │ Full              │ Full                        │
+  │ Experience Cloud     │ Not included      │ Add-on available             │
+  └──────────────────────┴───────────────────┴─────────────────────────────┘
+
+  CONCLUSION: Developer Edition provides the same feature depth as Enterprise
+  for building the IMS logic. The only material constraint is data storage
+  (5 MB) and user count (2), which are acceptable for development and POC.
+  The system design is portable — the same metadata can be deployed to an
+  Enterprise org for production use with zero code changes.
+
+================================================================================
+6. ACTORS & STAKEHOLDERS
+================================================================================
+
+  ┌──────────────────────┬─────────────────────────────────────────────────────┐
+  │ Actor                │ Responsibilities                                    │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ System Administrator │ Configure org, manage users/roles/profiles,         │
+  │                      │ deploy metadata, manage custom objects & fields.    │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ Inventory Manager    │ Monitor stock levels, approve adjustments,          │
+  │                      │ generate inventory reports, set reorder thresholds. │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ Warehouse Staff      │ Receive goods (Stock IN), dispatch goods (Stock     │
+  │                      │ OUT), perform inter-warehouse transfers, conduct    │
+  │                      │ physical inventory counts, use mobile app.          │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ Procurement Manager  │ Manage supplier master data, create/approve         │
+  │                      │ purchase orders, track delivery schedules.          │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ Sales / Order Mgr    │ Check product availability, create customer orders, │
+  │                      │ request inventory reservation, generate invoices.   │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ Customer (Portal)    │ Browse catalog, place orders via Experience Cloud   │
+  │                      │ portal, track order status. (Phase 2 scope)        │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ Supplier (External)  │ Receive POs, confirm shipments, send ASN (Advance  │
+  │                      │ Shipping Notices). Interacts via email or API.      │
+  ├──────────────────────┼─────────────────────────────────────────────────────┤
+  │ External System      │ ERP, e-commerce, shipping — consumes REST APIs     │
+  │                      │ and Platform Events for inventory data.             │
+  └──────────────────────┴─────────────────────────────────────────────────────┘
+
+================================================================================
+7. FUNCTIONAL & NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+7.1 FUNCTIONAL REQUIREMENTS (FR)
+────────────────────────────────
+  FR-01  Product Management: CRUD operations on Product catalog with SKU,
+         category, unit of measure, cost price, selling price, and status.
+  FR-02  Warehouse Management: CRUD on Warehouse locations with address,
+         manager assignment, and capacity tracking.
+  FR-03  Inventory Tracking: Real-time stock quantity per product per
+         warehouse with reorder level and maximum stock thresholds.
+  FR-04  Stock Transactions: Record Stock IN (procurement receipt), Stock OUT
+         (order fulfillment), and Transfer (inter-warehouse movement) with
+         full audit trail.
+  FR-05  Low Stock Alerts: Automatic notification when quantity falls below
+         reorder level; configurable per product-warehouse combination.
+  FR-06  Purchase Order Lifecycle: Create → Submit → Approve → Receive →
+         Close workflow with line-item detail.
+  FR-07  Order Fulfillment: Reserve inventory upon order creation; deduct upon
+         shipment confirmation; handle partial fulfillment.
+  FR-08  Invoice Generation: Auto-create invoice record when order is shipped.
+  FR-09  Inventory Adjustment: Manual corrections for damage, expiry, audit
+         discrepancies — requires Inventory Manager approval.
+  FR-10  Reports & Dashboards: Stock levels, movement history, supplier
+         performance, aging inventory, reorder status.
+  FR-11  REST API Integration: Expose endpoints for stock check, reservation,
+         stock-in, and stock-out for external system consumption.
+  FR-12  Mobile Access: Warehouse staff can perform Stock IN/OUT via
+         Salesforce Mobile App with optimized page layouts.
+
+7.2 NON-FUNCTIONAL REQUIREMENTS (NFR)
+──────────────────────────────────────
+  NFR-01  Performance: Page load < 3 seconds; API response < 2 seconds.
+  NFR-02  Scalability: Dev Edition POC supports 3 warehouses, 50 SKUs,
+          ~5,000 stock transactions (within 5 MB storage). Design is
+          portable to Enterprise for full-scale deployment.
+  NFR-03  Availability: 99.9% uptime (Salesforce SLA).
+  NFR-04  Security: Field-level security, record-level sharing via OWD +
+          sharing rules. Permission Sets simulate role-based access
+          within the 2-user Developer Edition limit.
+  NFR-05  Data Retention: Keep active data within 5 MB; periodically
+          delete old Stock Transactions (>6 months). In Enterprise,
+          archive to Big Objects.
+  NFR-06  Compliance: Audit trail via Field History Tracking on
+          Inventory, Purchase Order, and Stock Transaction objects.
+  NFR-07  Code Coverage: Minimum 75% Apex test coverage for deployment;
+          target 90%+ for critical classes.
+  NFR-08  Bulk Processing: All triggers and flows must handle 200+ records
+          per transaction (Salesforce bulk API pattern).
+
+================================================================================
+8. USE CASES (UML2)
+================================================================================
+
+  See: usecase_diagram.png (UML2 compliant)
+
+  ┌────┬──────────────────────────┬─────────────────────┬──────────────────────┐
+  │ ID │ Use Case                 │ Primary Actor       │ Description          │
+  ├────┼──────────────────────────┼─────────────────────┼──────────────────────┤
+  │ UC1│ Manage Products          │ Admin               │ CRUD product catalog │
+  │ UC2│ Manage Warehouses        │ Admin               │ CRUD warehouse locs  │
+  │ UC3│ Manage User Access       │ Admin               │ Assign roles/perms   │
+  │ UC4│ Track Inventory          │ Inventory Manager   │ View stock levels    │
+  │ UC5│ Set Reorder Thresholds   │ Inventory Manager   │ Configure alerts     │
+  │ UC6│ Record Stock IN          │ Warehouse Staff     │ Receive goods        │
+  │ UC7│ Record Stock OUT         │ Warehouse Staff     │ Dispatch goods       │
+  │ UC8│ Transfer Stock           │ Warehouse Staff     │ Inter-warehouse move │
+  │ UC9│ Conduct Physical Count   │ Warehouse Staff     │ Verify actual qty    │
+  │UC10│ Manage Suppliers         │ Procurement Mgr     │ CRUD supplier data   │
+  │UC11│ Create Purchase Order    │ Procurement Mgr     │ Order from supplier  │
+  │UC12│ Approve Purchase Order   │ Procurement Mgr     │ Approval workflow    │
+  │UC13│ Fulfill Customer Order   │ Sales / Order Mgr   │ Reserve & ship stock │
+  │UC14│ Generate Invoice         │ Sales / Order Mgr   │ Create invoice       │
+  │UC15│ Adjust Inventory         │ Inventory Manager   │ Correct discrepancy  │
+  │UC16│ View Reports/Dashboards  │ Admin / Inv Mgr     │ Analytics & KPIs     │
+  │UC17│ Low Stock Alert          │ «system»            │ Auto-notify on low   │
+  │UC18│ API Stock Check          │ External System     │ REST query inventory │
+  │UC19│ API Stock Reservation    │ External System     │ REST reserve stock   │
+  └────┴──────────────────────────┴─────────────────────┴──────────────────────┘
+
+  RELATIONSHIPS:
+  • UC6 «includes» → Update Inventory (shared sub-use-case)
+  • UC7 «includes» → Update Inventory
+  • UC8 «includes» → Update Inventory
+  • UC15 «includes» → Update Inventory
+  • UC13 «extends» → UC14 (invoice generated after fulfillment)
+  • UC17 «extends» → UC11 (auto-PO on low stock)
+
+================================================================================
+9. DATA MODEL / ERD (Custom Salesforce Objects)
+================================================================================
+
+  NOTE: This design uses ALL CUSTOM OBJECTS to ensure full compatibility
+  with Salesforce Developer Edition. The standard Order/OrderItem objects
+  are replaced with custom Order__c/Order_Line__c to avoid any Sales Cloud
+  license dependency.
+
+9.1 OBJECT DEFINITIONS
+──────────────────────
+
+  (C) = Custom Object    (J) = Junction Object
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ PRODUCT (C) — Product__c                                                   │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Name                 │ Text(80)          │ Required                        │
+  │ SKU__c               │ Text(20) Unique   │ External ID, indexed            │
+  │ Category__c          │ Picklist          │ Raw Material / Finished / Parts │
+  │ Unit_of_Measure__c   │ Picklist          │ Each / Kg / Liter / Box         │
+  │ Cost_Price__c        │ Currency(16,2)    │                                 │
+  │ Selling_Price__c     │ Currency(16,2)    │                                 │
+  │ Margin__c            │ Formula(%)        │ (Selling-Cost)/Selling * 100    │
+  │ Is_Active__c         │ Checkbox          │ Default: true                   │
+  │ Description__c       │ Long Text Area    │                                 │
+  │ Image__c             │ URL / Rich Text   │ Product image                   │
+  │ ── Validation Rules ──                                                     │
+  │ • SKU format: REGEX(SKU__c, "[A-Z]{3}-[0-9]{5}")                           │
+  │ • Selling_Price >= Cost_Price                                              │
+  │ ── Field History Tracking: SKU, Cost_Price, Selling_Price, Is_Active ──    │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ WAREHOUSE (C) — Warehouse__c                                               │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Name                 │ Text(80)          │ Warehouse name                  │
+  │ Location__c          │ Text(255)         │ City / address                  │
+  │ Geolocation__c       │ Geolocation       │ Lat/Long for mobile mapping     │
+  │ Manager__c           │ Lookup(User)      │                                 │
+  │ Capacity__c          │ Number(10,0)      │ Max units storable              │
+  │ Current_Utilization__c│ Roll-Up Summary  │ SUM(Inventory__c.Quantity__c)   │
+  │ Utilization_Pct__c   │ Formula(%)        │ Current_Util / Capacity * 100   │
+  │ Is_Active__c         │ Checkbox          │                                 │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ INVENTORY (C) — Inventory__c  [Junction: Product × Warehouse]              │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Product__c           │ Master-Detail(Product__c)                           │
+  │ Warehouse__c         │ Master-Detail(Warehouse__c)                         │
+  │ Quantity__c          │ Number(10,0)      │ Current on-hand                 │
+  │ Reserved_Qty__c      │ Number(10,0)      │ Reserved for orders             │
+  │ Available_Qty__c     │ Formula(Number)   │ Quantity - Reserved_Qty         │
+  │ Reorder_Level__c     │ Number(10,0)      │ Low stock threshold             │
+  │ Max_Level__c         │ Number(10,0)      │ Overstock threshold             │
+  │ Stock_Status__c      │ Formula(Text)     │ IF(Qty < Reorder, "Low",        │
+  │                      │                   │    IF(Qty > Max, "Over", "OK")) │
+  │ Last_Count_Date__c   │ Date              │ Last physical count             │
+  │ ── Unique Compound Key: Product__c + Warehouse__c (enforce via trigger) ── │
+  │ ── Validation: Quantity__c >= 0 ──                                         │
+  │ ── Validation: Reserved_Qty__c <= Quantity__c ──                           │
+  │ ── Field History Tracking: Quantity, Reserved_Qty ──                       │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ STOCK TRANSACTION (C) — Stock_Transaction__c                               │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Transaction_Number__c│ Auto Number       │ ST-{00000}                      │
+  │ Inventory__c         │ Lookup(Inventory__c)                                │
+  │ Type__c              │ Picklist          │ IN / OUT / Transfer / Adjustment│
+  │ Quantity__c          │ Number(10,0)      │ Always positive                 │
+  │ Source_Warehouse__c  │ Lookup(Warehouse__c)│ For transfers                 │
+  │ Dest_Warehouse__c    │ Lookup(Warehouse__c)│ For transfers                 │
+  │ Reference__c         │ Text(80)          │ PO#, Order#, Adjustment reason  │
+  │ Transaction_Date__c  │ DateTime          │ Default: NOW()                  │
+  │ Performed_By__c      │ Lookup(User)      │ Default: $User.Id               │
+  │ Notes__c             │ Long Text Area    │                                 │
+  │ ── Validation: If Type = Transfer, both Source & Dest required ──          │
+  │ ── Validation: Quantity > 0 ──                                             │
+  │ ── Trigger: After Insert → update Inventory__c.Quantity__c ──              │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ SUPPLIER (C) — Supplier__c                                                 │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Name                 │ Text(80)          │                                 │
+  │ Contact_Person__c    │ Text(80)          │                                 │
+  │ Email__c             │ Email             │                                 │
+  │ Phone__c             │ Phone             │                                 │
+  │ Address__c           │ Text Area         │                                 │
+  │ Rating__c            │ Picklist          │ Preferred / Approved / Blocked  │
+  │ Lead_Time_Days__c    │ Number(3,0)       │ Avg delivery days               │
+  │ Is_Active__c         │ Checkbox          │                                 │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ PURCHASE ORDER (C) — Purchase_Order__c                                     │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ PO_Number__c         │ Auto Number       │ PO-{00000}                      │
+  │ Supplier__c          │ Lookup(Supplier__c)                                 │
+  │ Warehouse__c         │ Lookup(Warehouse__c)│ Destination warehouse         │
+  │ Status__c            │ Picklist          │ Draft/Submitted/Approved/       │
+  │                      │                   │ Received/Closed/Cancelled       │
+  │ Order_Date__c        │ Date              │                                 │
+  │ Expected_Date__c     │ Date              │                                 │
+  │ Total_Amount__c      │ Roll-Up Summary   │ SUM(PO_Line.Line_Total__c)      │
+  │ Approved_By__c       │ Lookup(User)      │                                 │
+  │ Approved_Date__c     │ DateTime          │                                 │
+  │ ── Approval Process: Draft → Submitted → Approved (by Procurement Mgr) ──  │
+  │ ── Validation: Expected_Date >= Order_Date ──                              │
+  │ ── Field History Tracking: Status ──                                       │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ PURCHASE ORDER LINE (C) — PO_Line__c                                       │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Purchase_Order__c    │ Master-Detail(Purchase_Order__c)                    │
+  │ Product__c           │ Lookup(Product__c)│                                 │
+  │ Quantity__c          │ Number(10,0)      │                                 │
+  │ Unit_Price__c        │ Currency(16,2)    │                                 │
+  │ Line_Total__c        │ Formula(Currency)  │ Quantity * Unit_Price          │
+  │ Received_Qty__c      │ Number(10,0)      │ Updated on goods receipt        │
+  │ Is_Fully_Received__c │ Formula(Checkbox) │ Received_Qty >= Quantity        │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ ORDER (C) — Order__c  [Custom — replaces standard Order for Dev Edition]   │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Order_Number__c      │ Auto Number       │ ORD-{00000}                     │
+  │ Customer_Name__c     │ Text(80)          │ Customer / company name         │
+  │ Customer_Email__c    │ Email             │ Contact email                   │
+  │ Status__c            │ Picklist          │ Draft/Confirmed/Fulfilled/      │
+  │                      │                   │ Partially Fulfilled/Cancelled   │
+  │ Warehouse__c         │ Lookup(Warehouse__c)│ Fulfillment warehouse         │
+  │ Order_Date__c        │ Date              │ Default: TODAY()                │
+  │ Total_Amount__c      │ Roll-Up Summary   │ SUM(Order_Line__c.Line_Total__c)│
+  │ Shipping_Method__c   │ Picklist          │ Ground / Express / Pickup       │
+  │ Fulfillment_Status__c│ Formula(Text)     │ Derived from line items         │
+  │ ── Validation: Customer_Name required ──                                   │
+  │ ── Field History Tracking: Status ──                                       │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ ORDER LINE ITEM (C) — Order_Line__c                                        │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Order__c             │ Master-Detail(Order__c)                             │
+  │ Product__c           │ Lookup(Product__c)│                                 │
+  │ Quantity__c          │ Number(10,0)      │                                 │
+  │ Unit_Price__c        │ Currency(16,2)    │ Default from Product.Selling_Prc│
+  │ Line_Total__c        │ Formula(Currency)  │ Quantity * Unit_Price          │
+  │ Reserved__c          │ Checkbox          │ Stock reserved for this line    │
+  │ Shipped_Qty__c       │ Number(10,0)      │ Quantity actually shipped       │
+  │ Is_Fulfilled__c      │ Formula(Checkbox) │ Shipped_Qty >= Quantity         │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+  ┌────────────────────────────────────────────────────────────────────────────┐
+  │ INVOICE (C) — Invoice__c                                                   │
+  ├────────────────────────────────────────────────────────────────────────────┤
+  │ Field                │ Type              │ Notes                           │
+  │ Invoice_Number__c    │ Auto Number       │ INV-{00000}                     │
+  │ Order__c             │ Lookup(Order__c)  │                                 │
+  │ Amount__c            │ Currency(16,2)    │                                 │
+  │ Tax__c               │ Currency(16,2)    │                                 │
+  │ Total__c             │ Formula(Currency)  │ Amount + Tax                   │
+  │ Status__c            │ Picklist          │ Draft / Sent / Paid / Void      │
+  │ Due_Date__c          │ Date              │                                 │
+  │ Paid_Date__c         │ Date              │                                 │
+  └────────────────────────────────────────────────────────────────────────────┘
+
+9.2 ENTITY RELATIONSHIPS (ERD SUMMARY)
+──────────────────────────────────────
+  Product__c ──< Inventory__c >── Warehouse__c     (Many-to-Many via junction)
+  Product__c ──< PO_Line__c >── Purchase_Order__c  (Many-to-Many via junction)
+  Supplier__c ──< Purchase_Order__c                (One-to-Many)
+  Purchase_Order__c ──< PO_Line__c                 (One-to-Many, Master-Detail)
+  Order__c ──< Order_Line__c                       (One-to-Many, Master-Detail)
+  Order__c ──< Invoice__c                          (One-to-One typically)
+  Inventory__c ──< Stock_Transaction__c            (One-to-Many)
+
+  TOTAL CUSTOM OBJECTS: 10
+  (Product, Warehouse, Inventory, Stock_Transaction, Supplier,
+   Purchase_Order, PO_Line, Order, Order_Line, Invoice)
+  + 1 utility object: Error_Log__c
+  Well within Developer Edition's 400-object limit.
+
+================================================================================
+10. DATA FLOW DIAGRAM (DFD — Levels 0 and 1)
+================================================================================
+
+  See: dataflow_diagram.png (UML2 compliant)
+
+  LEVEL 0 — CONTEXT DIAGRAM
+  ──────────────────────────
+  External Entities:
+    [Customer/Sales System] ↔ {IMS} ↔ [Supplier]
+    [Warehouse Staff]       ↔ {IMS} ↔ [External ERP/E-Commerce]
+    [Management]            ← {IMS}
+
+  LEVEL 1 — PROCESS DECOMPOSITION
+  ────────────────────────────────
+  P1  Product & Warehouse Management
+      ← Admin inputs product/warehouse data
+      → D1 Product Store, D2 Warehouse Store
+
+  P2  Inventory Tracking
+      ← D1, D2 (product & warehouse refs)
+      → D3 Inventory Store
+      → Management (reports & dashboards)
+
+  P3  Stock Transaction Processing
+      ← Warehouse Staff (Stock IN/OUT/Transfer)
+      ← P5 (goods receipt from PO)
+      → D3 Inventory Store (quantity updates)
+      → D4 Stock Transaction Log
+
+  P4  Procurement Management
+      ← Procurement Manager (create/approve PO)
+      ← P2 (low stock alert trigger)
+      → Supplier (purchase order)
+      → D5 Purchase Order Store
+
+  P5  Goods Receipt
+      ← Supplier (shipment arrives)
+      ← D5 (PO reference)
+      → P3 (stock-in transaction)
+      → D5 (update PO status)
+
+  P6  Order Fulfillment
+      ← Customer/Sales System (new order)
+      → D3 (reserve inventory, then deduct)
+      → P7 (trigger invoice)
+      → D4 (stock-out transaction)
+
+  P7  Billing / Invoicing
+      ← P6 (order fulfilled)
+      → D6 Invoice Store
+      → Customer (invoice delivered)
+
+  P8  Reporting & Analytics
+      ← D3, D4, D5, D6 (all data stores)
+      → Management (dashboards, KPI reports)
+
+  P9  Integration API Layer
+      ← External System (REST requests)
+      → D3 (stock check / reservation)
+      → External System (JSON responses)
+
+  DATA STORES:
+    D1 = Product__c
+    D2 = Warehouse__c
+    D3 = Inventory__c
+    D4 = Stock_Transaction__c
+    D5 = Purchase_Order__c + PO_Line__c
+    D6 = Invoice__c
+
+================================================================================
+11. SYSTEM ARCHITECTURE & MODULES
+================================================================================
+
+  ┌────────────────────────────┬──────────────────────────────────────────────┐
+  │ Module                     │ Salesforce Implementation                    │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Product & Catalog          │ Custom Object: Product__c                   │
+  │                            │ Lightning App Page + List Views             │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Warehouse Management       │ Custom Object: Warehouse__c                 │
+  │                            │ Geolocation field for mobile mapping        │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Inventory Tracking         │ Custom Object: Inventory__c (junction)      │
+  │                            │ Roll-Up Summaries + Formula fields          │
+  │                            │ Dashboard: Stock Status by Warehouse        │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Stock Transactions         │ Custom Object: Stock_Transaction__c         │
+  │                            │ Apex Trigger: after insert → update qty     │
+  │                            │ Screen Flow: guided Stock IN/OUT/Transfer   │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Procurement                │ Custom Objects: Supplier__c,                │
+  │                            │   Purchase_Order__c, PO_Line__c             │
+  │                            │ Approval Process for PO                     │
+  │                            │ Record-Triggered Flow: auto-PO on low stock │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Order Fulfillment          │ Custom: Order__c + Order_Line__c           │
+  │                            │ Apex: reserve inventory on order creation   │
+  │                            │ Flow: deduct stock on shipment              │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Billing / Invoice          │ Custom Object: Invoice__c                   │
+  │                            │ Record-Triggered Flow: create on fulfillment│
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Automation & Alerts        │ Record-Triggered Flows (stock update, PO)   │
+  │                            │ Scheduled Flow (daily low-stock check)      │
+  │                            │ Platform Event: Inventory_Update__e         │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Integration                │ Apex REST API (@RestResource)               │
+  │                            │ Platform Events for real-time sync          │
+  │                            │ Connected App for OAuth authentication      │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Reports & Dashboards       │ Report Types: Inventory with Products,      │
+  │                            │   Stock Transactions, PO Summary            │
+  │                            │ Dashboard: Executive Inventory Overview     │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Mobile Access              │ Salesforce Mobile App                       │
+  │                            │ Compact Layouts for Stock Transaction       │
+  │                            │ Quick Actions: New Stock IN, New Stock OUT  │
+  ├────────────────────────────┼──────────────────────────────────────────────┤
+  │ Security                   │ OWD: Inventory = Private, Product = Public  │
+  │                            │   Read, Warehouse = Public Read             │
+  │                            │ Role Hierarchy: Admin > Inv Mgr > Staff     │
+  │                            │ Permission Sets: IMS_Admin, IMS_Manager,    │
+  │                            │   IMS_Staff, IMS_Procurement, IMS_Sales     │
+  │                            │ Sharing Rules: Warehouse-based sharing      │
+  └────────────────────────────┴──────────────────────────────────────────────┘
+
+================================================================================
+12. AUTOMATION, FLOWS & APEX DESIGN
+================================================================================
+
+12.1 RECORD-TRIGGERED FLOWS
+───────────────────────────
+  ┌────────────────────────────┬──────────────┬────────────────────────────────┐
+  │ Flow Name                  │ Trigger      │ Action                         │
+  ├────────────────────────────┼──────────────┼────────────────────────────────┤
+  │ Stock_Transaction_Handler  │ Stock_Txn    │ Update Inventory__c.Quantity   │
+  │                            │ After Create │ based on Type (IN adds,        │
+  │                            │              │ OUT subtracts, Transfer does   │
+  │                            │              │ both source & destination)     │
+  ├────────────────────────────┼──────────────┼────────────────────────────────┤
+  │ Low_Stock_Alert            │ Inventory    │ If Quantity < Reorder_Level:   │
+  │                            │ After Update │ Email alert to Procurement Mgr │
+  │                            │              │ + create Task for follow-up    │
+  ├────────────────────────────┼──────────────┼────────────────────────────────┤
+  │ Auto_Create_PO             │ Inventory    │ If Quantity < Reorder_Level    │
+  │                            │ After Update │ AND no open PO exists:         │
+  │                            │              │ Create draft Purchase Order    │
+  ├────────────────────────────┼──────────────┼────────────────────────────────┤
+  │ Order_Stock_Reservation    │ Order_Line │ Reserve quantity in Inventory; │
+  │                            │ After Create│ increment Reserved_Qty__c      │
+  ├────────────────────────────┼──────────────┼────────────────────────────────┤
+  │ Invoice_Auto_Generate      │ Order__c    │ When Status = 'Fulfilled':     │
+  │                            │ After Update │ Create Invoice__c record       │
+  └────────────────────────────┴──────────────┴────────────────────────────────┘
+
+12.2 SCHEDULED FLOWS
+────────────────────
+  • Daily_Stock_Report: Runs 6:00 AM → queries all Inventory where
+    Stock_Status = "Low" → sends in-app notification + creates Task
+    for Inventory Manager. (Email as backup, within 15/day limit.)
+  • Weekly_PO_Cleanup: Runs Sunday midnight → cancels Draft POs older
+    than 30 days.
+
+12.3 APPROVAL PROCESSES
+──────────────────────
+  • PO_Approval:
+    Entry Criteria: Status = 'Submitted'
+    Approver: Procurement Manager (role-based)
+    Approval Action: Status → 'Approved', set Approved_By, Approved_Date
+    Rejection Action: Status → 'Draft', email notification to creator
+  • Inventory_Adjustment_Approval:
+    Entry Criteria: Type = 'Adjustment'
+    Approver: Inventory Manager
+    Approval Action: Create Stock Transaction record
+
+12.4 APEX CLASSES (Bulkified)
+─────────────────────────────
+  Class                          │ Purpose
+  InventoryService.cls           │ Core inventory operations (update qty,
+                                 │ check availability, reserve stock)
+  StockTransactionTriggerHandler │ After-insert handler for stock txns;
+  .cls                           │ bulkified for 200+ records
+  PurchaseOrderService.cls       │ PO creation, goods receipt processing
+  InventoryRESTController.cls    │ @RestResource: GET check, POST stock-in,
+                                 │ POST stock-out, POST reserve
+  InventoryBatch.cls             │ Batch Apex for nightly reconciliation
+                                 │ and data archival
+  InventoryScheduler.cls         │ Schedulable wrapper for batch jobs
+
+  ALL Apex follows:
+  • Trigger → Handler pattern (no logic in triggers)
+  • Bulkification (collections, not single-record DML)
+  • Governor limit awareness (SOQL in loops = NEVER)
+  • Separation of concerns (Service / Selector / Domain layers)
+
+================================================================================
+13. INTEGRATION / API DESIGN
+================================================================================
+
+  BASE URL: /services/apexrest/ims/v1/
+
+  ┌───────────┬─────────────────────────┬──────────────────────────────────────┐
+  │ Method    │ Endpoint                │ Description                          │
+  ├───────────┼─────────────────────────┼──────────────────────────────────────┤
+  │ GET       │ /inventory/{sku}        │ Returns qty, available, warehouse    │
+  │ GET       │ /inventory/warehouse/{id}│ All inventory for a warehouse      │
+  │ POST      │ /inventory/stock-in     │ Record stock receipt                 │
+  │           │                         │ Body: {sku, warehouseId, qty, poRef} │
+  │ POST      │ /inventory/stock-out    │ Record stock dispatch                │
+  │           │                         │ Body: {sku, warehouseId, qty, ref}   │
+  │ POST      │ /inventory/reserve      │ Reserve stock for order              │
+  │           │                         │ Body: {sku, warehouseId, qty, ordId} │
+  │ POST      │ /inventory/transfer     │ Inter-warehouse transfer             │
+  │           │                         │ Body: {sku, srcWH, destWH, qty}      │
+  └───────────┴─────────────────────────┴──────────────────────────────────────┘
+
+  AUTHENTICATION: OAuth 2.0 via Connected App (JWT Bearer or Web Server flow)
+
+  PLATFORM EVENTS:
+  • Inventory_Update__e: Published on every inventory change
+    Payload: {Product_SKU__c, Warehouse_Id__c, New_Quantity__c, Change_Type__c}
+  • Order_Placed__e: Published when new order is created
+    Payload: {Order_Id__c, Product_SKU__c, Quantity__c}
+
+  ERROR RESPONSES: Standard HTTP codes (400, 401, 404, 500) with JSON body:
+    {"status": "error", "code": 400, "message": "Insufficient stock"}
+
+================================================================================
+14. SECURITY ARCHITECTURE
+================================================================================
+
+  14.1 ORGANIZATION-WIDE DEFAULTS (OWD)
+  ─────────────────────────────────────
+    Product__c:           Public Read Only
+    Warehouse__c:         Public Read Only
+    Inventory__c:         Private (controlled by hierarchy)
+    Stock_Transaction__c: Private
+    Supplier__c:          Private
+    Purchase_Order__c:    Private
+    Order__c:             Private
+    Order_Line__c:        Controlled by Parent (Order__c)
+    Invoice__c:           Private
+
+    NOTE FOR DEVELOPER EDITION: With 2 users, OWD settings are configured
+    to match production design. Effective sharing is validated via runAs()
+    in Apex tests.
+
+  14.2 ROLE HIERARCHY
+  ──────────────────
+    CEO/Admin
+      └── Inventory Manager
+            ├── Warehouse Staff (per warehouse)
+            └── Procurement Manager
+      └── Sales Manager
+            └── Sales Team
+
+  14.3 PERMISSION SETS
+  ────────────────────
+    IMS_Admin:       Full CRUD on all IMS objects + Manage Users
+    IMS_Inv_Manager: Read/Edit Inventory, Read Products, Read/Edit Stock Txns
+    IMS_Staff:       Create Stock Txns, Read Inventory, Read Products
+    IMS_Procurement: CRUD Supplier, CRUD Purchase Order + Lines
+    IMS_Sales:       Read Inventory, Create Orders, Create Invoices
+
+  14.4 SHARING RULES
+  ──────────────────
+    Criteria-based: Share Inventory records where Warehouse__r.Manager__c =
+    current user's role → Read/Write access.
+    Share Purchase Orders with Inventory Manager role → Read access.
+
+  14.5 FIELD-LEVEL SECURITY
+  ─────────────────────────
+    Cost_Price__c on Product: Hidden from Sales Team & Warehouse Staff
+    Approved_By__c on PO: Read-only for all except Admin
+
+================================================================================
+15. ERROR HANDLING & EXCEPTION STRATEGY
+================================================================================
+
+  LAYER              │ APPROACH
+  ──────────────────────────────────────────────────────────────────────────
+  Validation Rules   │ Prevent bad data at field level (regex, range checks)
+  Flow Fault Paths   │ Every Flow has a fault connector → creates a Task
+                     │ assigned to Admin with error details
+  Apex Try/Catch     │ All DML wrapped in try/catch; errors logged to
+                     │ custom Error_Log__c object with stack trace
+  API Error Response │ Structured JSON error response with HTTP status codes
+  Batch Apex         │ execute() method catches per-chunk errors; finish()
+                     │ sends summary email with success/failure counts
+  Governor Limits    │ Proactive checks: Limits.getQueries() before SOQL;
+                     │ if near limit, defer to Queueable Apex
+
+  CUSTOM OBJECT: Error_Log__c
+    Fields: Class_Name__c, Method_Name__c, Error_Message__c,
+            Stack_Trace__c, Timestamp__c, User__c, Severity__c
+
+================================================================================
+16. TESTING STRATEGY
+================================================================================
+
+  16.1 APEX UNIT TESTS (target: 90% coverage)
+  ─────────────────────────────────────────────
+    Test Class                    │ What It Tests
+    InventoryServiceTest          │ qty updates, availability checks, reserves
+    StockTxnTriggerHandlerTest    │ bulk insert 200 records, all txn types
+    PurchaseOrderServiceTest      │ PO creation, goods receipt, line totals
+    InventoryRESTControllerTest   │ all API endpoints, error scenarios
+    InventoryBatchTest            │ batch execution with test data
+
+    TESTING PRINCIPLES:
+    • Use @TestSetup for shared test data
+    • Test bulk operations (insert 200+ records)
+    • Test positive, negative, and boundary cases
+    • Assert governor limits are not exceeded
+    • Test with different user profiles (runAs)
+    • No SeeAllData=true (isolated test data)
+
+  16.2 FLOW TESTING
+  ──────────────────
+    • Debug mode execution for each Record-Triggered Flow
+    • Test with bulk record creation via Data Loader
+    • Verify fault paths by injecting invalid data
+
+  16.3 USER ACCEPTANCE TESTING (UAT)
+  ───────────────────────────────────
+    • Test scripts for each use case (UC1–UC19)
+    • Conducted directly in the Developer Edition org
+    • Sign-off by stakeholders (or self-validation for solo project)
+
+  16.4 REGRESSION TESTING
+  ────────────────────────
+    • Run all Apex tests before every deployment
+    • Validate all Flows in target org post-deployment
+
+================================================================================
+17. DEPLOYMENT STRATEGY
+================================================================================
+
+  ENVIRONMENT FOR DEVELOPER EDITION:
+  Since Developer Edition has NO Sandboxes, the development org itself
+  is the target environment. Version control via Salesforce CLI + Git
+  provides source backup and rollback capability.
+
+  DEVELOPMENT WORKFLOW:
+    1. Develop features in the Developer Edition org (Setup UI + VS Code)
+    2. Retrieve metadata: sf project retrieve start -m "CustomObject,
+       ApexClass,Flow" (or use manifest package.xml)
+    3. Commit to local Git repository after each feature
+    4. Tags/branches for version milestones
+
+  FOR FUTURE PRODUCTION DEPLOYMENT (Enterprise org):
+    Developer Edition → Extract metadata → Deploy to Prod via SF CLI
+    or Change Sets. The same package.xml works in any Salesforce org.
+
+  DEPLOYMENT CHECKLIST:
+    ☐ All Apex tests pass (75%+ coverage, target 90%)
+    ☐ All Flows activated and tested
+    ☐ Permission Sets configured and tested
+    ☐ Validation rules verified with test data
+    ☐ Reports and Dashboards functional
+    ☐ Git repository tagged with release version
+    ☐ Documentation complete (this file + diagrams)
+
+  DATA MIGRATION (Initial Seed Data for Dev Edition):
+    1. Prepare CSV files: Products (10), Suppliers (3), Warehouses (3)
+    2. Load via Data Import Wizard or Data Loader
+    3. Create Inventory records (Product × Warehouse combinations)
+    4. Verify record counts and formula field calculations
+    5. Validate automation fires correctly on loaded data
+
+================================================================================
+18. SOFTWARE ENGINEERING PRINCIPLES
+================================================================================
+
+  PRINCIPLE                │ APPLICATION IN THIS SYSTEM
+  ──────────────────────────────────────────────────────────────────────────
+  Single Responsibility    │ Each Apex class handles one domain (Inventory,
+                           │ PO, Stock Transaction). Trigger handler pattern.
+  Open/Closed              │ Service classes are extensible (new txn types)
+                           │ without modifying existing code.
+  DRY (Don't Repeat)       │ Shared utility methods in InventoryService for
+                           │ quantity calculations used by Flows + Apex.
+  Separation of Concerns   │ UI (LWC) → Controller (Apex) → Service → Data
+                           │ layer. No business logic in triggers or UI.
+  Modularity               │ Each module (Procurement, Order, Inventory) is
+                           │ independently deployable and testable.
+  Defense in Depth         │ Validation Rules + Apex checks + Flow checks +
+                           │ API error handling = multiple safety layers.
+  Least Privilege           │ Users get minimum permissions needed via
+                           │ Permission Sets; OWD = Private by default.
+  Idempotency (APIs)       │ API operations use SKU + warehouse as natural
+                           │ keys; duplicate calls produce same result.
+  Bulkification            │ All Apex handles 200+ records per trigger
+                           │ invocation; no SOQL/DML inside loops.
+  Observability            │ Error_Log__c + Field History Tracking + Platform
+                           │ Events provide full audit and monitoring.
+
+================================================================================
+19. PROJECT TIMELINE — 9 DAYS × 5 HRS/DAY = 45 HOURS
+================================================================================
+
+  SDLC Phase Mapping (see Section 3 for detailed SDLC description):
+    Days 1–2: Requirements & Design
+    Days 3–6: Implementation (Build)
+    Days 7–8: Testing & QA
+    Day 9:    Deployment & Handover
+
+  ┌─────┬──────────────┬───┬────────────────────────────────────────────────────┐
+  │ Day │ SDLC Phase   │Hrs│ Tasks & Deliverables                              │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  1  │ Requirements │ 5 │ • Finalize requirements (FR-01 to FR-12)          │
+  │     │ & Analysis   │   │ • Document use cases with acceptance criteria      │
+  │     │              │   │ • Identify Dev Edition constraints/adaptations│
+  │     │              │   │ • Sign up for Salesforce Developer Edition org     │
+  │     │              │   │ • Install VS Code + Salesforce Extension Pack      │
+  │     │              │   │ • Install Salesforce CLI (sf)                      │
+  │     │              │   │ • Initialize Git repo for source tracking           │
+  │     │              │   │ DELIVERABLE: Requirements Document, Dev Env Ready │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  2  │ System       │ 5 │ • Finalize data model (all objects & fields)      │
+  │     │ Design       │   │ • Create ERD and DFD diagrams                     │
+  │     │              │   │ • Design page layouts & Lightning App              │
+  │     │              │   │ • Define automation rules & Apex class signatures  │
+  │     │              │   │ • Design API contracts (endpoints, payloads)       │
+  │     │              │   │ • Security model: OWD, roles, permission sets      │
+  │     │              │   │ DELIVERABLE: System Design Document (this file)    │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  3  │ Build:       │ 5 │ • Create all Custom Objects & Fields in Dev Org   │
+  │     │ Data Layer   │   │   (Product, Warehouse, Inventory, Stock_Txn,      │
+  │     │              │   │    Supplier, Purchase_Order, PO_Line,             │
+  │     │              │   │    Order, Order_Line, Invoice)                    │
+  │     │              │   │ • Configure relationships (MD, Lookup)             │
+  │     │              │   │ • Add validation rules & formula fields            │
+  │     │              │   │ • Enable Field History Tracking                    │
+  │     │              │   │ • Create Roll-Up Summary fields                    │
+  │     │              │   │ • Load sample/seed data (10 products, 3 WHs,      │
+  │     │              │   │   3 suppliers) — within 5 MB storage limit       │
+  │     │              │   │ • Git commit: "Data model complete"               │
+  │     │              │   │ DELIVERABLE: Data model in Dev Edition org        │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  4  │ Build:       │ 5 │ • Build Lightning App: "Inventory Management"     │
+  │     │ UI & Core    │   │ • Create page layouts (Product, Warehouse,        │
+  │     │ CRUD         │   │   Inventory, Supplier, PO, Stock Transaction)     │
+  │     │              │   │ • Design List Views (Low Stock, Open POs, etc.)   │
+  │     │              │   │ • Configure Compact Layouts for mobile             │
+  │     │              │   │ • Build Screen Flow: "Record Stock Transaction"    │
+  │     │              │   │   (guided wizard for IN/OUT/Transfer)              │
+  │     │              │   │ • Quick Actions: New Stock IN, New Stock OUT       │
+  │     │              │   │ DELIVERABLE: Core UI functional, CRUD working      │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  5  │ Build:       │ 5 │ • Apex: InventoryService.cls                      │
+  │     │ Automation   │   │ • Apex: StockTransactionTriggerHandler.cls         │
+  │     │ & Apex       │   │ • Record-Triggered Flow: Stock_Transaction_Handler │
+  │     │              │   │ • Record-Triggered Flow: Low_Stock_Alert           │
+  │     │              │   │ • Record-Triggered Flow: Auto_Create_PO            │
+  │     │              │   │ • Approval Process: PO_Approval                    │
+  │     │              │   │ • Scheduled Flow: Daily_Stock_Report               │
+  │     │              │   │ DELIVERABLE: All automation working in sandbox     │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  6  │ Build:       │ 5 │ • Apex: PurchaseOrderService.cls                  │
+  │     │ Procurement, │   │ • Flow: Order_Stock_Reservation                   │
+  │     │ Orders &     │   │ • Flow: Invoice_Auto_Generate                     │
+  │     │ Integration  │   │ • Apex: InventoryRESTController.cls               │
+  │     │              │   │   (all 6 API endpoints)                            │
+  │     │              │   │ • Platform Event: Inventory_Update__e              │
+  │     │              │   │ • Connected App for API authentication             │
+  │     │              │   │ DELIVERABLE: Full feature set complete             │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  7  │ Build:       │ 5 │ • Build Reports: Stock Level, Movement History,   │
+  │     │ Reports &    │   │   Supplier Performance, Aging Inventory            │
+  │     │ Testing      │   │ • Build Dashboard: Executive Inventory Overview    │
+  │     │              │   │ • Write Apex Test Classes:                         │
+  │     │              │   │   InventoryServiceTest, StockTxnTriggerHandlerTest│
+  │     │              │   │ • Achieve 75%+ code coverage                       │
+  │     │              │   │ DELIVERABLE: Reports live; test coverage passing   │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  8  │ Testing &    │ 5 │ • Complete remaining test classes:                 │
+  │     │ QA           │   │   PurchaseOrderServiceTest,                        │
+  │     │              │   │   InventoryRESTControllerTest                      │
+  │     │              │   │ • Target 90%+ code coverage                        │
+  │     │              │   │ • UAT: Execute test scripts for UC1–UC19           │
+  │     │              │   │ • Test Flows in debug mode                         │
+  │     │              │   │ • Test API endpoints via Postman / Workbench       │
+  │     │              │   │ • Fix bugs identified during testing               │
+  │     │              │   │ • Security review: test with each Permission Set   │
+  │     │              │   │ DELIVERABLE: All tests green; UAT sign-off         │
+  ├─────┼──────────────┼───┼────────────────────────────────────────────────────┤
+  │  9  │ Deployment   │ 5 │ • Final validation in Developer Edition org       │
+  │     │ & Handover   │   │ • Run all Apex tests (verify 90%+ coverage)       │
+  │     │              │   │ • Retrieve all metadata via SF CLI                │
+  │     │              │   │ • Final Git commit + tag release v1.0              │
+  │     │              │   │ • Verify security: Permission Sets + OWD           │
+  │     │              │   │ • Write Admin Guide & User Guide (brief)           │
+  │     │              │   │ • Prepare demo walkthrough / presentation          │
+  │     │              │   │ • Document Phase 2 roadmap (future scope)          │
+  │     │              │   │ DELIVERABLE: System COMPLETE in Dev Edition       │
+  └─────┴──────────────┴───┴────────────────────────────────────────────────────┘
+
+  HOURS BREAKDOWN BY SDLC PHASE:
+    Requirements & Analysis:  5 hrs (11%)
+    Design:                   5 hrs (11%)
+    Implementation:          20 hrs (44%)
+    Testing & QA:            10 hrs (22%)
+    Deployment & Handover:    5 hrs (11%)
+    TOTAL:                   45 hrs
+
+================================================================================
+20. RISK REGISTER & MITIGATION
+================================================================================
+
+  ┌────┬─────────────────────────┬──────────┬─────────────────────────────────┐
+  │ #  │ Risk                    │ Impact   │ Mitigation                      │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R1 │ Governor limits hit     │ High     │ Bulkified Apex + batch jobs;    │
+  │    │ during bulk operations  │          │ test with 200+ records early    │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R2 │ Complex automation      │ Medium   │ Keep Flows simple; use Apex     │
+  │    │ causes recursion        │          │ for complex logic; static flags │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R3 │ Tight 9-day timeline    │ High     │ Prioritize core features (MVP); │
+  │    │ causes scope creep      │          │ defer barcode/portal to Phase 2 │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R4 │ 5 MB storage limit      │ Medium   │ Lean seed data; delete old txns │
+  │    │ exceeded                │          │ periodically; monitor Storage   │
+  │    │                         │          │ Usage in Setup menu.             │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R5 │ Security misconfigured  │ High     │ Test with Permission Sets on    │
+  │    │ — data leakage          │          │ Day 8; use runAs() in tests     │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R6 │ Dev Edition org expires │ Low      │ Log in at least once every 6    │
+  │    │ due to inactivity       │          │ months. Keep Git backup of all  │
+  │    │                         │          │ metadata for re-deployment.      │
+  ├────┼─────────────────────────┼──────────┼─────────────────────────────────┤
+  │ R7 │ API integration delays  │ Medium   │ Build/test API in isolation;    │
+  │    │ from external systems   │          │ use mock endpoints for testing  │
+  └────┴─────────────────────────┴──────────┴─────────────────────────────────┘
+
+================================================================================
+21. APPENDIX — NAMING CONVENTIONS & STANDARDS
+================================================================================
+
+  OBJECTS:     PascalCase with __c suffix: Product__c, Purchase_Order__c
+  FIELDS:      PascalCase with __c suffix: Quantity__c, Reorder_Level__c
+  APEX:        PascalCase classes, camelCase methods: InventoryService.updateQty()
+  FLOWS:       Snake_Case: Stock_Transaction_Handler, Low_Stock_Alert
+  API:         kebab-case endpoints: /inventory/stock-in
+  PERM SETS:   IMS_ prefix: IMS_Admin, IMS_Manager
+  TESTS:       ClassNameTest: InventoryServiceTest.cls
+  LABELS:      IMS_ prefix: IMS_Low_Stock_Subject, IMS_PO_Approved
+
+================================================================================
+  END OF SYSTEM DESIGN DOCUMENT
+  Platform: Salesforce Developer Edition (Free)
+  Total Sections: 21
+  Companion Files:
+    • usecase_diagram.png  — UML2 Use Case Diagram
+    • dataflow_diagram.png — UML2 Data Flow Diagram
+================================================================================
+
+
+lightning app (name = ......)
+	app tabs (visibility, page layout , profiling , permission set , list view,...etc)
+
+
+
+
+
+
+
+
+
+
+
+
+

@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Expected_Date_not_before_Order_Date</fullName>
+    <active>true</active>
+    <description>Ensure Expected Date is the same or after Order Date</description>
+    <errorConditionFormula>AND(
+    NOT(ISBLANK(Expected_Date__c)),
+    NOT(ISBLANK(Order_Date__c)),
+    Expected_Date__c &lt; Order_Date__c
+)</errorConditionFormula>
+    <errorDisplayField>Expected_Date__c</errorDisplayField>
+    <errorMessage>Expected Date must be on or after the Order Date.</errorMessage>
+</ValidationRule>

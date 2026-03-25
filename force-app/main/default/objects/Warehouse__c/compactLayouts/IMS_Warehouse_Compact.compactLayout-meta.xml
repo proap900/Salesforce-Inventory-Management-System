@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CompactLayout xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>IMS_Warehouse_Compact</fullName>
+    <fields>Name</fields>
+    <fields>Location__c</fields>
+    <fields>Capacity__c</fields>
+    <fields>Utilization_Pct__c</fields>
+    <label>IMS Warehouse Compact</label>
+</CompactLayout>

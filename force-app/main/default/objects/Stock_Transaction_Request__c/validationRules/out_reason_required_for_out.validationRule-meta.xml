@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>out_reason_required_for_out</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Type__c, &quot;Out&quot;),
+    ISBLANK(TEXT(Out_Reason__c))
+)</errorConditionFormula>
+    <errorMessage>Out Reason is mandatory for stock out requests.</errorMessage>
+</ValidationRule>

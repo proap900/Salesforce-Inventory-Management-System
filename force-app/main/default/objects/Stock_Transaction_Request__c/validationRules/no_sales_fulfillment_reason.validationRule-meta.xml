@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>no_sales_fulfillment_reason</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Type__c, &quot;Out&quot;),
+    ISPICKVAL(Out_Reason__c, &quot;Sales Fulfillment&quot;)
+)</errorConditionFormula>
+    <errorMessage>Request flow does not allow Sales Fulfillment as out reason. Sales fulfillment flow must be used.</errorMessage>
+</ValidationRule>

@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dest_Warehouse__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Dest Warehouse</label>
+    <referenceTo>Warehouse__c</referenceTo>
+    <relationshipLabel>Stock Transactions (Dest Warehouse)</relationshipLabel>
+    <relationshipName>Stock_Transactions1</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+</CustomField>

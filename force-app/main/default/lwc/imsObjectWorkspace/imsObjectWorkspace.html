@@ -1,0 +1,41 @@
+<template>
+    <section class="workspace-wrap">
+        <div class="workspace-header">
+            <div>
+                <h1>{effectiveTitle}</h1>
+                <p>{effectiveSubtitle}</p>
+            </div>
+            <div class="header-actions">
+                <span class="record-pill">{countLabel}</span>
+                <lightning-button
+                    variant="brand"
+                    label="New"
+                    title="Create new record"
+                    onclick={handleNewRecord}
+                ></lightning-button>
+            </div>
+        </div>
+
+        <template if:true={hasRows}>
+            <div class="table-shell">
+                <lightning-datatable
+                    key-field="Id"
+                    data={records}
+                    columns={columns}
+                    hide-checkbox-column
+                    show-row-number-column
+                    resize-column-disabled
+                    onrowaction={handleRowAction}
+                ></lightning-datatable>
+            </div>
+        </template>
+
+        <template if:false={hasRows}>
+            <div class="empty">No records available for this object.</div>
+        </template>
+
+        <template if:true={error}>
+            <div class="error">Unable to load records. Check object access and field visibility.</div>
+        </template>
+    </section>
+</template>

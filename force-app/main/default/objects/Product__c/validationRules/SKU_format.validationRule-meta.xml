@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>SKU_format</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(NOT(ISBLANK(SKU__c)), NOT(REGEX(SKU__c, &quot;^[A-Z]{3}-[0-9]{8}$&quot;)))</errorConditionFormula>
+    <errorDisplayField>SKU__c</errorDisplayField>
+    <errorMessage>Enter SKU in this format when adding a product: ABC-12345678 (3 uppercase letters, hyphen, 8 digits).</errorMessage>
+</ValidationRule>

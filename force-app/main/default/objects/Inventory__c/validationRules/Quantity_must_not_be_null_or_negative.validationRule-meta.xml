@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantity_must_not_be_null_or_negative</fullName>
+    <active>true</active>
+    <errorConditionFormula>Quantity__c &lt; 0</errorConditionFormula>
+    <errorDisplayField>Quantity__c</errorDisplayField>
+    <errorMessage>Quantity cannot be null or negative</errorMessage>
+</ValidationRule>
