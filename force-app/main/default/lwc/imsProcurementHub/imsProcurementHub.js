@@ -1,6 +1,7 @@
 import { LightningElement, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import getProcurementDashboard from '@salesforce/apex/IMSUiController.getProcurementDashboard';
+import updatePoLineReceivedQty from '@salesforce/apex/IMSUiController.updatePoLineReceivedQty';
 import { refreshApex } from '@salesforce/apex';
 import { encodeDefaultFieldValues } from 'lightning/pageReferenceUtils';
 
@@ -38,6 +39,13 @@ export default class ImsProcurementHub extends NavigationMixin(LightningElement)
     urgentSortDirection = 'asc';
     poLinesSortBy = 'createdDate';
     poLinesSortDirection = 'desc';
+    isReceiveQtyModalOpen = false;
+    selectedPoLineId;
+    selectedPoLineName;
+    selectedPoLineOrderedQty = 0;
+    receiveQtyInput = 0;
+    receiptUpdateError;
+    actionError;
 
     @wire(getProcurementDashboard, { limitSize: 8 })
     wiredDashboard(value) {
@@ -121,6 +129,28 @@ export default class ImsProcurementHub extends NavigationMixin(LightningElement)
             ...row,
             statusToneClass: this.getStatusToneClass(row.status)
         }));
+    }
+
+    get receivingWorklist() {
+        return this.sortedPoLines.map((line) => {
+            const orderedQty = line.quantity || 0;
+            const receivedQty = line.receivedQty || 0;
+            const remainingQty = Math.max(orderedQty - receivedQty, 0);
+            const isFullyReceived = remainingQty === 0 && orderedQty > 0;
+            return {
+                ...line,
+                orderedQty,
+                receivedQty,
+                remainingQty,
+                isFullyReceived,
+                receiveStatusClass: isFullyReceived ? 'tone-approved' : 'tone-pending',
+                markReceivedButtonClass: isFullyReceived ? 'btn-received' : ''
+            };
+        });
+    }
+
+    get hasReceivingWorklist() {
+        return this.receivingWorklist.length > 0;
     }
 
     get urgentDraftCount() {
@@ -240,10 +270,6 @@ export default class ImsProcurementHub extends NavigationMixin(LightningElement)
         return !!this.capabilities.canCreateSuppliers;
     }
 
-    get canCreateStockRequest() {
-        return !!this.capabilities.canCreateStockRequests;
-    }
-
     get canCreatePoLine() {
         return !!this.capabilities.canCreatePoLines;
     }
@@ -273,7 +299,7 @@ export default class ImsProcurementHub extends NavigationMixin(LightningElement)
     }
 
     get hasAnyQuickActions() {
-        return this.canCreateSupplier || this.canCreateStockRequest || this.canReadPurchaseOrders || this.canCreatePoLine;
+        return this.canCreateSupplier || this.canReadPurchaseOrders || this.canCreatePoLine;
     }
 
     get hasUrgentPurchaseOrders() {
@@ -387,10 +413,6 @@ export default class ImsProcurementHub extends NavigationMixin(LightningElement)
         this.navigateToObjectAction('Supplier__c', 'new');
     }
 
-    handleNewStockRequest() {
-        this.navigateToObjectAction('Stock_Transaction_Request__c', 'new');
-    }
-
     handleNewPoLine() {
         const defaultValues = encodeDefaultFieldValues({
             Name: this.buildAutoName('POL-AUTO')
@@ -470,6 +492,71 @@ export default class ImsProcurementHub extends NavigationMixin(LightningElement)
     handleEditPoLine(event) {
         const recordId = event.currentTarget.dataset.id;
         this.navigateToRecord(recordId, 'edit');
+    }
+
+    async handleMarkLineReceived(event) {
+        const recordId = event.currentTarget.dataset.id;
+        const orderedQty = Number(event.currentTarget.dataset.ordered || 0);
+        this.actionError = undefined;
+        try {
+            await this.updateReceivedQtyAndRefresh(recordId, orderedQty);
+        } catch (error) {
+            this.actionError = error?.body?.message || 'Unable to mark line as received. ' + error.message;
+        }
+    }
+
+    handleOpenReceiveQtyModal(event) {
+        this.receiptUpdateError = undefined;
+        this.selectedPoLineId = event.currentTarget.dataset.id;
+        this.selectedPoLineName = event.currentTarget.dataset.name;
+        this.selectedPoLineOrderedQty = Number(event.currentTarget.dataset.ordered || 0);
+        this.receiveQtyInput = Number(event.currentTarget.dataset.received || 0);
+        this.isReceiveQtyModalOpen = true;
+    }
+
+    handleCloseReceiveQtyModal() {
+        this.isReceiveQtyModalOpen = false;
+        this.receiptUpdateError = undefined;
+    }
+
+    handleReceiveQtyInputChange(event) {
+        this.receiveQtyInput = Number(event.detail.value || 0);
+    }
+
+    async handleSaveReceiveQty() {
+        if (this.receiveQtyInput < 0) {
+            this.receiptUpdateError = 'Received quantity must be zero or greater.';
+            return;
+        }
+        if (this.selectedPoLineOrderedQty > 0 && this.receiveQtyInput > this.selectedPoLineOrderedQty) {
+            this.receiptUpdateError = 'Received quantity cannot be greater than ordered quantity.';
+            return;
+        }
+
+        await this.updateReceivedQtyAndRefresh(this.selectedPoLineId, this.receiveQtyInput);
+        this.handleCloseReceiveQtyModal();
+    }
+
+    async updateReceivedQtyAndRefresh(poLineId, receivedQty) {
+        if (!poLineId) {
+            return;
+        }
+
+        this.isRefreshing = true;
+        this.receiptUpdateError = undefined;
+
+        try {
+            await updatePoLineReceivedQty({ poLineId, receivedQty });
+            await refreshApex(this.wiredDashboardResult);
+            this.actionError = undefined;
+        } catch (error) {
+            const errorMsg = error?.body?.message || 'Unable to update received quantity.';
+            this.receiptUpdateError = errorMsg;
+            this.actionError = errorMsg;
+            throw error;
+        } finally {
+            this.isRefreshing = false;
+        }
     }
 
     handleViewLanePo(event) {

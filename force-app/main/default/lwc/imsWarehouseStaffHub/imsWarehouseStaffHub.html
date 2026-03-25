@@ -10,20 +10,6 @@
             <div class="hero-main">
                 <h1>Warehouse Operations Desk</h1>
                 <p>Daily workbench for warehouse staff: create stock requests, monitor request outcomes, and track low-stock signals.</p>
-                <div class="hero-chip-row">
-                    <span class="hero-chip tone-draft">
-                        <span class="chip-count">{myDraftRequests}</span>
-                        <span>My Drafts</span>
-                    </span>
-                    <span class="hero-chip tone-pending">
-                        <span class="chip-count">{mySubmittedRequests}</span>
-                        <span>Submitted</span>
-                    </span>
-                    <span class="hero-chip tone-rejected">
-                        <span class="chip-count">{myRejectedRequests}</span>
-                        <span>Rejected</span>
-                    </span>
-                </div>
             </div>
             <div class="hero-actions">
                 <lightning-button variant="neutral" label="Refresh" onclick={handleRefresh} disabled={isLoading}></lightning-button>
@@ -238,6 +224,7 @@
                                     <th>Reorder</th>
                                     <th>Status</th>
                                     <th></th>
+                                    <th></th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -253,6 +240,11 @@
                                         <td>
                                             <button class="row-btn" data-id={row.id} onclick={handleViewInventory}>View</button>
                                         </td>
+                                        <td>
+                                            <template if:true={canEditInventory}>
+                                                <button class="row-btn" data-id={row.id} onclick={handleEditInventory}>Edit</button>
+                                            </template>
+                                        </td>
                                     </tr>
                                 </template>
                             </tbody>
@@ -261,6 +253,64 @@
                 </template>
                 <template if:false={hasCriticalInventory}>
                     <p class="empty">No critical low-stock items currently.</p>
+                </template>
+            </section>
+
+            <section class="panel panel-wide">
+                <div class="panel-header">
+                    <h2>Inventory Monitor</h2>
+                    <span>{inventoryMonitor.length} items</span>
+                </div>
+                <template if:true={hasInventoryMonitor}>
+                    <div class="table-shell">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Inventory</th>
+                                    <th>Product</th>
+                                    <th>Warehouse</th>
+                                    <th>On Hand</th>
+                                    <th>Available</th>
+                                    <th>Reorder</th>
+                                    <th>Max</th>
+                                    <th>Last Count</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={inventoryMonitor} for:item="row">
+                                    <tr key={row.id}>
+                                        <td>{row.name}</td>
+                                        <td>{row.productName}</td>
+                                        <td>{row.warehouseName}</td>
+                                        <td>{row.quantity}</td>
+                                        <td>{row.availableQty}</td>
+                                        <td>{row.reorderLevel}</td>
+                                        <td>{row.maxLevel}</td>
+                                        <td>
+                                            <lightning-formatted-date-time value={row.lastCountDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
+                                        </td>
+                                        <td>
+                                            <span class="status-chip tone-neutral">{row.stockStatus}</span>
+                                        </td>
+                                        <td>
+                                            <button class="row-btn" data-id={row.id} onclick={handleViewInventory}>View</button>
+                                        </td>
+                                        <td>
+                                            <template if:true={canEditInventory}>
+                                                <button class="row-btn" data-id={row.id} onclick={handleEditInventory}>Edit</button>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasInventoryMonitor}>
+                    <p class="empty">No inventory records available for monitoring.</p>
                 </template>
             </section>
         </template>

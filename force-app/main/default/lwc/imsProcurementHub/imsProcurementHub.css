@@ -559,6 +559,45 @@ th {
     color: #102a43;
 }
 
+.row-action-group {
+    display: flex;
+    gap: 0.3rem;
+    flex-wrap: wrap;
+}
+
+.receiving-panel {
+    margin-top: 0.9rem;
+}
+
+.btn-received {
+    background-color: #f0fdf4 !important;
+    color: #15803d !important;
+    border: 1px solid #86efac !important;
+    cursor: default !important;
+}
+
+.row-btn:disabled {
+    opacity: 0.6;
+    cursor: not-allowed;
+}
+
+    .error-banner {
+        background-color: #fee2e2;
+        border: 1px solid #fca5a5;
+        color: #991b1b;
+        padding: 0.75rem;
+        border-radius: 4px;
+        margin-bottom: 0.75rem;
+        font-size: 0.875rem;
+    }
+
+.modal-error {
+    margin: 0.45rem 0 0;
+    color: #b91c1c;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
 .empty {
     margin: 0;
     padding: 1rem;

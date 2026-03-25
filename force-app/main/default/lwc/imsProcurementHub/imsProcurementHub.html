@@ -66,9 +66,6 @@
             <article class="kpi-card accent-amber">
                 <div class="kpi-label">Pending Approval Requests</div>
                 <div class="kpi-value">{pendingApprovals}</div>
-                <template if:true={canCreateStockRequest}>
-                    <button class="link-btn" onclick={handleNewStockRequest}>Create Request</button>
-                </template>
             </article>
             <article class="kpi-card accent-red">
                 <div class="kpi-label">Low Stock Alerts</div>
@@ -90,9 +87,6 @@
             <div class="action-strip">
                 <template if:true={canCreateSupplier}>
                     <lightning-button variant="brand-outline" label="Add Supplier" title="Add Supplier" onclick={handleNewSupplier}></lightning-button>
-                </template>
-                <template if:true={canCreateStockRequest}>
-                    <lightning-button variant="brand-outline" label="Stock Request" title="Stock Request" onclick={handleNewStockRequest}></lightning-button>
                 </template>
                 <template if:true={canCreatePoLine}>
                     <lightning-button variant="brand-outline" label="Add PO Line" title="Create Purchase Order Line" onclick={handleNewPoLine}></lightning-button>
@@ -331,10 +325,112 @@
                     <p class="empty">{poLinesEmptyMessage}</p>
                 </template>
             </section>
+
+            <section class="panel panel-wide receiving-panel">
+                <div class="panel-header">
+                    <h2>Receiving Desk</h2>
+                    <span>{receivingWorklist.length} lines</span>
+                </div>
+                <template if:true={actionError}>
+                    <div class="error-banner">{actionError}</div>
+                </template>
+                <template if:true={hasReceivingWorklist}>
+                    <div class="table-shell">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>PO Line</th>
+                                    <th>PO</th>
+                                    <th>Product</th>
+                                    <th>Ordered</th>
+                                    <th>Received</th>
+                                    <th>Remaining</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={receivingWorklist} for:item="line">
+                                    <tr key={line.id}>
+                                        <td>{line.name}</td>
+                                        <td>{line.poNumber}</td>
+                                        <td>{line.productName}</td>
+                                        <td>{line.orderedQty}</td>
+                                        <td>{line.receivedQty}</td>
+                                        <td>{line.remainingQty}</td>
+                                        <td>
+                                            <span class="status-chip {line.receiveStatusClass}">
+                                                <template if:true={line.isFullyReceived}>Received</template>
+                                                <template if:false={line.isFullyReceived}>Pending Receipt</template>
+                                            </span>
+                                        </td>
+                                        <td>
+                                            <div class="row-action-group">
+                                                <button 
+                                                    class="row-btn {line.markReceivedButtonClass}"
+                                                    data-id={line.id} 
+                                                    data-ordered={line.orderedQty} 
+                                                    onclick={handleMarkLineReceived}
+                                                    disabled={line.isFullyReceived}
+                                                >
+                                                    <template if:true={line.isFullyReceived}>✓ Received</template>
+                                                    <template if:false={line.isFullyReceived}>Mark Received</template>
+                                                </button>
+                                                <button
+                                                    class="row-btn"
+                                                    data-id={line.id}
+                                                    data-name={line.name}
+                                                    data-ordered={line.orderedQty}
+                                                    data-received={line.receivedQty}
+                                                    onclick={handleOpenReceiveQtyModal}
+                                                >
+                                                    Update Qty
+                                                </button>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasReceivingWorklist}>
+                    <p class="empty">No PO lines available for receiving updates.</p>
+                </template>
+            </section>
         </template>
 
         <template if:true={hasError}>
             <div class="error-box">Unable to load procurement dashboard data. Check object and field access.</div>
+        </template>
+
+        <template if:true={isReceiveQtyModalOpen}>
+            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Update received quantity" class="slds-modal slds-fade-in-open">
+                <div class="slds-modal__container">
+                    <header class="slds-modal__header">
+                        <h2 class="slds-text-heading_medium">Update Received Quantity</h2>
+                    </header>
+                    <div class="slds-modal__content slds-p-around_medium">
+                        <p class="modal-note">{selectedPoLineName}</p>
+                        <p class="modal-note">Ordered Qty: {selectedPoLineOrderedQty}</p>
+                        <lightning-input
+                            type="number"
+                            label="Received Quantity"
+                            min="0"
+                            value={receiveQtyInput}
+                            onchange={handleReceiveQtyInputChange}
+                        ></lightning-input>
+                        <template if:true={receiptUpdateError}>
+                            <p class="modal-error">{receiptUpdateError}</p>
+                        </template>
+                    </div>
+                    <footer class="slds-modal__footer">
+                        <lightning-button label="Cancel" onclick={handleCloseReceiveQtyModal}></lightning-button>
+                        <lightning-button variant="brand" label="Save" onclick={handleSaveReceiveQty}></lightning-button>
+                    </footer>
+                </div>
+            </section>
+            <div class="slds-backdrop slds-backdrop_open"></div>
         </template>
         </template>
     </section>

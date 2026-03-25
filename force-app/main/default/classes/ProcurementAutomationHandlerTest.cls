@@ -144,6 +144,89 @@ private class ProcurementAutomationHandlerTest {
         );
     }
 
+    @IsTest
+    static void testAutoCreatesInventoryForMultipleProductsOnReceipt() {
+        Supplier__c supplier = createSupplier();
+        Inventory__c fixtureInventory = getInventoryFixture();
+
+        Product__c productA = createProduct('Auto Product A ' + String.valueOf(DateTime.now().getTime()));
+        Product__c productB = createProduct('Auto Product B ' + String.valueOf(DateTime.now().getTime()));
+
+        Purchase_Order__c po = createPurchaseOrder(supplier.Id, fixtureInventory.Warehouse__c);
+        update new Purchase_Order__c(Id = po.Id, Status__c = 'Submitted');
+        update new Purchase_Order__c(Id = po.Id, Status__c = 'Approved');
+
+        PO_Line__c lineA = createPoLine(po.Id, productA.Id, 8, 15);
+        PO_Line__c lineB = createPoLine(po.Id, productB.Id, 5, 20);
+        DateTime marker = System.now();
+
+        Test.startTest();
+        update new PO_Line__c(Id = lineA.Id, Received_Qty__c = 8);
+        update new PO_Line__c(Id = lineB.Id, Received_Qty__c = 5);
+        Test.stopTest();
+
+        List<Inventory__c> createdInventory = [
+            SELECT Id, Product__c, Warehouse__c
+            FROM Inventory__c
+            WHERE Warehouse__c = :fixtureInventory.Warehouse__c
+                AND Product__c IN :new Set<Id>{productA.Id, productB.Id}
+        ];
+
+        System.assertEquals(2, createdInventory.size(), 'One inventory row per product should be auto-created.');
+
+        Set<Id> createdInventoryIds = new Set<Id>();
+        for (Inventory__c inv : createdInventory) {
+            createdInventoryIds.add(inv.Id);
+        }
+
+        List<Stock_Transaction__c> txns = [
+            SELECT Quantity__c, Type__c, Inventory__c
+            FROM Stock_Transaction__c
+            WHERE Inventory__c IN :createdInventoryIds
+                AND Type__c = 'In'
+                AND CreatedDate >= :marker
+        ];
+
+        System.assertEquals(2, txns.size(), 'Each product receipt should create one stock-in transaction.');
+    }
+
+    @IsTest
+    static void testReceiptRecalculatesProductCostAndSellingPrice() {
+        Supplier__c supplier = createSupplier();
+        Warehouse__c warehouse = createWarehouse();
+        Product__c product = createProduct('Pricing Test Product ' + String.valueOf(DateTime.now().getTime()));
+
+        insert new Inventory__c(
+            Name = 'INV-BASE-' + String.valueOf(DateTime.now().getTime()),
+            Product__c = product.Id,
+            Warehouse__c = warehouse.Id,
+            Quantity__c = 20,
+            Reserved_Qty__c = 0
+        );
+
+        Purchase_Order__c po = createPurchaseOrder(supplier.Id, warehouse.Id);
+        update new Purchase_Order__c(Id = po.Id, Status__c = 'Submitted');
+        update new Purchase_Order__c(Id = po.Id, Status__c = 'Approved');
+
+        PO_Line__c line = createPoLine(po.Id, product.Id, 10, 20);
+
+        Test.startTest();
+        update new PO_Line__c(Id = line.Id, Received_Qty__c = 10);
+        Test.stopTest();
+
+        Product__c refreshedProduct = [
+            SELECT Cost_Price__c, Selling_Price__c
+            FROM Product__c
+            WHERE Id = :product.Id
+            LIMIT 1
+        ];
+
+        // Weighted average: ((20 * 10) + (10 * 20)) / (20 + 10) = 13.33
+        System.assertEquals(13.33, refreshedProduct.Cost_Price__c, 'Cost price should move to weighted average cost.');
+        // Selling price with 30% gross margin target: 13.33 / 0.70 = 19.04
+        System.assertEquals(19.04, refreshedProduct.Selling_Price__c, 'Selling price should reflect target gross-margin pricing.');
+    }
+
     private static Supplier__c createSupplier() {
         Supplier__c supplier = new Supplier__c(
             Name = 'Test Supplier',
@@ -176,6 +259,17 @@ private class ProcurementAutomationHandlerTest {
         );
         insert po;
         return po;
+    }
+
+    private static Product__c createProduct(String nameValue) {
+        Product__c product = new Product__c(
+            Name = nameValue,
+            Cost_Price__c = 10,
+            Selling_Price__c = 15,
+            Is_Active__c = true
+        );
+        insert product;
+        return product;
     }
 
     private static PO_Line__c createPoLine(Id poId, Id productId, Decimal qty, Decimal unitPrice) {

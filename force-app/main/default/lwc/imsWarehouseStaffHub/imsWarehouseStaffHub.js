@@ -85,6 +85,10 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
         return this.dashboard?.criticalInventory || [];
     }
 
+    get inventoryMonitor() {
+        return this.dashboard?.inventoryMonitor || [];
+    }
+
     get hasPendingQueue() {
         return this.myPendingQueue.length > 0;
     }
@@ -97,6 +101,10 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
         return this.criticalInventory.length > 0;
     }
 
+    get hasInventoryMonitor() {
+        return this.inventoryMonitor.length > 0;
+    }
+
     get canCreateRequest() {
         return !!this.capabilities.canCreateRequests;
     }
@@ -107,6 +115,10 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
 
     get canReadInventory() {
         return !!this.capabilities.canReadInventory;
+    }
+
+    get canEditInventory() {
+        return !!this.capabilities.canEditInventory;
     }
 
     getStatusToneClass(status) {
@@ -218,21 +230,19 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
     }
 
     handleNewInRequest() {
-        const defaultValues = encodeDefaultFieldValues({
+        const defaultFieldValues = encodeDefaultFieldValues({
             Type__c: 'In',
-            Approval_Status__c: 'Draft',
-            Source_Type__c: 'Other'
+            Approval_Status__c: 'Draft'
         });
-        this.navigateToNewRequest(defaultValues);
+        this.navigateToNewRequest(defaultFieldValues);
     }
 
     handleNewOutRequest() {
-        const defaultValues = encodeDefaultFieldValues({
+        const defaultFieldValues = encodeDefaultFieldValues({
             Type__c: 'Out',
-            Approval_Status__c: 'Draft',
-            Out_Reason__c: 'Other'
+            Approval_Status__c: 'Draft'
         });
-        this.navigateToNewRequest(defaultValues);
+        this.navigateToNewRequest(defaultFieldValues);
     }
 
     navigateToNewRequest(defaultFieldValues) {
@@ -266,6 +276,10 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
 
     handleViewInventory(event) {
         this.navigateToRecord(event.currentTarget.dataset.id, 'view');
+    }
+
+    handleEditInventory(event) {
+        this.navigateToRecord(event.currentTarget.dataset.id, 'edit');
     }
 
     navigateToObjectList(objectApiName) {

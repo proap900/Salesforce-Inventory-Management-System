@@ -94,7 +94,6 @@ public with sharing class IMSUiController {
         @AuraEnabled public Boolean canCreateSuppliers;
         @AuraEnabled public Boolean canEditSuppliers;
         @AuraEnabled public Boolean canReadInventory;
-        @AuraEnabled public Boolean canCreateStockRequests;
     }
 
     public class ProcurementStatusLaneDTO {
@@ -181,15 +180,20 @@ public with sharing class IMSUiController {
 
     public class WarehouseInventoryDTO {
         @AuraEnabled public Id id;
+        @AuraEnabled public String name;
         @AuraEnabled public String productName;
         @AuraEnabled public String warehouseName;
+        @AuraEnabled public Decimal quantity;
         @AuraEnabled public Decimal availableQty;
         @AuraEnabled public Decimal reorderLevel;
+        @AuraEnabled public Decimal maxLevel;
+        @AuraEnabled public Date lastCountDate;
         @AuraEnabled public String stockStatus;
     }
 
     public class WarehouseCapabilitiesDTO {
         @AuraEnabled public Boolean canReadInventory;
+        @AuraEnabled public Boolean canEditInventory;
         @AuraEnabled public Boolean canReadRequests;
         @AuraEnabled public Boolean canCreateRequests;
         @AuraEnabled public Boolean canEditRequests;
@@ -207,6 +211,7 @@ public with sharing class IMSUiController {
         @AuraEnabled public List<WarehouseRequestDTO> myPendingQueue;
         @AuraEnabled public List<WarehouseRequestDTO> recentDecisions;
         @AuraEnabled public List<WarehouseInventoryDTO> criticalInventory;
+        @AuraEnabled public List<WarehouseInventoryDTO> inventoryMonitor;
     }
 
     public class SalesOrderDTO {
@@ -658,9 +663,76 @@ public with sharing class IMSUiController {
         return dashboard;
     }
 
+    @AuraEnabled
+    public static Id updatePoLineReceivedQty(Id poLineId, Decimal receivedQty) {
+        if (poLineId == null) {
+            throw new AuraHandledException('PO line id is required.');
+        }
+        if (receivedQty == null || receivedQty < 0) {
+            throw new AuraHandledException('Received quantity must be zero or greater.');
+        }
+
+        Schema.DescribeSObjectResult poLineDescribe = PO_Line__c.SObjectType.getDescribe();
+        if (!poLineDescribe.isAccessible() || !poLineDescribe.isUpdateable()) {
+            throw new AuraHandledException('You do not have permission to update PO lines.');
+        }
+
+        PO_Line__c line = [
+            SELECT Id, Quantity__c, Received_Qty__c, Purchase_Order__c
+            FROM PO_Line__c
+            WHERE Id = :poLineId
+            LIMIT 1
+        ];
+
+        if (line.Quantity__c != null && receivedQty > line.Quantity__c) {
+            throw new AuraHandledException('Received quantity cannot be greater than ordered quantity.');
+        }
+
+        line.Received_Qty__c = receivedQty;
+        
+        try {
+            update line;
+        } catch (DmlException e) {
+            throw new AuraHandledException('Validation Error: ' + e.getDmlMessage(0));
+        }
+
+        // Auto-mark parent PO as Received if all lines are now fully received
+        if (line.Purchase_Order__c != null) {
+            List<PO_Line__c> allPoLines = [
+                SELECT Id, Quantity__c, Received_Qty__c
+                FROM PO_Line__c
+                WHERE Purchase_Order__c = :line.Purchase_Order__c
+            ];
+            
+            Boolean allLinesFullyReceived = true;
+            for (PO_Line__c poLine : allPoLines) {
+                if (poLine.Quantity__c == null || poLine.Received_Qty__c == null || 
+                    poLine.Received_Qty__c < poLine.Quantity__c) {
+                    allLinesFullyReceived = false;
+                    break;
+                }
+            }
+            
+            if (allLinesFullyReceived && allPoLines.size() > 0) {
+                Purchase_Order__c po = new Purchase_Order__c(
+                    Id = line.Purchase_Order__c,
+                    Status__c = 'received'
+                );
+                try {
+                    update po;
+                } catch (DmlException e) {
+                    System.debug('Info: Could not update parent PO status: ' + e.getMessage());
+                }
+            }
+        }
+
+        return line.Id;
+    }
+
     @AuraEnabled(cacheable=true)
     public static WarehouseStaffDashboardDTO getWarehouseStaffDashboard(Integer limitSize) {
         Integer safeLimit = (limitSize == null || limitSize <= 0 || limitSize > 25) ? 10 : limitSize;
+        Integer monitorLimit = 250;
         Id currentUserId = UserInfo.getUserId();
 
         WarehouseStaffDashboardDTO dashboard = new WarehouseStaffDashboardDTO();
@@ -668,6 +740,7 @@ public with sharing class IMSUiController {
         dashboard.myPendingQueue = new List<WarehouseRequestDTO>();
         dashboard.recentDecisions = new List<WarehouseRequestDTO>();
         dashboard.criticalInventory = new List<WarehouseInventoryDTO>();
+        dashboard.inventoryMonitor = new List<WarehouseInventoryDTO>();
 
         List<Stock_Transaction_Request__c> myRequests = [
             SELECT Id, Name, Type__c, Approval_Status__c, Quantity__c,
@@ -744,23 +817,31 @@ public with sharing class IMSUiController {
 
         Integer lowStockCount = 0;
         for (Inventory__c inv : [
-            SELECT Id, Product__r.Name, Warehouse__r.Name, Available_Qty__c, Reorder_Level__c, Stock_Status__c
+            SELECT Id, Name, Product__r.Name, Warehouse__r.Name, Quantity__c, Available_Qty__c,
+                Reorder_Level__c, Max_Level__c, Last_Count_Date__c, Stock_Status__c
             FROM Inventory__c
-            WHERE Available_Qty__c != null
-                AND Reorder_Level__c != null
-            ORDER BY Available_Qty__c ASC
-            LIMIT 250
+            ORDER BY LastModifiedDate DESC
+            LIMIT :monitorLimit
         ]) {
-            if (inv.Available_Qty__c <= inv.Reorder_Level__c) {
+            WarehouseInventoryDTO row = new WarehouseInventoryDTO();
+            row.id = inv.Id;
+            row.name = inv.Name;
+            row.productName = (inv.Product__r == null) ? null : inv.Product__r.Name;
+            row.warehouseName = (inv.Warehouse__r == null) ? null : inv.Warehouse__r.Name;
+            row.quantity = inv.Quantity__c;
+            row.availableQty = inv.Available_Qty__c;
+            row.reorderLevel = inv.Reorder_Level__c;
+            row.maxLevel = inv.Max_Level__c;
+            row.lastCountDate = inv.Last_Count_Date__c;
+            row.stockStatus = inv.Stock_Status__c;
+
+            if (dashboard.inventoryMonitor.size() < monitorLimit) {
+                dashboard.inventoryMonitor.add(row);
+            }
+
+            if (inv.Available_Qty__c != null && inv.Reorder_Level__c != null && inv.Available_Qty__c <= inv.Reorder_Level__c) {
                 lowStockCount++;
                 if (dashboard.criticalInventory.size() < safeLimit) {
-                    WarehouseInventoryDTO row = new WarehouseInventoryDTO();
-                    row.id = inv.Id;
-                    row.productName = (inv.Product__r == null) ? null : inv.Product__r.Name;
-                    row.warehouseName = (inv.Warehouse__r == null) ? null : inv.Warehouse__r.Name;
-                    row.availableQty = inv.Available_Qty__c;
-                    row.reorderLevel = inv.Reorder_Level__c;
-                    row.stockStatus = inv.Stock_Status__c;
                     dashboard.criticalInventory.add(row);
                 }
             }
@@ -962,9 +1043,6 @@ public with sharing class IMSUiController {
         Schema.DescribeSObjectResult inventoryDesc = globalMap.get('Inventory__c').getDescribe();
         c.canReadInventory = inventoryDesc.isAccessible();
 
-        Schema.DescribeSObjectResult requestDesc = globalMap.get('Stock_Transaction_Request__c').getDescribe();
-        c.canCreateStockRequests = requestDesc.isCreateable();
-
         return c;
     }
 
@@ -994,6 +1072,7 @@ public with sharing class IMSUiController {
 
         Schema.DescribeSObjectResult inventoryDesc = globalMap.get('Inventory__c').getDescribe();
         c.canReadInventory = inventoryDesc.isAccessible();
+        c.canEditInventory = inventoryDesc.isUpdateable();
 
         Schema.DescribeSObjectResult requestDesc = globalMap.get('Stock_Transaction_Request__c').getDescribe();
         c.canReadRequests = requestDesc.isAccessible();
