@@ -120,6 +120,30 @@ private class ProcurementAutomationHandlerTest {
         System.assertEquals(3, txns[1].Quantity__c, 'Second increase should post delta 3.');
     }
 
+    @IsTest
+    static void testReceivedQtyCannotBeReducedAfterPosting() {
+        Supplier__c supplier = createSupplier();
+        Inventory__c inventory = getInventoryFixture();
+
+        Purchase_Order__c po = createPurchaseOrder(supplier.Id, inventory.Warehouse__c);
+        update new Purchase_Order__c(Id = po.Id, Status__c = 'Submitted');
+        update new Purchase_Order__c(Id = po.Id, Status__c = 'Approved');
+
+        PO_Line__c line = createPoLine(po.Id, inventory.Product__c, 10, 20);
+        update new PO_Line__c(Id = line.Id, Received_Qty__c = 6);
+
+        Database.SaveResult rollbackResult = Database.update(
+            new PO_Line__c(Id = line.Id, Received_Qty__c = 3),
+            false
+        );
+
+        System.assertEquals(false, rollbackResult.isSuccess(), 'Received Qty rollback must be blocked.');
+        System.assert(
+            rollbackResult.getErrors()[0].getMessage().contains('cannot be reduced'),
+            'Expected rollback prevention error message.'
+        );
+    }
+
     private static Supplier__c createSupplier() {
         Supplier__c supplier = new Supplier__c(
             Name = 'Test Supplier',

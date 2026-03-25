@@ -156,6 +156,11 @@ public with sharing class ProcurementAutomationHandler {
             }
 
             Decimal oldReceived = (oldLine.Received_Qty__c == null) ? 0 : oldLine.Received_Qty__c;
+            if (receivedQty < oldReceived) {
+                line.addError('Received Qty cannot be reduced after receipt is posted.');
+                continue;
+            }
+
             if (receivedQty <= oldReceived) {
                 continue;
             }

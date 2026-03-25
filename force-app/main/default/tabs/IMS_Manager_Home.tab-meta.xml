@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
+    <description>Manager home dashboard for IMS operations, approvals, and analytics.</description>
+    <label>Manager Home</label>
+    <lwcComponent>imsManagerHubTab</lwcComponent>
+    <motif>Custom61: Stopwatch</motif>
+</CustomTab>

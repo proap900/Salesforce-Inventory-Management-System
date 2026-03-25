@@ -8,24 +8,32 @@
     <custom>true</custom>
     <description>IMS Warehouse Staff Profile - Min access Salesforce license with IMS_Staff permission set</description>
     <tabVisibilities>
+        <tab>IMS_Warehouse_Home</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
+        <tab>IMS_Navigation_Hub</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
         <tab>IMS_Inventory</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Invoices</tab>
-        <visibility>DefaultOn</visibility>
+        <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Order_Line_Items</tab>
-        <visibility>DefaultOn</visibility>
+        <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Orders</tab>
-        <visibility>DefaultOn</visibility>
+        <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_PO_Lines</tab>
-        <visibility>DefaultOn</visibility>
+        <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Procurement_Hub</tab>
@@ -37,7 +45,7 @@
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Purchase_Orders</tab>
-        <visibility>DefaultOn</visibility>
+        <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Stock_Requests</tab>
@@ -49,7 +57,7 @@
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Suppliers</tab>
-        <visibility>DefaultOn</visibility>
+        <visibility>Hidden</visibility>
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Warehouses</tab>

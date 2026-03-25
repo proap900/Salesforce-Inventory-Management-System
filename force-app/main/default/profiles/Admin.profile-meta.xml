@@ -15,6 +15,14 @@
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
     <tabVisibilities>
+        <tab>IMS_Manager_Home</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
+        <tab>IMS_Navigation_Hub</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
         <tab>IMS_Order_Line_Items</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
@@ -39,6 +47,10 @@
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
     <tabVisibilities>
+        <tab>IMS_Sales_Home</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
         <tab>IMS_Stock_Requests</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
@@ -48,6 +60,10 @@
     </tabVisibilities>
     <tabVisibilities>
         <tab>IMS_Suppliers</tab>
+        <visibility>DefaultOn</visibility>
+    </tabVisibilities>
+    <tabVisibilities>
+        <tab>IMS_Warehouse_Home</tab>
         <visibility>DefaultOn</visibility>
     </tabVisibilities>
     <tabVisibilities>

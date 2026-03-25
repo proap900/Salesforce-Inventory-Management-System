@@ -1,10 +1,23 @@
 .hub-wrap {
+    position: relative;
     min-height: 100vh;
     padding: 1.2rem;
     background:
         radial-gradient(circle at 12% 0%, rgba(3, 105, 161, 0.16), transparent 30%),
         radial-gradient(circle at 88% 12%, rgba(13, 148, 136, 0.12), transparent 30%),
         linear-gradient(160deg, #f6fbff 0%, #f3f8ff 46%, #f8fff9 100%);
+}
+
+.loading-overlay {
+    position: absolute;
+    inset: 0;
+    z-index: 3;
+    border-radius: 1rem;
+    background: rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(1px);
 }
 
 .hero {
@@ -19,6 +32,10 @@
     box-shadow: 0 12px 22px rgba(16, 42, 67, 0.1);
 }
 
+.hero-main {
+    flex: 1;
+}
+
 .hero h1 {
     margin: 0;
     font-size: 1.6rem;
@@ -31,10 +48,114 @@
     color: #486581;
 }
 
+.hero-chip-row {
+    margin-top: 0.5rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 0.5rem;
+}
+
+.hero-chip {
+    display: flex;
+    flex-direction: column;
+    gap: 0.1rem;
+    padding: 0.35rem 0.45rem;
+    border-radius: 0.82rem;
+    border: 1px solid;
+    border-left-width: 4px;
+    font-size: 0.7rem;
+    line-height: 1.2;
+}
+
+.hero-chip.tone-draft {
+    background: #fef2f2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #7f1d1d;
+}
+
+.hero-chip.tone-pending {
+    background: #fffbeb;
+    border-color: #fde68a;
+    border-left-color: #d97706;
+    color: #92400e;
+}
+
+.hero-chip.tone-approved {
+    background: #f0fdf4;
+    border-color: #bbf7d0;
+    border-left-color: #16a34a;
+    color: #166534;
+}
+
+.hero-chip.tone-rejected {
+    background: #fee2e2;
+    border-color: #fecaca;
+    border-left-color: #dc2626;
+    color: #7f1d1d;
+}
+
+.chip-count {
+    font-size: 1.15rem;
+    font-weight: 700;
+}
+
 .hero-actions {
     display: flex;
     gap: 0.5rem;
     flex-wrap: wrap;
+}
+
+.skeleton-wrap {
+    margin-top: 0.95rem;
+}
+
+.skeleton-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 0.75rem;
+}
+
+.skeleton-card,
+.skeleton-panel {
+    border-radius: 0.9rem;
+    border: 1px solid #d9e2ec;
+    background: linear-gradient(90deg, #edf2f7 20%, #f8fafc 40%, #edf2f7 60%);
+    background-size: 200% 100%;
+    animation: shimmer 1.4s linear infinite;
+}
+
+.skeleton-card {
+    height: 105px;
+}
+
+.skeleton-panel {
+    margin-top: 0.85rem;
+    height: 160px;
+}
+
+.filter-strip {
+    margin-top: 0.9rem;
+    display: flex;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+}
+
+.filter-chip {
+    border: 1px solid #bcccdc;
+    border-radius: 999px;
+    padding: 0.25rem 0.7rem;
+    background: #fff;
+    color: #334e68;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.filter-chip.active {
+    border-color: #0369a1;
+    background: #e0f2fe;
+    color: #075985;
 }
 
 .kpi-grid {
@@ -190,6 +311,11 @@
     padding: 0.55rem;
 }
 
+.overdue-card {
+    border-color: #f5c2c7;
+    background: #fff7f7;
+}
+
 .lane-card-top {
     display: flex;
     justify-content: space-between;
@@ -277,18 +403,54 @@ table {
 th,
 td {
     text-align: left;
-    padding: 0.65rem 0.8rem;
+    padding: 0.48rem 0.5rem;
     border-bottom: 1px solid #eef2f7;
-    font-size: 0.82rem;
+    font-size: 0.78rem;
     color: #243b53;
     white-space: nowrap;
 }
 
 th {
-    font-size: 0.73rem;
+    font-size: 0.7rem;
     color: #627d98;
     text-transform: uppercase;
     letter-spacing: 0.03em;
+    padding: 0;
+}
+
+.header-btn {
+    display: block;
+    width: 100%;
+    text-align: left;
+    border: none;
+    background: none;
+    color: #627d98;
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    padding: 0.48rem 0.5rem;
+    cursor: pointer;
+    transition: color 0.15s ease-in-out;
+}
+
+.header-btn:hover {
+    color: #102a43;
+    font-weight: 600;
+}
+
+.overdue-row td {
+    background: #fff9f9;
+}
+
+.overdue-chip {
+    margin-left: 0.35rem;
+    display: inline-block;
+    border-radius: 999px;
+    padding: 0.05rem 0.45rem;
+    font-size: 0.68rem;
+    font-weight: 600;
+    color: #991b1b;
+    background: #fee2e2;
 }
 
 .status {
@@ -309,6 +471,71 @@ th {
     color: #166534;
 }
 
+.status-chip {
+    display: inline-flex;
+    align-items: center;
+    border-radius: 999px;
+    padding: 0.08rem 0.35rem;
+    font-size: 0.65rem;
+    font-weight: 500;
+    white-space: nowrap;
+}
+
+.status-chip.tone-draft {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.status-chip.tone-pending {
+    background: #fef3c7;
+    border: 1px solid #fde68a;
+    color: #92400e;
+}
+
+.status-chip.tone-approved {
+    background: #dcfce7;
+    border: 1px solid #bbf7d0;
+    color: #166534;
+}
+
+.status-chip.tone-rejected {
+    background: #fee2e2;
+    border: 1px solid #fecaca;
+    color: #991b1b;
+}
+
+.status-chip.tone-neutral {
+    background: #f3f4f6;
+    border: 1px solid #d1d5db;
+    color: #4b5563;
+}
+
+.summary-footer {
+    display: flex;
+    gap: 0.3rem;
+    padding: 0.5rem 0.5rem;
+    background: #f8fafc;
+    border-top: 1px solid #eef2f7;
+    flex-wrap: wrap;
+}
+
+.footer-item {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    padding: 0.14rem 0.38rem;
+    background: #f1f5f9;
+    border-radius: 0.5rem;
+    font-size: 0.64rem;
+    color: #475569;
+}
+
+.footer-item strong {
+    color: #102a43;
+    font-weight: 700;
+}
+
 .status-draft {
     background: #e0f2fe;
     color: #075985;
@@ -316,12 +543,20 @@ th {
 
 .row-btn {
     border: 1px solid #bcccdc;
-    border-radius: 0.55rem;
-    padding: 0.2rem 0.5rem;
+    border-radius: 0.4rem;
     background: #fff;
     color: #334e68;
-    font-size: 0.75rem;
+    padding: 0.2rem 0.4rem;
+    font-size: 0.68rem;
     cursor: pointer;
+    transition: all 0.15s ease-in-out;
+    white-space: nowrap;
+}
+
+.row-btn:hover {
+    background: #f0f4f8;
+    border-color: #7fa1b8;
+    color: #102a43;
 }
 
 .empty {
@@ -341,6 +576,16 @@ th {
 
 .panel-wide {
     margin-top: 0.85rem;
+}
+
+@keyframes shimmer {
+    0% {
+        background-position: 200% 0;
+    }
+
+    100% {
+        background-position: -200% 0;
+    }
 }
 
 @media (max-width: 1024px) {

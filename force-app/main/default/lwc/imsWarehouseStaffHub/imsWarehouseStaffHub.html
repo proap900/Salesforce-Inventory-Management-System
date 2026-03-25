@@ -1,0 +1,272 @@
+<template>
+    <section class="staff-wrap">
+        <template if:true={isLoading}>
+            <div class="loading-overlay">
+                <lightning-spinner alternative-text="Loading warehouse staff dashboard" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
+        <header class="hero">
+            <div class="hero-main">
+                <h1>Warehouse Operations Desk</h1>
+                <p>Daily workbench for warehouse staff: create stock requests, monitor request outcomes, and track low-stock signals.</p>
+                <div class="hero-chip-row">
+                    <span class="hero-chip tone-draft">
+                        <span class="chip-count">{myDraftRequests}</span>
+                        <span>My Drafts</span>
+                    </span>
+                    <span class="hero-chip tone-pending">
+                        <span class="chip-count">{mySubmittedRequests}</span>
+                        <span>Submitted</span>
+                    </span>
+                    <span class="hero-chip tone-rejected">
+                        <span class="chip-count">{myRejectedRequests}</span>
+                        <span>Rejected</span>
+                    </span>
+                </div>
+            </div>
+            <div class="hero-actions">
+                <lightning-button variant="neutral" label="Refresh" onclick={handleRefresh} disabled={isLoading}></lightning-button>
+                <template if:true={canReadRequests}>
+                    <lightning-button label="Request List" onclick={handleOpenRequests}></lightning-button>
+                </template>
+                <template if:true={canReadInventory}>
+                    <lightning-button label="Inventory List" onclick={handleOpenInventory}></lightning-button>
+                </template>
+            </div>
+        </header>
+
+        <template if:true={hasData}>
+            <section class="kpi-grid">
+                <article class="kpi-card accent-blue">
+                    <span class="kpi-label">My Draft Requests</span>
+                    <span class="kpi-value">{myDraftRequests}</span>
+                </article>
+
+                <article class="kpi-card accent-amber">
+                    <span class="kpi-label">My Submitted Requests</span>
+                    <span class="kpi-value">{mySubmittedRequests}</span>
+                </article>
+
+                <article class="kpi-card accent-red">
+                    <span class="kpi-label">My Rejected Requests</span>
+                    <span class="kpi-value">{myRejectedRequests}</span>
+                </article>
+
+                <article class="kpi-card accent-green">
+                    <span class="kpi-label">Low Stock Alerts</span>
+                    <span class="kpi-value">{lowStockItems}</span>
+                </article>
+            </section>
+
+            <section class="action-strip">
+                <template if:true={canCreateRequest}>
+                    <lightning-button variant="brand" label="New Stock In Request" onclick={handleNewInRequest}></lightning-button>
+                    <lightning-button variant="brand-outline" label="New Stock Out Request" onclick={handleNewOutRequest}></lightning-button>
+                </template>
+            </section>
+
+            <section class="analytics-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <h2>Request Mix (Last 30 Days)</h2>
+                    </div>
+                    <div class="metric-row">
+                        <div>
+                            <div class="metric-label">Stock In Qty</div>
+                            <lightning-formatted-number value={inRequests30d} maximum-fraction-digits="0"></lightning-formatted-number>
+                        </div>
+                        <div>
+                            <div class="metric-label">Stock Out Qty</div>
+                            <lightning-formatted-number value={outRequests30d} maximum-fraction-digits="0"></lightning-formatted-number>
+                        </div>
+                    </div>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <h2>Approval Success</h2>
+                    </div>
+                    <div class="metric-big">
+                        <lightning-formatted-number value={requestApprovalRatePct} maximum-fraction-digits="1"></lightning-formatted-number>%
+                    </div>
+                    <div class="metric-foot">Approved requests as a percentage of resolved (approved/rejected) requests.</div>
+                </article>
+            </section>
+
+            <section class="content-grid">
+                <article class="panel">
+                    <div class="panel-header">
+                        <h2>My Pending Queue</h2>
+                        <span>{myPendingQueue.length} items</span>
+                    </div>
+                    <template if:true={hasPendingQueue}>
+                        <div class="table-shell">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <button class="header-btn" data-sort="name" onclick={handleSortPendingQueue}>
+                                                {pendingQueueHeaderRequest}
+                                            </button>
+                                        </th>
+                                        <th>Type</th>
+                                        <th>Qty</th>
+                                        <th>Inventory</th>
+                                        <th>Date</th>
+                                        <th>
+                                            <button class="header-btn" data-sort="status" onclick={handleSortPendingQueue}>
+                                                {pendingQueueHeaderStatus}
+                                            </button>
+                                        </th>
+                                        <th></th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={sortedPendingQueue} for:item="row">
+                                        <tr key={row.id}>
+                                            <td>{row.name}</td>
+                                            <td>{row.type}</td>
+                                            <td>{row.quantity}</td>
+                                            <td>{row.inventoryName}</td>
+                                            <td>
+                                                <lightning-formatted-date-time value={row.requestedDate} year="numeric" month="short" day="2-digit" hour="2-digit" minute="2-digit"></lightning-formatted-date-time>
+                                            </td>
+                                            <td>
+                                                <span class="status-chip {row.statusClass}">{row.status}</span>
+                                            </td>
+                                            <td>
+                                                <button class="row-btn" data-id={row.id} onclick={handleViewRequest}>View</button>
+                                            </td>
+                                            <td>
+                                                <button class="row-btn" data-id={row.id} onclick={handleEditRequest}>Edit</button>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer class="summary-footer">
+                            <span class="footer-item">
+                                <strong>{hasPendingQueue}</strong>
+                                Total
+                            </span>
+                        </footer>
+                    </template>
+                    <template if:false={hasPendingQueue}>
+                        <p class="empty">No submitted requests in your queue right now.</p>
+                    </template>
+                </article>
+
+                <article class="panel">
+                    <div class="panel-header">
+                        <h2>Recent Decisions</h2>
+                        <span>{recentDecisions.length} items</span>
+                    </div>
+                    <template if:true={hasRecentDecisions}>
+                        <div class="table-shell">
+                            <table>
+                                <thead>
+                                    <tr>
+                                        <th>
+                                            <button class="header-btn" data-sort="name" onclick={handleSortRecentDecisions}>
+                                                {recentDecisionsHeaderRequest}
+                                            </button>
+                                        </th>
+                                        <th>
+                                            <button class="header-btn" data-sort="status" onclick={handleSortRecentDecisions}>
+                                                {recentDecisionsHeaderStatus}
+                                            </button>
+                                        </th>
+                                        <th>Qty</th>
+                                        <th>Remarks</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <template for:each={sortedRecentDecisions} for:item="row">
+                                        <tr key={row.id}>
+                                            <td>{row.name}</td>
+                                            <td>
+                                                <span class="status-chip {row.statusClass}">{row.status}</span>
+                                            </td>
+                                            <td>{row.quantity}</td>
+                                            <td>{row.managerRemarks}</td>
+                                            <td>
+                                                <button class="row-btn" data-id={row.id} onclick={handleViewRequest}>View</button>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                            </table>
+                        </div>
+                        <footer class="summary-footer">
+                            <span class="footer-item">
+                                <strong>{recentApprovedCount}</strong>
+                                Approved
+                            </span>
+                            <span class="footer-item">
+                                <strong>{recentRejectedCount}</strong>
+                                Rejected
+                            </span>
+                            <span class="footer-item">
+                                <strong>{recentDecisions.length}</strong>
+                                Total
+                            </span>
+                        </footer>
+                    </template>
+                    <template if:false={hasRecentDecisions}>
+                        <p class="empty">No approved or rejected requests yet.</p>
+                    </template>
+                </article>
+            </section>
+
+            <section class="panel panel-wide">
+                <div class="panel-header">
+                    <h2>Critical Inventory to Watch</h2>
+                    <span>{criticalInventory.length} items</span>
+                </div>
+                <template if:true={hasCriticalInventory}>
+                    <div class="table-shell">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>Product</th>
+                                    <th>Warehouse</th>
+                                    <th>Available</th>
+                                    <th>Reorder</th>
+                                    <th>Status</th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={criticalInventory} for:item="row">
+                                    <tr key={row.id}>
+                                        <td>{row.productName}</td>
+                                        <td>{row.warehouseName}</td>
+                                        <td>{row.availableQty}</td>
+                                        <td>{row.reorderLevel}</td>
+                                        <td>
+                                            <span class="status-chip tone-rejected">{row.stockStatus}</span>
+                                        </td>
+                                        <td>
+                                            <button class="row-btn" data-id={row.id} onclick={handleViewInventory}>View</button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasCriticalInventory}>
+                    <p class="empty">No critical low-stock items currently.</p>
+                </template>
+            </section>
+        </template>
+
+        <template if:true={error}>
+            <div class="error-box">Unable to load warehouse staff dashboard. Check IMS permissions and try refresh.</div>
+        </template>
+    </section>
+</template>

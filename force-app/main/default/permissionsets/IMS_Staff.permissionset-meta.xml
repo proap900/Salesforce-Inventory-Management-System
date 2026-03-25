@@ -4,6 +4,10 @@
         <apexClass>IMSExperienceController</apexClass>
         <enabled>true</enabled>
     </classAccesses>
+    <classAccesses>
+        <apexClass>IMSUiController</apexClass>
+        <enabled>true</enabled>
+    </classAccesses>
     <description>Warehouse staff access to create stock transactions and view stock.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>IMS Staff</label>

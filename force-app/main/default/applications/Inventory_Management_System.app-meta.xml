@@ -14,6 +14,10 @@
     <isOmniPinnedViewEnabled>false</isOmniPinnedViewEnabled>
     <label>Inventory Management System</label>
     <navType>Standard</navType>
+    <tabs>IMS_Navigation_Hub</tabs>
+    <tabs>IMS_Manager_Home</tabs>
+    <tabs>IMS_Sales_Home</tabs>
+    <tabs>IMS_Warehouse_Home</tabs>
     <tabs>Product__c</tabs>
     <tabs>Inventory__c</tabs>
     <tabs>Warehouse__c</tabs>

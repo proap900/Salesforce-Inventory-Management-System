@@ -14,6 +14,7 @@ public with sharing class IMSUiController {
     };
 
     private static final Map<String, List<String>> OBJECT_FIELDS = new Map<String, List<String>>{
+        'Product__c' => new List<String>{'Name', 'SKU__c', 'Category__c', 'Selling_Price__c', 'Cost_Price__c', 'Margin__c', 'Description__c', 'Unit_of_Measure__c', 'Is_Active__c', 'Image__c'},
         'Inventory__c' => new List<String>{'Name', 'Product__c', 'Warehouse__c', 'Quantity__c', 'Reserved_Qty__c', 'Available_Qty__c', 'Stock_Status__c', 'Reorder_Level__c', 'Max_Level__c', 'Last_Count_Date__c'},
         'Warehouse__c' => new List<String>{'Name', 'Location__c', 'Manager__c', 'Capacity__c', 'Current_Utilization__c', 'Utilization_Pct__c', 'Is_Active__c'},
         'Supplier__c' => new List<String>{'Name', 'Contact_Person__c', 'Email__c', 'Phone__c', 'Lead_Time_Days__c', 'Rating__c', 'Is_Active__c'},
@@ -101,6 +102,169 @@ public with sharing class IMSUiController {
         @AuraEnabled public String label;
         @AuraEnabled public Integer count;
         @AuraEnabled public List<ProcurementOrderDTO> records;
+    }
+
+    public class ManagerRequestDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String name;
+        @AuraEnabled public String type;
+        @AuraEnabled public String status;
+        @AuraEnabled public Decimal quantity;
+        @AuraEnabled public String inventoryName;
+        @AuraEnabled public String sourceType;
+        @AuraEnabled public String outReason;
+        @AuraEnabled public String requestedByName;
+        @AuraEnabled public Datetime requestedDate;
+        @AuraEnabled public String reference;
+    }
+
+    public class ManagerOrderDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String orderNumber;
+        @AuraEnabled public String customerName;
+        @AuraEnabled public String status;
+        @AuraEnabled public Date orderDate;
+        @AuraEnabled public Decimal totalAmount;
+    }
+
+    public class ManagerPurchaseOrderDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String poNumber;
+        @AuraEnabled public String supplierName;
+        @AuraEnabled public String status;
+        @AuraEnabled public Date expectedDate;
+        @AuraEnabled public Decimal totalAmount;
+    }
+
+    public class ManagerCapabilitiesDTO {
+        @AuraEnabled public Boolean canReadOrders;
+        @AuraEnabled public Boolean canReadPurchaseOrders;
+        @AuraEnabled public Boolean canReadStockRequests;
+        @AuraEnabled public Boolean canApproveStockRequests;
+        @AuraEnabled public Boolean canCreateStockTransactions;
+    }
+
+    public class ManagerDashboardDTO {
+        @AuraEnabled public Integer pendingApprovals;
+        @AuraEnabled public Integer pendingProcurementApprovals;
+        @AuraEnabled public Integer pendingSalesApprovals;
+        @AuraEnabled public Integer openPurchaseOrders;
+        @AuraEnabled public Integer openSalesOrders;
+        @AuraEnabled public Integer lowStockItems;
+        @AuraEnabled public Decimal purchaseValue30d;
+        @AuraEnabled public Decimal salesValue30d;
+        @AuraEnabled public Decimal supplyOpenQty;
+        @AuraEnabled public Decimal demandOpenQty;
+        @AuraEnabled public Decimal fulfillmentRatePct;
+        @AuraEnabled public Decimal purchaseVsSalesPct;
+        @AuraEnabled public Decimal supplyVsDemandPct;
+        @AuraEnabled public ManagerCapabilitiesDTO capabilities;
+        @AuraEnabled public List<ManagerRequestDTO> procurementApprovalQueue;
+        @AuraEnabled public List<ManagerRequestDTO> salesApprovalQueue;
+        @AuraEnabled public List<ManagerOrderDTO> salesPipeline;
+        @AuraEnabled public List<ManagerPurchaseOrderDTO> procurementPipeline;
+    }
+
+    public class WarehouseRequestDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String name;
+        @AuraEnabled public String type;
+        @AuraEnabled public String status;
+        @AuraEnabled public Decimal quantity;
+        @AuraEnabled public String inventoryName;
+        @AuraEnabled public String sourceType;
+        @AuraEnabled public String outReason;
+        @AuraEnabled public Datetime requestedDate;
+        @AuraEnabled public String managerRemarks;
+        @AuraEnabled public String reference;
+    }
+
+    public class WarehouseInventoryDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String productName;
+        @AuraEnabled public String warehouseName;
+        @AuraEnabled public Decimal availableQty;
+        @AuraEnabled public Decimal reorderLevel;
+        @AuraEnabled public String stockStatus;
+    }
+
+    public class WarehouseCapabilitiesDTO {
+        @AuraEnabled public Boolean canReadInventory;
+        @AuraEnabled public Boolean canReadRequests;
+        @AuraEnabled public Boolean canCreateRequests;
+        @AuraEnabled public Boolean canEditRequests;
+    }
+
+    public class WarehouseStaffDashboardDTO {
+        @AuraEnabled public Integer myDraftRequests;
+        @AuraEnabled public Integer mySubmittedRequests;
+        @AuraEnabled public Integer myRejectedRequests;
+        @AuraEnabled public Integer lowStockItems;
+        @AuraEnabled public Decimal inRequests30d;
+        @AuraEnabled public Decimal outRequests30d;
+        @AuraEnabled public Decimal requestApprovalRatePct;
+        @AuraEnabled public WarehouseCapabilitiesDTO capabilities;
+        @AuraEnabled public List<WarehouseRequestDTO> myPendingQueue;
+        @AuraEnabled public List<WarehouseRequestDTO> recentDecisions;
+        @AuraEnabled public List<WarehouseInventoryDTO> criticalInventory;
+    }
+
+    public class SalesOrderDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String orderNumber;
+        @AuraEnabled public String customerName;
+        @AuraEnabled public String status;
+        @AuraEnabled public Date orderDate;
+        @AuraEnabled public Decimal totalAmount;
+    }
+
+    public class SalesInvoiceDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String invoiceNumber;
+        @AuraEnabled public String status;
+        @AuraEnabled public Date dueDate;
+        @AuraEnabled public Decimal total;
+        @AuraEnabled public String orderNumber;
+    }
+
+    public class SalesRiskInventoryDTO {
+        @AuraEnabled public Id id;
+        @AuraEnabled public String productName;
+        @AuraEnabled public String warehouseName;
+        @AuraEnabled public Decimal availableQty;
+        @AuraEnabled public Decimal reorderLevel;
+        @AuraEnabled public String stockStatus;
+    }
+
+    public class SalesOfficerCapabilitiesDTO {
+        @AuraEnabled public Boolean canReadOrders;
+        @AuraEnabled public Boolean canCreateOrders;
+        @AuraEnabled public Boolean canEditOrders;
+        @AuraEnabled public Boolean canReadOrderLines;
+        @AuraEnabled public Boolean canCreateOrderLines;
+        @AuraEnabled public Boolean canReadInvoices;
+        @AuraEnabled public Boolean canCreateInvoices;
+        @AuraEnabled public Boolean canEditInvoices;
+        @AuraEnabled public Boolean canReadInventory;
+    }
+
+    public class SalesOfficerDashboardDTO {
+        @AuraEnabled public Integer openOrders;
+        @AuraEnabled public Integer partiallyFulfilledOrders;
+        @AuraEnabled public Integer draftInvoices;
+        @AuraEnabled public Integer overdueInvoices;
+        @AuraEnabled public Integer lowStockRiskItems;
+        @AuraEnabled public Decimal salesValue30d;
+        @AuraEnabled public Decimal invoicedValue30d;
+        @AuraEnabled public Decimal pipelineAmount;
+        @AuraEnabled public Decimal openDemandQty;
+        @AuraEnabled public Decimal availableStockQty;
+        @AuraEnabled public Decimal fulfillmentRatePct;
+        @AuraEnabled public Decimal invoiceCollectionPct;
+        @AuraEnabled public SalesOfficerCapabilitiesDTO capabilities;
+        @AuraEnabled public List<SalesOrderDTO> orderPipeline;
+        @AuraEnabled public List<SalesInvoiceDTO> invoiceWorklist;
+        @AuraEnabled public List<SalesRiskInventoryDTO> lowStockRisk;
     }
 
     @AuraEnabled(cacheable=true)
@@ -197,13 +361,18 @@ public with sharing class IMSUiController {
         List<Purchase_Order__c> purchaseOrders = [
             SELECT Id, Name, PO_Number__c, Status__c, Expected_Date__c, Total_Amount__c, Supplier__r.Name
             FROM Purchase_Order__c
-            ORDER BY LastModifiedDate DESC
+            WHERE Status__c = 'Draft'
+                OR Status__c = 'Submitted'
+                OR Status__c = 'Approved'
+                OR Status__c = 'Received'
+                OR Status__c = null
+            ORDER BY Expected_Date__c ASC NULLS LAST, LastModifiedDate DESC
             LIMIT 200
         ];
 
         Integer openOrderCount = 0;
         for (Purchase_Order__c po : purchaseOrders) {
-            String status = po.Status__c;
+            String status = normalizeProcurementStatus(po.Status__c);
             Boolean isOpen = status == null ||
                 status == 'Draft' ||
                 status == 'Submitted' ||
@@ -212,15 +381,7 @@ public with sharing class IMSUiController {
             if (isOpen) {
                 openOrderCount++;
                 if (dashboard.urgentPurchaseOrders.size() < safeLimit) {
-                    ProcurementOrderDTO row = new ProcurementOrderDTO();
-                    row.id = po.Id;
-                    row.name = po.Name;
-                    row.poNumber = po.PO_Number__c;
-                    row.supplierName = (po.Supplier__r == null) ? null : po.Supplier__r.Name;
-                    row.status = po.Status__c;
-                    row.expectedDate = po.Expected_Date__c;
-                    row.totalAmount = po.Total_Amount__c;
-                    dashboard.urgentPurchaseOrders.add(row);
+                    dashboard.urgentPurchaseOrders.add(toProcurementOrderDTO(po, status));
                 }
             }
 
@@ -228,15 +389,7 @@ public with sharing class IMSUiController {
                 ProcurementStatusLaneDTO lane = lanesByKey.get(status);
                 lane.count = lane.count + 1;
                 if (lane.records.size() < safeLimit) {
-                    ProcurementOrderDTO laneRow = new ProcurementOrderDTO();
-                    laneRow.id = po.Id;
-                    laneRow.name = po.Name;
-                    laneRow.poNumber = po.PO_Number__c;
-                    laneRow.supplierName = (po.Supplier__r == null) ? null : po.Supplier__r.Name;
-                    laneRow.status = po.Status__c;
-                    laneRow.expectedDate = po.Expected_Date__c;
-                    laneRow.totalAmount = po.Total_Amount__c;
-                    lane.records.add(laneRow);
+                    lane.records.add(toProcurementOrderDTO(po, status));
                 }
             }
         }
@@ -305,6 +458,487 @@ public with sharing class IMSUiController {
         return dashboard;
     }
 
+    @AuraEnabled(cacheable=true)
+    public static ManagerDashboardDTO getManagerDashboard(Integer limitSize) {
+        Integer safeLimit = (limitSize == null || limitSize <= 0 || limitSize > 25) ? 10 : limitSize;
+        ManagerDashboardDTO dashboard = new ManagerDashboardDTO();
+        dashboard.capabilities = getManagerCapabilities();
+        dashboard.procurementApprovalQueue = new List<ManagerRequestDTO>();
+        dashboard.salesApprovalQueue = new List<ManagerRequestDTO>();
+        dashboard.salesPipeline = new List<ManagerOrderDTO>();
+        dashboard.procurementPipeline = new List<ManagerPurchaseOrderDTO>();
+
+        List<Stock_Transaction_Request__c> submittedRequests = [
+            SELECT Id, Name, Type__c, Approval_Status__c, Quantity__c,
+                Inventory__r.Name, Source_Type__c, Out_Reason__c,
+                Requested_By__r.Name, Requested_Date__c, Reference__c
+            FROM Stock_Transaction_Request__c
+            WHERE Approval_Status__c = 'Submitted'
+            ORDER BY Requested_Date__c ASC NULLS LAST, LastModifiedDate ASC
+            LIMIT 200
+        ];
+
+        Integer procurementApprovals = 0;
+        Integer salesApprovals = 0;
+
+        for (Stock_Transaction_Request__c req : submittedRequests) {
+            ManagerRequestDTO row = new ManagerRequestDTO();
+            row.id = req.Id;
+            row.name = req.Name;
+            row.type = req.Type__c;
+            row.status = req.Approval_Status__c;
+            row.quantity = req.Quantity__c;
+            row.inventoryName = (req.Inventory__r == null) ? null : req.Inventory__r.Name;
+            row.sourceType = req.Source_Type__c;
+            row.outReason = req.Out_Reason__c;
+            row.requestedByName = (req.Requested_By__r == null) ? null : req.Requested_By__r.Name;
+            row.requestedDate = req.Requested_Date__c;
+            row.reference = req.Reference__c;
+
+            if (req.Type__c == 'In') {
+                procurementApprovals++;
+                if (dashboard.procurementApprovalQueue.size() < safeLimit) {
+                    dashboard.procurementApprovalQueue.add(row);
+                }
+            } else if (req.Type__c == 'Out') {
+                salesApprovals++;
+                if (dashboard.salesApprovalQueue.size() < safeLimit) {
+                    dashboard.salesApprovalQueue.add(row);
+                }
+            }
+        }
+
+        dashboard.pendingProcurementApprovals = procurementApprovals;
+        dashboard.pendingSalesApprovals = salesApprovals;
+        dashboard.pendingApprovals = procurementApprovals + salesApprovals;
+
+        List<Purchase_Order__c> purchaseOrders = [
+            SELECT Id, PO_Number__c, Status__c, Expected_Date__c, Total_Amount__c, Supplier__r.Name
+            FROM Purchase_Order__c
+            WHERE Status__c = 'Draft'
+                OR Status__c = 'Submitted'
+                OR Status__c = 'Approved'
+            ORDER BY Expected_Date__c ASC NULLS LAST, LastModifiedDate DESC
+            LIMIT 200
+        ];
+
+        dashboard.openPurchaseOrders = purchaseOrders.size();
+        for (Purchase_Order__c po : purchaseOrders) {
+            if (dashboard.procurementPipeline.size() >= safeLimit) {
+                break;
+            }
+            ManagerPurchaseOrderDTO row = new ManagerPurchaseOrderDTO();
+            row.id = po.Id;
+            row.poNumber = po.PO_Number__c;
+            row.supplierName = (po.Supplier__r == null) ? null : po.Supplier__r.Name;
+            row.status = normalizeProcurementStatus(po.Status__c);
+            row.expectedDate = po.Expected_Date__c;
+            row.totalAmount = po.Total_Amount__c;
+            dashboard.procurementPipeline.add(row);
+        }
+
+        List<Order__c> salesOrders = [
+            SELECT Id, Order_Number__c, Customer_Name__c, Status__c, Order_Date__c, Total_Amount__c
+            FROM Order__c
+            WHERE Status__c = 'Draft'
+                OR Status__c = 'Confirmed'
+                OR Status__c = 'Partially Fulfilled'
+            ORDER BY Order_Date__c DESC NULLS LAST, LastModifiedDate DESC
+            LIMIT 200
+        ];
+
+        dashboard.openSalesOrders = salesOrders.size();
+        for (Order__c orderRow : salesOrders) {
+            if (dashboard.salesPipeline.size() >= safeLimit) {
+                break;
+            }
+            ManagerOrderDTO row = new ManagerOrderDTO();
+            row.id = orderRow.Id;
+            row.orderNumber = orderRow.Order_Number__c;
+            row.customerName = orderRow.Customer_Name__c;
+            row.status = String.isBlank(orderRow.Status__c) ? 'Draft' : orderRow.Status__c;
+            row.orderDate = orderRow.Order_Date__c;
+            row.totalAmount = orderRow.Total_Amount__c;
+            dashboard.salesPipeline.add(row);
+        }
+
+        Integer lowStockCount = 0;
+        for (Inventory__c inv : [
+            SELECT Available_Qty__c, Reorder_Level__c
+            FROM Inventory__c
+            WHERE Available_Qty__c != null
+                AND Reorder_Level__c != null
+            LIMIT 500
+        ]) {
+            if (inv.Available_Qty__c <= inv.Reorder_Level__c) {
+                lowStockCount++;
+            }
+        }
+        dashboard.lowStockItems = lowStockCount;
+
+        Date fromDate = Date.today().addDays(-30);
+
+        Decimal purchaseTotal30d = 0;
+        for (AggregateResult ar : [
+            SELECT SUM(Total_Amount__c) total
+            FROM Purchase_Order__c
+            WHERE Order_Date__c >= :fromDate
+                AND Status__c != 'Cancelled'
+        ]) {
+            purchaseTotal30d = (Decimal) ar.get('total');
+        }
+        dashboard.purchaseValue30d = (purchaseTotal30d == null) ? 0 : purchaseTotal30d;
+
+        Decimal salesTotal30d = 0;
+        for (AggregateResult ar : [
+            SELECT SUM(Total_Amount__c) total
+            FROM Order__c
+            WHERE Order_Date__c >= :fromDate
+                AND Status__c != 'Cancelled'
+        ]) {
+            salesTotal30d = (Decimal) ar.get('total');
+        }
+        dashboard.salesValue30d = (salesTotal30d == null) ? 0 : salesTotal30d;
+
+        Decimal supplyOpenQty = 0;
+        for (PO_Line__c line : [
+            SELECT Quantity__c, Received_Qty__c, Purchase_Order__r.Status__c
+            FROM PO_Line__c
+            WHERE Purchase_Order__r.Status__c = 'Draft'
+                OR Purchase_Order__r.Status__c = 'Submitted'
+                OR Purchase_Order__r.Status__c = 'Approved'
+        ]) {
+            Decimal qty = (line.Quantity__c == null) ? 0 : line.Quantity__c;
+            Decimal received = (line.Received_Qty__c == null) ? 0 : line.Received_Qty__c;
+            Decimal openQty = qty - received;
+            if (openQty > 0) {
+                supplyOpenQty += openQty;
+            }
+        }
+        dashboard.supplyOpenQty = supplyOpenQty;
+
+        Decimal demandOpenQty = 0;
+        Decimal totalLines = 0;
+        Decimal fulfilledLines = 0;
+        for (Order_Line_Item__c line : [
+            SELECT Quantity__c, Shipped_Qty__c, Is_Fulfilled__c, Order__r.Status__c
+            FROM Order_Line_Item__c
+            WHERE Order__r.Status__c = 'Draft'
+                OR Order__r.Status__c = 'Confirmed'
+                OR Order__r.Status__c = 'Partially Fulfilled'
+        ]) {
+            Decimal qty = (line.Quantity__c == null) ? 0 : line.Quantity__c;
+            Decimal shipped = (line.Shipped_Qty__c == null) ? 0 : line.Shipped_Qty__c;
+            Decimal openQty = qty - shipped;
+            if (openQty > 0) {
+                demandOpenQty += openQty;
+            }
+
+            totalLines += 1;
+            if (line.Is_Fulfilled__c) {
+                fulfilledLines += 1;
+            }
+        }
+        dashboard.demandOpenQty = demandOpenQty;
+
+        dashboard.fulfillmentRatePct = (totalLines > 0)
+            ? (fulfilledLines / totalLines) * 100
+            : 0;
+
+        Decimal purchasePlusSales = dashboard.purchaseValue30d + dashboard.salesValue30d;
+        dashboard.purchaseVsSalesPct = (purchasePlusSales > 0)
+            ? (dashboard.purchaseValue30d / purchasePlusSales) * 100
+            : 0;
+
+        Decimal supplyPlusDemand = dashboard.supplyOpenQty + dashboard.demandOpenQty;
+        dashboard.supplyVsDemandPct = (supplyPlusDemand > 0)
+            ? (dashboard.supplyOpenQty / supplyPlusDemand) * 100
+            : 0;
+
+        return dashboard;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static WarehouseStaffDashboardDTO getWarehouseStaffDashboard(Integer limitSize) {
+        Integer safeLimit = (limitSize == null || limitSize <= 0 || limitSize > 25) ? 10 : limitSize;
+        Id currentUserId = UserInfo.getUserId();
+
+        WarehouseStaffDashboardDTO dashboard = new WarehouseStaffDashboardDTO();
+        dashboard.capabilities = getWarehouseCapabilities();
+        dashboard.myPendingQueue = new List<WarehouseRequestDTO>();
+        dashboard.recentDecisions = new List<WarehouseRequestDTO>();
+        dashboard.criticalInventory = new List<WarehouseInventoryDTO>();
+
+        List<Stock_Transaction_Request__c> myRequests = [
+            SELECT Id, Name, Type__c, Approval_Status__c, Quantity__c,
+                Inventory__r.Name, Source_Type__c, Out_Reason__c,
+                Requested_Date__c, Manager_Remarks__c, Reference__c
+            FROM Stock_Transaction_Request__c
+            WHERE Requested_By__c = :currentUserId
+            ORDER BY Requested_Date__c DESC NULLS LAST, LastModifiedDate DESC
+            LIMIT 300
+        ];
+
+        Integer draftCount = 0;
+        Integer submittedCount = 0;
+        Integer rejectedCount = 0;
+        Integer decisionTotal = 0;
+        Integer approvedCount = 0;
+
+        for (Stock_Transaction_Request__c req : myRequests) {
+            String status = req.Approval_Status__c;
+            WarehouseRequestDTO row = toWarehouseRequestDTO(req);
+
+            if (status == 'Draft') {
+                draftCount++;
+            }
+            if (status == 'Submitted') {
+                submittedCount++;
+                if (dashboard.myPendingQueue.size() < safeLimit) {
+                    dashboard.myPendingQueue.add(row);
+                }
+            }
+            if (status == 'Rejected') {
+                rejectedCount++;
+            }
+
+            if (status == 'Approved' || status == 'Rejected') {
+                decisionTotal++;
+                if (status == 'Approved') {
+                    approvedCount++;
+                }
+                if (dashboard.recentDecisions.size() < safeLimit) {
+                    dashboard.recentDecisions.add(row);
+                }
+            }
+        }
+
+        dashboard.myDraftRequests = draftCount;
+        dashboard.mySubmittedRequests = submittedCount;
+        dashboard.myRejectedRequests = rejectedCount;
+        dashboard.requestApprovalRatePct = (decisionTotal > 0)
+            ? (Decimal.valueOf(approvedCount) / Decimal.valueOf(decisionTotal)) * 100
+            : 0;
+
+        Date fromDate = Date.today().addDays(-30);
+        Decimal inReq30d = 0;
+        Decimal outReq30d = 0;
+        for (AggregateResult ar : [
+            SELECT Type__c t, SUM(Quantity__c) qty
+            FROM Stock_Transaction_Request__c
+            WHERE Requested_By__c = :currentUserId
+                AND Requested_Date__c >= :fromDate
+            GROUP BY Type__c
+        ]) {
+            String reqType = (String) ar.get('t');
+            Decimal qty = (Decimal) ar.get('qty');
+            if (reqType == 'In') {
+                inReq30d = (qty == null) ? 0 : qty;
+            }
+            if (reqType == 'Out') {
+                outReq30d = (qty == null) ? 0 : qty;
+            }
+        }
+        dashboard.inRequests30d = inReq30d;
+        dashboard.outRequests30d = outReq30d;
+
+        Integer lowStockCount = 0;
+        for (Inventory__c inv : [
+            SELECT Id, Product__r.Name, Warehouse__r.Name, Available_Qty__c, Reorder_Level__c, Stock_Status__c
+            FROM Inventory__c
+            WHERE Available_Qty__c != null
+                AND Reorder_Level__c != null
+            ORDER BY Available_Qty__c ASC
+            LIMIT 250
+        ]) {
+            if (inv.Available_Qty__c <= inv.Reorder_Level__c) {
+                lowStockCount++;
+                if (dashboard.criticalInventory.size() < safeLimit) {
+                    WarehouseInventoryDTO row = new WarehouseInventoryDTO();
+                    row.id = inv.Id;
+                    row.productName = (inv.Product__r == null) ? null : inv.Product__r.Name;
+                    row.warehouseName = (inv.Warehouse__r == null) ? null : inv.Warehouse__r.Name;
+                    row.availableQty = inv.Available_Qty__c;
+                    row.reorderLevel = inv.Reorder_Level__c;
+                    row.stockStatus = inv.Stock_Status__c;
+                    dashboard.criticalInventory.add(row);
+                }
+            }
+        }
+        dashboard.lowStockItems = lowStockCount;
+
+        return dashboard;
+    }
+
+    @AuraEnabled(cacheable=true)
+    public static SalesOfficerDashboardDTO getSalesOfficerDashboard(Integer limitSize) {
+        Integer safeLimit = (limitSize == null || limitSize <= 0 || limitSize > 25) ? 10 : limitSize;
+        SalesOfficerDashboardDTO dashboard = new SalesOfficerDashboardDTO();
+        dashboard.capabilities = getSalesOfficerCapabilities();
+        dashboard.orderPipeline = new List<SalesOrderDTO>();
+        dashboard.invoiceWorklist = new List<SalesInvoiceDTO>();
+        dashboard.lowStockRisk = new List<SalesRiskInventoryDTO>();
+
+        List<Order__c> activeOrders = [
+            SELECT Id, Order_Number__c, Customer_Name__c, Status__c, Order_Date__c, Total_Amount__c
+            FROM Order__c
+            WHERE Status__c = 'Draft'
+                OR Status__c = 'Confirmed'
+                OR Status__c = 'Partially Fulfilled'
+            ORDER BY Order_Date__c DESC NULLS LAST, LastModifiedDate DESC
+            LIMIT 250
+        ];
+
+        Integer partialCount = 0;
+        Decimal pipelineTotal = 0;
+        for (Order__c o : activeOrders) {
+            if (o.Status__c == 'Partially Fulfilled') {
+                partialCount++;
+            }
+            pipelineTotal += (o.Total_Amount__c == null) ? 0 : o.Total_Amount__c;
+
+            if (dashboard.orderPipeline.size() < safeLimit) {
+                SalesOrderDTO row = new SalesOrderDTO();
+                row.id = o.Id;
+                row.orderNumber = o.Order_Number__c;
+                row.customerName = o.Customer_Name__c;
+                row.status = String.isBlank(o.Status__c) ? 'Draft' : o.Status__c;
+                row.orderDate = o.Order_Date__c;
+                row.totalAmount = o.Total_Amount__c;
+                dashboard.orderPipeline.add(row);
+            }
+        }
+        dashboard.openOrders = activeOrders.size();
+        dashboard.partiallyFulfilledOrders = partialCount;
+        dashboard.pipelineAmount = pipelineTotal;
+
+        Date todayDate = Date.today();
+        Date fromDate = todayDate.addDays(-30);
+
+        List<Invoice__c> invoices = [
+            SELECT Id, Invoice_Number__c, Status__c, Due_Date__c, Total__c, Order__r.Order_Number__c, CreatedDate
+            FROM Invoice__c
+            ORDER BY Due_Date__c ASC NULLS LAST, LastModifiedDate DESC
+            LIMIT 300
+        ];
+
+        Integer draftInvoiceCount = 0;
+        Integer overdueInvoiceCount = 0;
+        Decimal invoicedPaid30d = 0;
+        Decimal invoicedTotal30d = 0;
+
+        for (Invoice__c inv : invoices) {
+            if (inv.Status__c == 'Draft') {
+                draftInvoiceCount++;
+            }
+
+            Boolean isOverdue =
+                inv.Status__c != 'Paid' &&
+                inv.Status__c != 'Void' &&
+                inv.Due_Date__c != null &&
+                inv.Due_Date__c < todayDate;
+            if (isOverdue) {
+                overdueInvoiceCount++;
+            }
+
+            if (inv.CreatedDate.date() >= fromDate) {
+                Decimal total = (inv.Total__c == null) ? 0 : inv.Total__c;
+                invoicedTotal30d += total;
+                if (inv.Status__c == 'Paid') {
+                    invoicedPaid30d += total;
+                }
+            }
+
+            if (dashboard.invoiceWorklist.size() < safeLimit && (inv.Status__c == 'Draft' || inv.Status__c == 'Sent' || isOverdue)) {
+                SalesInvoiceDTO row = new SalesInvoiceDTO();
+                row.id = inv.Id;
+                row.invoiceNumber = inv.Invoice_Number__c;
+                row.status = inv.Status__c;
+                row.dueDate = inv.Due_Date__c;
+                row.total = inv.Total__c;
+                row.orderNumber = (inv.Order__r == null) ? null : inv.Order__r.Order_Number__c;
+                dashboard.invoiceWorklist.add(row);
+            }
+        }
+
+        dashboard.draftInvoices = draftInvoiceCount;
+        dashboard.overdueInvoices = overdueInvoiceCount;
+        dashboard.invoicedValue30d = invoicedTotal30d;
+        dashboard.invoiceCollectionPct = (invoicedTotal30d > 0)
+            ? (invoicedPaid30d / invoicedTotal30d) * 100
+            : 0;
+
+        Decimal salesTotal30d = 0;
+        for (AggregateResult ar : [
+            SELECT SUM(Total_Amount__c) total
+            FROM Order__c
+            WHERE Order_Date__c >= :fromDate
+                AND Status__c != 'Cancelled'
+        ]) {
+            salesTotal30d = (Decimal) ar.get('total');
+        }
+        dashboard.salesValue30d = (salesTotal30d == null) ? 0 : salesTotal30d;
+
+        Decimal openDemand = 0;
+        Decimal totalLines = 0;
+        Decimal fulfilledLines = 0;
+        for (Order_Line_Item__c line : [
+            SELECT Quantity__c, Shipped_Qty__c, Is_Fulfilled__c, Order__r.Status__c
+            FROM Order_Line_Item__c
+            WHERE Order__r.Status__c = 'Draft'
+                OR Order__r.Status__c = 'Confirmed'
+                OR Order__r.Status__c = 'Partially Fulfilled'
+        ]) {
+            Decimal qty = (line.Quantity__c == null) ? 0 : line.Quantity__c;
+            Decimal shipped = (line.Shipped_Qty__c == null) ? 0 : line.Shipped_Qty__c;
+            Decimal unfilled = qty - shipped;
+            if (unfilled > 0) {
+                openDemand += unfilled;
+            }
+
+            totalLines += 1;
+            if (line.Is_Fulfilled__c) {
+                fulfilledLines += 1;
+            }
+        }
+        dashboard.openDemandQty = openDemand;
+        dashboard.fulfillmentRatePct = (totalLines > 0)
+            ? (fulfilledLines / totalLines) * 100
+            : 0;
+
+        Decimal availableTotal = 0;
+        Integer lowRiskCount = 0;
+        for (Inventory__c inv : [
+            SELECT Id, Product__r.Name, Warehouse__r.Name, Available_Qty__c, Reorder_Level__c, Stock_Status__c
+            FROM Inventory__c
+            WHERE Available_Qty__c != null
+            ORDER BY Available_Qty__c ASC
+            LIMIT 300
+        ]) {
+            availableTotal += (inv.Available_Qty__c == null) ? 0 : inv.Available_Qty__c;
+
+            Boolean lowRisk = inv.Reorder_Level__c != null && inv.Available_Qty__c <= inv.Reorder_Level__c;
+            if (lowRisk) {
+                lowRiskCount++;
+                if (dashboard.lowStockRisk.size() < safeLimit) {
+                    SalesRiskInventoryDTO row = new SalesRiskInventoryDTO();
+                    row.id = inv.Id;
+                    row.productName = (inv.Product__r == null) ? null : inv.Product__r.Name;
+                    row.warehouseName = (inv.Warehouse__r == null) ? null : inv.Warehouse__r.Name;
+                    row.availableQty = inv.Available_Qty__c;
+                    row.reorderLevel = inv.Reorder_Level__c;
+                    row.stockStatus = inv.Stock_Status__c;
+                    dashboard.lowStockRisk.add(row);
+                }
+            }
+        }
+
+        dashboard.lowStockRiskItems = lowRiskCount;
+        dashboard.availableStockQty = availableTotal;
+
+        return dashboard;
+    }
+
     private static ProcurementCapabilitiesDTO getProcurementCapabilities() {
         ProcurementCapabilitiesDTO c = new ProcurementCapabilitiesDTO();
         Map<String, Schema.SObjectType> globalMap = Schema.getGlobalDescribe();
@@ -334,6 +968,81 @@ public with sharing class IMSUiController {
         return c;
     }
 
+    private static ManagerCapabilitiesDTO getManagerCapabilities() {
+        ManagerCapabilitiesDTO c = new ManagerCapabilitiesDTO();
+        Map<String, Schema.SObjectType> globalMap = Schema.getGlobalDescribe();
+
+        Schema.DescribeSObjectResult orderDesc = globalMap.get('Order__c').getDescribe();
+        c.canReadOrders = orderDesc.isAccessible();
+
+        Schema.DescribeSObjectResult poDesc = globalMap.get('Purchase_Order__c').getDescribe();
+        c.canReadPurchaseOrders = poDesc.isAccessible();
+
+        Schema.DescribeSObjectResult requestDesc = globalMap.get('Stock_Transaction_Request__c').getDescribe();
+        c.canReadStockRequests = requestDesc.isAccessible();
+        c.canApproveStockRequests = requestDesc.isUpdateable();
+
+        Schema.DescribeSObjectResult transactionDesc = globalMap.get('Stock_Transaction__c').getDescribe();
+        c.canCreateStockTransactions = transactionDesc.isCreateable();
+
+        return c;
+    }
+
+    private static WarehouseCapabilitiesDTO getWarehouseCapabilities() {
+        WarehouseCapabilitiesDTO c = new WarehouseCapabilitiesDTO();
+        Map<String, Schema.SObjectType> globalMap = Schema.getGlobalDescribe();
+
+        Schema.DescribeSObjectResult inventoryDesc = globalMap.get('Inventory__c').getDescribe();
+        c.canReadInventory = inventoryDesc.isAccessible();
+
+        Schema.DescribeSObjectResult requestDesc = globalMap.get('Stock_Transaction_Request__c').getDescribe();
+        c.canReadRequests = requestDesc.isAccessible();
+        c.canCreateRequests = requestDesc.isCreateable();
+        c.canEditRequests = requestDesc.isUpdateable();
+
+        return c;
+    }
+
+    private static SalesOfficerCapabilitiesDTO getSalesOfficerCapabilities() {
+        SalesOfficerCapabilitiesDTO c = new SalesOfficerCapabilitiesDTO();
+        Map<String, Schema.SObjectType> globalMap = Schema.getGlobalDescribe();
+
+        Schema.DescribeSObjectResult orderDesc = globalMap.get('Order__c').getDescribe();
+        c.canReadOrders = orderDesc.isAccessible();
+        c.canCreateOrders = orderDesc.isCreateable();
+        c.canEditOrders = orderDesc.isUpdateable();
+
+        Schema.DescribeSObjectResult lineDesc = globalMap.get('Order_Line_Item__c').getDescribe();
+        c.canReadOrderLines = lineDesc.isAccessible();
+        c.canCreateOrderLines = lineDesc.isCreateable();
+
+        Schema.DescribeSObjectResult invoiceDesc = globalMap.get('Invoice__c').getDescribe();
+        c.canReadInvoices = invoiceDesc.isAccessible();
+        c.canCreateInvoices = invoiceDesc.isCreateable();
+        c.canEditInvoices = invoiceDesc.isUpdateable();
+
+        Schema.DescribeSObjectResult inventoryDesc = globalMap.get('Inventory__c').getDescribe();
+        c.canReadInventory = inventoryDesc.isAccessible();
+
+        return c;
+    }
+
+    private static WarehouseRequestDTO toWarehouseRequestDTO(Stock_Transaction_Request__c req) {
+        WarehouseRequestDTO row = new WarehouseRequestDTO();
+        row.id = req.Id;
+        row.name = req.Name;
+        row.type = req.Type__c;
+        row.status = req.Approval_Status__c;
+        row.quantity = req.Quantity__c;
+        row.inventoryName = (req.Inventory__r == null) ? null : req.Inventory__r.Name;
+        row.sourceType = req.Source_Type__c;
+        row.outReason = req.Out_Reason__c;
+        row.requestedDate = req.Requested_Date__c;
+        row.managerRemarks = req.Manager_Remarks__c;
+        row.reference = req.Reference__c;
+        return row;
+    }
+
     private static List<ProcurementStatusLaneDTO> initStatusLanes() {
         List<ProcurementStatusLaneDTO> lanes = new List<ProcurementStatusLaneDTO>();
         lanes.add(buildLane('Draft', 'Draft'));
@@ -350,6 +1059,22 @@ public with sharing class IMSUiController {
         lane.count = 0;
         lane.records = new List<ProcurementOrderDTO>();
         return lane;
+    }
+
+    private static String normalizeProcurementStatus(String status) {
+        return String.isBlank(status) ? 'Draft' : status;
+    }
+
+    private static ProcurementOrderDTO toProcurementOrderDTO(Purchase_Order__c po, String status) {
+        ProcurementOrderDTO row = new ProcurementOrderDTO();
+        row.id = po.Id;
+        row.name = po.Name;
+        row.poNumber = po.PO_Number__c;
+        row.supplierName = (po.Supplier__r == null) ? null : po.Supplier__r.Name;
+        row.status = status;
+        row.expectedDate = po.Expected_Date__c;
+        row.totalAmount = po.Total_Amount__c;
+        return row;
     }
 
     private static Map<Id, String> getLinkedProductImageUrls(Set<Id> productIds) {

@@ -1,16 +1,58 @@
 <template>
     <section class="hub-wrap">
+        <template if:true={isLoading}>
+            <div class="loading-overlay">
+                <lightning-spinner alternative-text="Loading procurement dashboard" size="medium"></lightning-spinner>
+            </div>
+        </template>
+
         <div class="hero">
-            <div>
+            <div class="hero-main">
                 <h1>Procurement Control Tower</h1>
                 <p>Enterprise procurement workspace for approvals, supplier actions, and inbound inventory risk.</p>
+                <div class="hero-chip-row">
+                    <span class="hero-chip tone-draft">
+                        <span class="chip-count">{openPurchaseOrders}</span>
+                        <span>Open POs</span>
+                    </span>
+                    <span class="hero-chip tone-pending">
+                        <span class="chip-count">{pendingApprovals}</span>
+                        <span>Approvals</span>
+                    </span>
+                    <span class="hero-chip tone-rejected">
+                        <span class="chip-count">{lowStockItems}</span>
+                        <span>Low Stock</span>
+                    </span>
+                </div>
             </div>
             <div class="hero-actions">
-                <lightning-button label="Refresh" title="Refresh procurement data" onclick={handleRefresh}></lightning-button>
+                <lightning-button variant="neutral" label="Refresh" title="Refresh procurement data" onclick={handleRefresh} disabled={isLoading}></lightning-button>
                 <template if:true={canCreatePurchaseOrder}>
-                    <lightning-button variant="brand" label="New Purchase Order" title="Create a purchase order" onclick={handleNewPurchaseOrder}></lightning-button>
+                    <lightning-button variant="brand" label="New Purchase Order" title="Create a purchase order" onclick={handleNewPurchaseOrder} disabled={isLoading}></lightning-button>
                 </template>
             </div>
+        </div>
+
+        <template if:true={showSkeleton}>
+            <div class="skeleton-wrap" aria-hidden="true">
+                <div class="skeleton-grid">
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                    <div class="skeleton-card"></div>
+                </div>
+                <div class="skeleton-panel"></div>
+                <div class="skeleton-panel"></div>
+            </div>
+        </template>
+
+        <template if:true={hasDashboardData}>
+
+        <div class="filter-strip" role="group" aria-label="Purchase order quick filters">
+            <button class={allFilterClass} data-filter="ALL" onclick={handleFilterChange}>All</button>
+            <button class={overdueFilterClass} data-filter="OVERDUE" onclick={handleFilterChange}>Overdue</button>
+            <button class={submittedFilterClass} data-filter="SUBMITTED" onclick={handleFilterChange}>Submitted</button>
+            <button class={approvedFilterClass} data-filter="APPROVED" onclick={handleFilterChange}>Approved</button>
         </div>
 
         <div class="kpi-grid">
@@ -75,12 +117,12 @@
                         <article key={lane.key} class={lane.laneClass}>
                             <div class="lane-header">
                                 <h3>{lane.label}</h3>
-                                <span>{lane.count}</span>
+                                <span>{lane.displayedCount}</span>
                             </div>
                             <template if:true={lane.records.length}>
                                 <div class="lane-list">
                                     <template for:each={lane.records} for:item="po">
-                                        <div key={po.id} class="lane-card">
+                                        <div key={po.id} class={po.laneCardClass}>
                                             <div class="lane-card-top">
                                                 <div class="lane-po">{po.poNumber}</div>
                                                 <span class={po.statusClass}>{po.status}</span>
@@ -101,7 +143,7 @@
                                 </div>
                             </template>
                             <template if:false={lane.records.length}>
-                                <p class="lane-empty">No records in this stage.</p>
+                                <p class="lane-empty">{laneEmptyMessage}</p>
                             </template>
                         </article>
                     </template>
@@ -120,9 +162,17 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>PO</th>
+                                    <th>
+                                        <button class="header-btn" data-sort="poNumber" onclick={handleSortUrgent}>
+                                            {urgentHeaderPo}
+                                        </button>
+                                    </th>
                                     <th>Supplier</th>
-                                    <th>Status</th>
+                                    <th>
+                                        <button class="header-btn" data-sort="status" onclick={handleSortUrgent}>
+                                            {urgentHeaderStatus}
+                                        </button>
+                                    </th>
                                     <th>Expected</th>
                                     <th>Total</th>
                                     <th></th>
@@ -131,12 +181,15 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <template for:each={urgentPurchaseOrders} for:item="po">
-                                    <tr key={po.id}>
+                                <template for:each={sortedUrgentPurchaseOrders} for:item="po">
+                                    <tr key={po.id} class={po.rowClass}>
                                         <td>{po.poNumber}</td>
                                         <td>{po.supplierName}</td>
                                         <td>
-                                            <span class={po.statusClass}>{po.status}</span>
+                                            <span class="status-chip {po.statusToneClass}">{po.status}</span>
+                                            <template if:true={po.isOverdue}>
+                                                <span class="overdue-chip">Overdue</span>
+                                            </template>
                                         </td>
                                         <td>
                                             <lightning-formatted-date-time value={po.expectedDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
@@ -160,9 +213,26 @@
                             </tbody>
                         </table>
                     </div>
+                    <footer class="summary-footer">
+                        <span class="footer-item">
+                            <strong>{urgentDraftCount}</strong>
+                            Draft
+                        </span>
+                        <span class="footer-item">
+                            <strong>{urgentPendingCount}</strong>
+                            Pending
+                        </span>
+                        <span class="footer-item">
+                            <strong>{urgentApprovedCount}</strong>
+                            Approved
+                        </span>
+                        <span class="footer-item">
+                            Total: <strong><lightning-formatted-number value={urgentTotalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number></strong>
+                        </span>
+                    </footer>
                 </template>
                 <template if:false={hasUrgentPurchaseOrders}>
-                    <p class="empty">No open purchase orders found.</p>
+                    <p class="empty">{urgentEmptyMessage}</p>
                 </template>
             </section>
 
@@ -202,7 +272,7 @@
                     </div>
                 </template>
                 <template if:false={hasCriticalInventory}>
-                    <p class="empty">No low stock alerts at the moment.</p>
+                    <p class="empty">{criticalInventoryEmptyMessage}</p>
                 </template>
             </section>
         </div>
@@ -218,7 +288,11 @@
                         <table>
                             <thead>
                                 <tr>
-                                    <th>Line</th>
+                                    <th>
+                                        <button class="header-btn" data-sort="name" onclick={handleSortPoLines}>
+                                            {poLinesHeaderName}
+                                        </button>
+                                    </th>
                                     <th>PO</th>
                                     <th>Product</th>
                                     <th>Qty</th>
@@ -229,7 +303,7 @@
                                 </tr>
                             </thead>
                             <tbody>
-                                <template for:each={recentPoLines} for:item="line">
+                                <template for:each={sortedPoLines} for:item="line">
                                     <tr key={line.id}>
                                         <td>{line.name}</td>
                                         <td>{line.poNumber}</td>
@@ -254,13 +328,14 @@
                     </div>
                 </template>
                 <template if:false={hasRecentPoLines}>
-                    <p class="empty">No purchase order lines found yet.</p>
+                    <p class="empty">{poLinesEmptyMessage}</p>
                 </template>
             </section>
         </template>
 
         <template if:true={hasError}>
             <div class="error-box">Unable to load procurement dashboard data. Check object and field access.</div>
+        </template>
         </template>
     </section>
 </template>

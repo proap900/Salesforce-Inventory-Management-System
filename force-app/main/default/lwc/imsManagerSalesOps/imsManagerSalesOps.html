@@ -1,0 +1,116 @@
+<template>
+    <section class="panel">
+        <header class="panel-header">
+            <div class="title-wrap">
+                <h2>Sales Operations</h2>
+                <p>Sales-facing stock decisions and fulfillment oversight.</p>
+                <div class="meta-strip">
+                    <span class="meta-pill">{requestCountLabel}</span>
+                    <span class="meta-pill">{pipelineCountLabel}</span>
+                </div>
+            </div>
+            <div class="actions">
+                <lightning-button label="Order List" onclick={handleOpenOrders} disabled={disableOrderListAction}></lightning-button>
+                <lightning-button label="Request Queue" onclick={handleOpenRequests}></lightning-button>
+                <lightning-button variant="brand" label="New Stock Tx" onclick={handleNewTransaction} disabled={disableNewTransactionAction}></lightning-button>
+            </div>
+        </header>
+
+        <div class="split-grid">
+            <article class="section-card">
+                <div class="section-head">
+                    <h3>Sales Approval Queue</h3>
+                    <span class="section-count">{requestCountLabel}</span>
+                </div>
+                <template if:true={hasRequests}>
+                    <div class="table-shell">
+                        <table class="ops-table">
+                            <thead>
+                                <tr>
+                                    <th><button class="th-btn" data-field="name" onclick={handleSortRequest}>{requestNameHeader}</button></th>
+                                    <th><button class="th-btn" data-field="inventoryName" onclick={handleSortRequest}>{requestInventoryHeader}</button></th>
+                                    <th class="num-col"><button class="th-btn num-col" data-field="quantity" onclick={handleSortRequest}>{requestQtyHeader}</button></th>
+                                    <th><button class="th-btn" data-field="outReason" onclick={handleSortRequest}>{requestReasonHeader}</button></th>
+                                    <th></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={sortedRequestRows} for:item="row">
+                                    <tr key={row.id}>
+                                        <td>{row.name}</td>
+                                        <td>{row.inventoryName}</td>
+                                        <td class="num-col">{row.quantity}</td>
+                                        <td class="truncate" title={row.outReason}>{row.outReason}</td>
+                                        <td class="action-cell">
+                                            <button class="row-btn secondary" data-id={row.id} onclick={handleViewRequest}>View</button>
+                                        </td>
+                                        <td class="action-cell">
+                                            <template if:true={canApproveStockRequests}>
+                                                <button class="row-btn primary" data-id={row.id} onclick={handleApproveRequest}>Approve</button>
+                                            </template>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                </template>
+                <template if:false={hasRequests}>
+                    <p class="empty">No submitted sales requests awaiting decision.</p>
+                </template>
+            </article>
+
+            <article class="section-card">
+                <div class="section-head">
+                    <h3>Sales Pipeline</h3>
+                    <span class="section-count">{pipelineCountLabel}</span>
+                </div>
+                <template if:true={hasPipeline}>
+                    <div class="table-shell">
+                        <table class="ops-table">
+                            <thead>
+                                <tr>
+                                    <th><button class="th-btn" data-field="orderNumber" onclick={handleSortPipeline}>{pipelineOrderHeader}</button></th>
+                                    <th><button class="th-btn" data-field="customerName" onclick={handleSortPipeline}>{pipelineCustomerHeader}</button></th>
+                                    <th><button class="th-btn" data-field="status" onclick={handleSortPipeline}>{pipelineStatusHeader}</button></th>
+                                    <th class="num-col"><button class="th-btn num-col" data-field="totalAmount" onclick={handleSortPipeline}>{pipelineTotalHeader}</button></th>
+                                    <th></th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <template for:each={sortedPipelineRows} for:item="row">
+                                    <tr key={row.id}>
+                                        <td>{row.orderNumber}</td>
+                                        <td>{row.customerName}</td>
+                                        <td><span class={row.statusClass}>{row.status}</span></td>
+                                        <td class="num-col amount-cell">
+                                            <lightning-formatted-number value={row.totalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                                        </td>
+                                        <td class="action-cell">
+                                            <button class="row-btn secondary" data-id={row.id} onclick={handleViewOrder}>View</button>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    <div class="summary-footer">
+                        <span>{pipelineCountLabel}</span>
+                        <span>
+                            <lightning-formatted-number value={pipelineTotalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
+                        </span>
+                        <span>Pending {pipelinePendingCount}</span>
+                        <span>Approved {pipelineApprovedCount}</span>
+                        <span>Draft {pipelineDraftCount}</span>
+                        <span>Rejected {pipelineRejectedCount}</span>
+                        <span>Other {pipelineOtherCount}</span>
+                    </div>
+                </template>
+                <template if:false={hasPipeline}>
+                    <p class="empty">No active sales orders in pipeline.</p>
+                </template>
+            </article>
+        </div>
+    </section>
+</template>
