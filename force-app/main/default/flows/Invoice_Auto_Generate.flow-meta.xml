@@ -61,6 +61,36 @@
                 <numberValue>0.0</numberValue>
             </value>
         </inputAssignments>
+        <inputAssignments>
+            <field>Shipping_Address__c</field>
+            <value>
+                <elementReference>$Record.Shipping_Address__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Shipping_City__c</field>
+            <value>
+                <elementReference>$Record.Shipping_City__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Shipping_State__c</field>
+            <value>
+                <elementReference>$Record.Shipping_State__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Shipping_Country__c</field>
+            <value>
+                <elementReference>$Record.Shipping_Country__c</elementReference>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
+            <field>Shipping_Postal_Code__c</field>
+            <value>
+                <elementReference>$Record.Shipping_Postal_Code__c</elementReference>
+            </value>
+        </inputAssignments>
         <object>Invoice__c</object>
         <storeOutputAutomatically>true</storeOutputAutomatically>
     </recordCreates>

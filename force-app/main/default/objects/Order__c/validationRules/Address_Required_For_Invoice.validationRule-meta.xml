@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+  <fullName>Address_Required_For_Invoice</fullName>
+  <active>true</active>
+  <description>Ensures shipping address is complete before order can be invoiced</description>
+  <errorConditionFormula>AND(
+    Invoice_Generated__c = true,
+    OR(
+      ISBLANK(Shipping_Address__c),
+      ISBLANK(Shipping_City__c),
+      ISBLANK(Shipping_State__c),
+      ISBLANK(Shipping_Country__c),
+      ISBLANK(Shipping_Postal_Code__c)
+    )
+  )</errorConditionFormula>
+  <errorDisplayField>Shipping_Address__c</errorDisplayField>
+  <errorMessage>Complete shipping address is required to generate invoice. Please fill in all address fields: Street, City, State/Province, Country, and Postal Code.</errorMessage>
+</ValidationRule>
