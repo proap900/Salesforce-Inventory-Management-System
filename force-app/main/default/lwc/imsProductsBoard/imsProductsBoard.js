@@ -4,9 +4,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import { deleteRecord } from 'lightning/uiRecordApi';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { refreshApex } from '@salesforce/apex';
-
-const PLACEHOLDER_IMAGE =
-    'https://images.unsplash.com/photo-1585161710834-f58d6e1f4f6f?auto=format&fit=crop&w=800&q=60';
+import { enrichProducts, filterProducts, getFilterButtonClass } from 'c/imsProductsBoardUtils';
 
 export default class ImsProductsBoard extends NavigationMixin(LightningElement) {
     @track products = [];
@@ -19,12 +17,7 @@ export default class ImsProductsBoard extends NavigationMixin(LightningElement) 
     wiredProducts({ error, data }) {
         this.wiredProductsResult = { error, data };
         if (data) {
-            this.products = data.map((p) => ({
-                ...p,
-                imageUrl: p.imageUrl || PLACEHOLDER_IMAGE,
-                cardClass: `product-card ${p.isActive ? 'is-active' : 'is-inactive'}`,
-                statusLabel: p.isActive ? 'Active' : 'Inactive'
-            }));
+            this.products = enrichProducts(data);
             this.applyFilters();
         } else if (error) {
             // Keep UI resilient; handled by computed getters.
@@ -42,15 +35,15 @@ export default class ImsProductsBoard extends NavigationMixin(LightningElement) 
     }
 
     get allButtonClass() {
-        return this.activeFilter === 'all' ? 'slds-button slds-button_brand' : 'slds-button slds-button_neutral';
+        return getFilterButtonClass(this.activeFilter, 'all');
     }
 
     get activeButtonClass() {
-        return this.activeFilter === 'active' ? 'slds-button slds-button_brand' : 'slds-button slds-button_neutral';
+        return getFilterButtonClass(this.activeFilter, 'active');
     }
 
     get inactiveButtonClass() {
-        return this.activeFilter === 'inactive' ? 'slds-button slds-button_brand' : 'slds-button slds-button_neutral';
+        return getFilterButtonClass(this.activeFilter, 'inactive');
     }
 
     handleSearch(event) {
@@ -132,25 +125,6 @@ export default class ImsProductsBoard extends NavigationMixin(LightningElement) 
     }
 
     applyFilters() {
-        const search = this.searchTerm;
-        this.visibleProducts = this.products.filter((product) => {
-            const matchesStatus =
-                this.activeFilter === 'all' ||
-                (this.activeFilter === 'active' && product.isActive) ||
-                (this.activeFilter === 'inactive' && !product.isActive);
-
-            const haystack = [
-                product.name,
-                product.sku,
-                product.category,
-                product.unitOfMeasure,
-                product.description
-            ]
-                .filter(Boolean)
-                .join(' ')
-                .toLowerCase();
-
-            return matchesStatus && haystack.includes(search);
-        });
+        this.visibleProducts = filterProducts(this.products, this.searchTerm, this.activeFilter);
     }
 }

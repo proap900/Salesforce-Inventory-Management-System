@@ -2,6 +2,6 @@
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
     <description>IMS navigation dashboard with minimal record previews across key objects.</description>
     <label>IMS Navigation Hub</label>
-    <motif>Custom32: TV Widescreen</motif>
     <lwcComponent>imsNavigationHub</lwcComponent>
+    <motif>Custom32: Factory</motif>
 </CustomTab>

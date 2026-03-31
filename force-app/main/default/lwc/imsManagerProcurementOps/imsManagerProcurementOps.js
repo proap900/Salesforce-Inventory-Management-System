@@ -1,14 +1,11 @@
 import { LightningElement, api } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
-
-const PROCUREMENT_STATUS_TONE_MAP = {
-    draft: 'tone-draft',
-    submitted: 'tone-pending',
-    approved: 'tone-approved',
-    received: 'tone-approved',
-    closed: 'tone-approved',
-    cancelled: 'tone-rejected'
-};
+import {
+    PROCUREMENT_STATUS_TONE_MAP,
+    sortRows,
+    getHeaderLabel,
+    getStatusToneClass
+} from 'c/imsManagerOpsUtils';
 
 export default class ImsManagerProcurementOps extends NavigationMixin(LightningElement) {
     @api requestRows = [];
@@ -46,46 +43,46 @@ export default class ImsManagerProcurementOps extends NavigationMixin(LightningE
     }
 
     get sortedRequestRows() {
-        return this.sortRows(this.requestRows, this.requestSortBy, this.requestSortDirection);
+        return sortRows(this.requestRows, this.requestSortBy, this.requestSortDirection);
     }
 
     get sortedPipelineRows() {
-        return this.sortRows(this.pipelineRows, this.pipelineSortBy, this.pipelineSortDirection).map((row) => ({
+        return sortRows(this.pipelineRows, this.pipelineSortBy, this.pipelineSortDirection).map((row) => ({
             ...row,
-            statusClass: `status-chip ${this.getStatusToneClass(row.status)}`
+            statusClass: `status-chip ${getStatusToneClass(row.status, PROCUREMENT_STATUS_TONE_MAP)}`
         }));
     }
 
     get requestNameHeader() {
-        return this.getHeaderLabel('Request', 'name', this.requestSortBy, this.requestSortDirection);
+        return getHeaderLabel('Request', 'name', this.requestSortBy, this.requestSortDirection);
     }
 
     get requestInventoryHeader() {
-        return this.getHeaderLabel('Inventory', 'inventoryName', this.requestSortBy, this.requestSortDirection);
+        return getHeaderLabel('Inventory', 'inventoryName', this.requestSortBy, this.requestSortDirection);
     }
 
     get requestQtyHeader() {
-        return this.getHeaderLabel('Qty', 'quantity', this.requestSortBy, this.requestSortDirection);
+        return getHeaderLabel('Qty', 'quantity', this.requestSortBy, this.requestSortDirection);
     }
 
     get requestSourceHeader() {
-        return this.getHeaderLabel('Source', 'sourceType', this.requestSortBy, this.requestSortDirection);
+        return getHeaderLabel('Source', 'sourceType', this.requestSortBy, this.requestSortDirection);
     }
 
     get pipelinePoHeader() {
-        return this.getHeaderLabel('PO', 'poNumber', this.pipelineSortBy, this.pipelineSortDirection);
+        return getHeaderLabel('PO', 'poNumber', this.pipelineSortBy, this.pipelineSortDirection);
     }
 
     get pipelineSupplierHeader() {
-        return this.getHeaderLabel('Supplier', 'supplierName', this.pipelineSortBy, this.pipelineSortDirection);
+        return getHeaderLabel('Supplier', 'supplierName', this.pipelineSortBy, this.pipelineSortDirection);
     }
 
     get pipelineStatusHeader() {
-        return this.getHeaderLabel('Status', 'status', this.pipelineSortBy, this.pipelineSortDirection);
+        return getHeaderLabel('Status', 'status', this.pipelineSortBy, this.pipelineSortDirection);
     }
 
     get pipelineTotalHeader() {
-        return this.getHeaderLabel('Total', 'totalAmount', this.pipelineSortBy, this.pipelineSortDirection);
+        return getHeaderLabel('Total', 'totalAmount', this.pipelineSortBy, this.pipelineSortDirection);
     }
 
     get pipelineTotalAmount() {
@@ -93,23 +90,23 @@ export default class ImsManagerProcurementOps extends NavigationMixin(LightningE
     }
 
     get pipelinePendingCount() {
-        return (this.pipelineRows || []).filter((row) => this.getStatusToneClass(row.status) === 'tone-pending').length;
+        return (this.pipelineRows || []).filter((row) => getStatusToneClass(row.status, PROCUREMENT_STATUS_TONE_MAP) === 'tone-pending').length;
     }
 
     get pipelineApprovedCount() {
-        return (this.pipelineRows || []).filter((row) => this.getStatusToneClass(row.status) === 'tone-approved').length;
+        return (this.pipelineRows || []).filter((row) => getStatusToneClass(row.status, PROCUREMENT_STATUS_TONE_MAP) === 'tone-approved').length;
     }
 
     get pipelineDraftCount() {
-        return (this.pipelineRows || []).filter((row) => this.getStatusToneClass(row.status) === 'tone-draft').length;
+        return (this.pipelineRows || []).filter((row) => getStatusToneClass(row.status, PROCUREMENT_STATUS_TONE_MAP) === 'tone-draft').length;
     }
 
     get pipelineRejectedCount() {
-        return (this.pipelineRows || []).filter((row) => this.getStatusToneClass(row.status) === 'tone-rejected').length;
+        return (this.pipelineRows || []).filter((row) => getStatusToneClass(row.status, PROCUREMENT_STATUS_TONE_MAP) === 'tone-rejected').length;
     }
 
     get pipelineOtherCount() {
-        return (this.pipelineRows || []).filter((row) => this.getStatusToneClass(row.status) === 'tone-neutral').length;
+        return (this.pipelineRows || []).filter((row) => getStatusToneClass(row.status, PROCUREMENT_STATUS_TONE_MAP) === 'tone-neutral').length;
     }
 
     handleSortRequest(event) {
@@ -178,31 +175,4 @@ export default class ImsManagerProcurementOps extends NavigationMixin(LightningE
         });
     }
 
-    sortRows(rows, sortBy, sortDirection) {
-        const list = [...(rows || [])];
-        const multiplier = sortDirection === 'desc' ? -1 : 1;
-        list.sort((a, b) => {
-            const aVal = a?.[sortBy];
-            const bVal = b?.[sortBy];
-
-            if (typeof aVal === 'number' || typeof bVal === 'number') {
-                return ((Number(aVal) || 0) - (Number(bVal) || 0)) * multiplier;
-            }
-
-            return String(aVal || '').localeCompare(String(bVal || ''), undefined, { sensitivity: 'base' }) * multiplier;
-        });
-        return list;
-    }
-
-    getHeaderLabel(baseLabel, field, activeField, direction) {
-        if (field !== activeField) {
-            return `${baseLabel} ↕`;
-        }
-        return `${baseLabel} ${direction === 'asc' ? '▲' : '▼'}`;
-    }
-
-    getStatusToneClass(statusValue) {
-        const status = String(statusValue || '').toLowerCase().replace(/[^a-z]/g, '');
-        return PROCUREMENT_STATUS_TONE_MAP[status] || 'tone-neutral';
-    }
 }

@@ -1,0 +1,231 @@
+<template>
+  <section class="daily-report">
+    <div class="report-header">
+      <div class="header-title">
+        <h2>Daily Stock Report</h2>
+        <p class="report-time">Report generated: {reportTimestamp}</p>
+      </div>
+      <div class="report-summary">
+        <div class="summary-card danger">
+          <span class="summary-label">Critical (Low Stock)</span>
+          <span class="summary-number">{criticalItemsCount}</span>
+        </div>
+        <div class="summary-card warning">
+          <span class="summary-label">Monitor Items</span>
+          <span class="summary-number">{monitorItemsCount}</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Critical Inventory Section -->
+    <article class="panel critical-section">
+      <div class="panel-header">
+        <h3>🚨 Critical Items (Below Reorder Level)</h3>
+        <span class="badge">{criticalItemsCount} items</span>
+      </div>
+
+      <template if:true={hasCriticalItems}>
+        <div class="table-responsive">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>
+                  <button
+                    class="sort-btn"
+                    data-field="name"
+                    onclick={handleSort}
+                  >
+                    Product - Warehouse
+                  </button>
+                </th>
+                <th>
+                  <button
+                    class="sort-btn"
+                    data-field="quantity"
+                    onclick={handleSort}
+                  >
+                    Total Qty
+                  </button>
+                </th>
+                <th>
+                  <button
+                    class="sort-btn"
+                    data-field="availableQuantity"
+                    onclick={handleSort}
+                  >
+                    Available
+                  </button>
+                </th>
+                <th>Reorder Level</th>
+                <th>Max Level</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={sortedCriticalItems} for:item="item">
+                <tr key={item.rowKey} class="critical-row">
+                  <td class="product-cell">
+                    <div class="product-info">
+                      <strong>{item.productName}</strong>
+                      <span class="warehouse-badge">{item.warehouseName}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <lightning-formatted-number
+                      value={item.quantity}
+                      maximum-fraction-digits="0"
+                    >
+                    </lightning-formatted-number>
+                  </td>
+                  <td class="available-qty">
+                    <span class="qty-value danger"
+                      >{item.availableQuantity}</span
+                    >
+                  </td>
+                  <td>
+                    <lightning-formatted-number
+                      value={item.reorderLevel}
+                      maximum-fraction-digits="0"
+                    >
+                    </lightning-formatted-number>
+                  </td>
+                  <td>
+                    <lightning-formatted-number
+                      value={item.maxLevel}
+                      maximum-fraction-digits="0"
+                    >
+                    </lightning-formatted-number>
+                  </td>
+                  <td>
+                    <span class="status-badge {item.statusClass}"
+                      >{item.stockStatus}</span
+                    >
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+        <div class="action-footer">
+          <p class="action-hint">
+            ⚠️ These items need immediate attention. Consider initiating
+            purchase orders for replenishment.
+          </p>
+        </div>
+      </template>
+
+      <template if:false={hasCriticalItems}>
+        <div class="empty-state">
+          <p>✓ No critical items right now. Stock levels are healthy!</p>
+        </div>
+      </template>
+    </article>
+
+    <!-- Inventory Monitor Section -->
+    <article class="panel monitor-section">
+      <div class="panel-header">
+        <h3>📊 Inventory Monitor (All Items)</h3>
+        <span class="badge">{monitorItemsCount} items</span>
+      </div>
+
+      <template if:true={hasMonitorItems}>
+        <div class="table-responsive">
+          <table class="inventory-table">
+            <thead>
+              <tr>
+                <th>
+                  <button
+                    class="sort-btn"
+                    data-field="name"
+                    onclick={handleSort}
+                  >
+                    Product - Warehouse
+                  </button>
+                </th>
+                <th>
+                  <button
+                    class="sort-btn"
+                    data-field="quantity"
+                    onclick={handleSort}
+                  >
+                    Total Qty
+                  </button>
+                </th>
+                <th>
+                  <button
+                    class="sort-btn"
+                    data-field="availableQuantity"
+                    onclick={handleSort}
+                  >
+                    Available
+                  </button>
+                </th>
+                <th>Status</th>
+                <th>Last Count</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={sortedMonitorItems} for:item="item">
+                <tr key={item.rowKey}>
+                  <td class="product-cell">
+                    <div class="product-info">
+                      <strong>{item.productName}</strong>
+                      <span class="warehouse-badge">{item.warehouseName}</span>
+                    </div>
+                  </td>
+                  <td>
+                    <lightning-formatted-number
+                      value={item.quantity}
+                      maximum-fraction-digits="0"
+                    >
+                    </lightning-formatted-number>
+                  </td>
+                  <td>
+                    <lightning-formatted-number
+                      value={item.availableQuantity}
+                      maximum-fraction-digits="0"
+                    >
+                    </lightning-formatted-number>
+                  </td>
+                  <td>
+                    <span class="status-badge {item.statusClass}"
+                      >{item.stockStatus}</span
+                    >
+                  </td>
+                  <td>
+                    <template if:true={item.lastCountDate}>
+                      <lightning-formatted-date-time
+                        value={item.lastCountDate}
+                        year="numeric"
+                        month="short"
+                        day="2-digit"
+                      >
+                      </lightning-formatted-date-time>
+                    </template>
+                    <template if:false={item.lastCountDate}>
+                      <span class="no-data">Not counted</span>
+                    </template>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <template if:false={hasMonitorItems}>
+        <div class="empty-state">
+          <p>No inventory items to monitor.</p>
+        </div>
+      </template>
+    </article>
+
+    <div class="report-footer">
+      <p class="footer-text">Last updated: {reportTimestamp}</p>
+      <p class="footer-note">
+        Review this report daily to maintain optimal inventory levels across all
+        warehouses.
+      </p>
+    </div>
+  </section>
+</template>

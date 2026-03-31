@@ -10,6 +10,12 @@
         <locationX>176</locationX>
         <locationY>188</locationY>
         <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Daily inventory report task. Review inventory levels across all warehouses, identify critical stock items, and initiate replenishment orders as needed. Verify accuracy of inventory counts.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Priority</field>
             <value>
                 <stringValue>Normal</stringValue>
@@ -24,7 +30,7 @@
         <inputAssignments>
             <field>Subject</field>
             <value>
-                <stringValue>Daily Stock Report</stringValue>
+                <stringValue>Daily Inventory Stock Report</stringValue>
             </value>
         </inputAssignments>
         <object>Task</object>

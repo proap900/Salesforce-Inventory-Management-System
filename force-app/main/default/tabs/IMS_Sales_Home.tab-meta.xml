@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <CustomTab xmlns="http://soap.sforce.com/2006/04/metadata">
     <label>IMS Sales Home</label>
-    <motif>Custom70: Handsaw</motif>
     <lwcComponent>imsSalesOfficerHubTab</lwcComponent>
+    <motif>Custom70: Handsaw</motif>
 </CustomTab>

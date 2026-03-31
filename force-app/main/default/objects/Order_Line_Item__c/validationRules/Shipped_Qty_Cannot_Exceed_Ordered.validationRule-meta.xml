@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Shipped_Qty_Cannot_Exceed_Ordered</fullName>
+    <active>true</active>
+    <description>Prevents shipped quantity from exceeding the ordered quantity</description>
+    <errorConditionFormula>AND(
+        Shipped_Qty__c != null,
+        Quantity__c != null,
+        Shipped_Qty__c &gt; Quantity__c
+    )</errorConditionFormula>
+    <errorDisplayField>Shipped_Qty__c</errorDisplayField>
+    <errorMessage>Shipped quantity cannot be greater than the ordered quantity.</errorMessage>
+</ValidationRule>

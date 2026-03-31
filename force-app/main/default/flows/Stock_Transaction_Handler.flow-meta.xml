@@ -10,6 +10,12 @@
         <locationX>176</locationX>
         <locationY>188</locationY>
         <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Stock transaction has been recorded and requires verification. Verify transaction details match physical inventory count and approve if accurate.</stringValue>
+            </value>
+        </inputAssignments>
+        <inputAssignments>
             <field>Priority</field>
             <value>
                 <stringValue>Normal</stringValue>
@@ -24,7 +30,7 @@
         <inputAssignments>
             <field>Subject</field>
             <value>
-                <stringValue>Stock Transaction Recorded</stringValue>
+                <stringValue>Verify Stock Transaction</stringValue>
             </value>
         </inputAssignments>
         <object>Task</object>

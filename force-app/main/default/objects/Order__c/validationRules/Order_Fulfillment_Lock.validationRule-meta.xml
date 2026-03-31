@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Order_Fulfillment_Lock</fullName>
+    <active>true</active>
+    <description>Prevents editing of Order Status once it has been set to Fulfilled</description>
+    <errorConditionFormula>AND(
+        NOT(ISNEW()),
+        ISCHANGED(Status__c),
+        PRIORVALUE(Status__c) = &quot;Fulfilled&quot;
+    )</errorConditionFormula>
+    <errorDisplayField>Status__c</errorDisplayField>
+    <errorMessage>Cannot modify order status once it has been marked as Fulfilled. All order line items are complete.</errorMessage>
+</ValidationRule>

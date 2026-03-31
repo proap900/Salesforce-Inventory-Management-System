@@ -4,12 +4,7 @@ import { NavigationMixin } from 'lightning/navigation';
 import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import { deleteRecord } from 'lightning/uiRecordApi';
 import { refreshApex } from '@salesforce/apex';
-
-const ROW_ACTIONS = [
-    { label: 'View', name: 'view' },
-    { label: 'Edit', name: 'edit' },
-    { label: 'Delete', name: 'delete' }
-];
+import { buildColumns } from 'c/imsObjectWorkspaceUtils';
 
 export default class ImsObjectWorkspace extends NavigationMixin(LightningElement) {
     @api objectApiName;
@@ -27,7 +22,7 @@ export default class ImsObjectWorkspace extends NavigationMixin(LightningElement
         if (data) {
             this.error = undefined;
             this.records = data;
-            this.columns = this.buildColumns(data);
+            this.columns = buildColumns(data);
         } else if (error) {
             this.error = error;
             this.records = [];
@@ -118,39 +113,4 @@ export default class ImsObjectWorkspace extends NavigationMixin(LightningElement
         return this.records.length > 0;
     }
 
-    buildColumns(data) {
-        if (!data || data.length === 0) {
-            return [{ label: 'Record Id', fieldName: 'Id', type: 'text' }];
-        }
-
-        const sample = data[0];
-        const baseColumns = Object.keys(sample)
-            .filter((key) => key !== 'Id')
-            .map((key) => ({
-                label: key.replaceAll('__c', '').replaceAll('_', ' '),
-                fieldName: key,
-                type: this.guessType(sample[key])
-            }));
-
-        return [
-            ...baseColumns,
-            {
-                type: 'action',
-                typeAttributes: { rowActions: ROW_ACTIONS }
-            }
-        ];
-    }
-
-    guessType(value) {
-        if (typeof value === 'boolean') {
-            return 'boolean';
-        }
-        if (typeof value === 'number') {
-            return 'number';
-        }
-        if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}/.test(value)) {
-            return 'date';
-        }
-        return 'text';
-    }
 }

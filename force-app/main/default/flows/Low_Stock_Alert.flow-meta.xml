@@ -2,13 +2,41 @@
 <Flow xmlns="http://soap.sforce.com/2006/04/metadata">
     <apiVersion>66.0</apiVersion>
     <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <decisions>
+        <name>Check_Stock_Level</name>
+        <label>Check Stock Level</label>
+        <locationX>176</locationX>
+        <locationY>188</locationY>
+        <defaultConnectorLabel>Stock Adequate</defaultConnectorLabel>
+        <rules>
+            <name>Stock_Below_Reorder</name>
+            <conditionLogic>and</conditionLogic>
+            <conditions>
+                <leftValueReference>$Record.Available_Qty__c</leftValueReference>
+                <operator>LessThan</operator>
+                <rightValue>
+                    <elementReference>$Record.Reorder_Level__c</elementReference>
+                </rightValue>
+            </conditions>
+            <connector>
+                <targetReference>Create_Low_Stock_Task</targetReference>
+            </connector>
+            <label>Stock Below Reorder Level</label>
+        </rules>
+    </decisions>
     <label>Low Stock Alert</label>
     <processType>AutoLaunchedFlow</processType>
     <recordCreates>
         <name>Create_Low_Stock_Task</name>
         <label>Create Low Stock Task</label>
         <locationX>176</locationX>
-        <locationY>188</locationY>
+        <locationY>288</locationY>
+        <inputAssignments>
+            <field>Description</field>
+            <value>
+                <stringValue>Available Qty is below reorder threshold. Review inventory levels and initiate purchase order for replenishment.</stringValue>
+            </value>
+        </inputAssignments>
         <inputAssignments>
             <field>Priority</field>
             <value>
@@ -24,7 +52,7 @@
         <inputAssignments>
             <field>Subject</field>
             <value>
-                <stringValue>Low Stock Alert</stringValue>
+                <stringValue>Low Stock Alert - Reorder Required</stringValue>
             </value>
         </inputAssignments>
         <object>Task</object>
@@ -34,7 +62,7 @@
         <locationX>50</locationX>
         <locationY>0</locationY>
         <connector>
-            <targetReference>Create_Low_Stock_Task</targetReference>
+            <targetReference>Check_Stock_Level</targetReference>
         </connector>
         <object>Inventory__c</object>
         <recordTriggerType>CreateAndUpdate</recordTriggerType>

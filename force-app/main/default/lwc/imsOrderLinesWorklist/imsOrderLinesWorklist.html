@@ -1,0 +1,193 @@
+<template>
+  <div class="slds-box slds-m-bottom_large">
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_medium slds-m-bottom_small">
+        Open Order Line Items
+      </h2>
+
+      <div class="slds-m-bottom_medium slds-text-body_small">
+        <span class="slds-badge slds-badge_inverse">{openItemsCount}</span>
+        items awaiting shipment
+      </div>
+
+      <div class="slds-scrollable_x">
+        <table class="slds-table slds-table_bordered slds-table_striped">
+          <thead>
+            <tr class="slds-line-height_reset">
+              <th class="slds-text-title_caps" scope="col">Order</th>
+              <th class="slds-text-title_caps" scope="col">Product</th>
+              <th class="slds-text-title_caps" scope="col">Ordered Qty</th>
+              <th class="slds-text-title_caps" scope="col">Shipped Qty</th>
+              <th class="slds-text-title_caps" scope="col">Remaining</th>
+              <th class="slds-text-title_caps" scope="col">Status</th>
+              <th class="slds-text-title_caps" scope="col">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template if:true={lineItems}>
+              <template for:each={lineItems} for:item="item">
+                <tr key={item.Id} class="slds-hint-parent">
+                  <td data-label="Order">
+                    <lightning-button
+                      variant="base"
+                      label={item.Order__r.Name}
+                      onclick={handleNavigateToOrder}
+                      data-order-id={item.Order__c}
+                      class="slds-p-horizontal_xx-small"
+                    >
+                    </lightning-button>
+                  </td>
+                  <td data-label="Product">{item.Product__r.Name}</td>
+                  <td data-label="Ordered Qty" class="slds-text-align_center">
+                    {item.Quantity__c}
+                  </td>
+                  <td data-label="Shipped Qty" class="slds-text-align_center">
+                    {item.Shipped_Qty__c}
+                  </td>
+                  <td data-label="Remaining" class="slds-text-align_center">
+                    <span class={getRemainingClass}> {item.Remaining__c} </span>
+                  </td>
+                  <td data-label="Status">
+                    <span
+                      if:true={item.Is_Fulfilled__c}
+                      class="slds-badge slds-badge_success"
+                    >
+                      Fulfilled
+                    </span>
+                    <span
+                      if:false={item.Is_Fulfilled__c}
+                      class="slds-badge slds-badge_warning"
+                    >
+                      Pending
+                    </span>
+                  </td>
+                  <td data-label="Actions" class="slds-cell-shrink">
+                    <div class="slds-button-group" role="group">
+                      <button
+                        class="slds-button slds-button_small slds-button_neutral"
+                        onclick={handleDecrement}
+                        data-line-id={item.Id}
+                        disabled={isDecrementDisabled}
+                        title="Decrease shipped quantity"
+                      >
+                        Ship -1
+                      </button>
+                      <button
+                        class="slds-button slds-button_small slds-button_brand"
+                        onclick={handleIncrement}
+                        data-line-id={item.Id}
+                        disabled={isIncrementDisabled}
+                        title="Increase shipped quantity"
+                      >
+                        Ship +1
+                      </button>
+                      <button
+                        class="slds-button slds-button_small slds-button_neutral"
+                        onclick={handleSetQuantity}
+                        data-line-id={item.Id}
+                        title="Set shipped quantity"
+                      >
+                        Set Qty
+                      </button>
+                    </div>
+                  </td>
+                </tr>
+              </template>
+            </template>
+            <template if:false={lineItems}>
+              <tr>
+                <td
+                  colspan="7"
+                  class="slds-text-align_center slds-p-vertical_large"
+                >
+                  <div class="slds-text-body_regular">
+                    No open order line items at this time.
+                  </div>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+
+      <template if:true={isLoading}>
+        <div class="slds-spinner_container">
+          <div role="status" class="slds-spinner slds-spinner_medium">
+            <span class="slds-assistive-text">Loading order line items...</span>
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+          </div>
+        </div>
+      </template>
+
+      <template if:true={showSetQtyModal}>
+        <section
+          role="dialog"
+          tabindex="-1"
+          aria-labelledby="modal-heading-01"
+          aria-modal="true"
+          class="slds-modal slds-fade-in-open slds-modal_large"
+        >
+          <div class="slds-modal__header slds-modal__header_empty">
+            <button
+              class="slds-button slds-button_icon slds-button_icon-inverse slds-modal__close"
+              title="Close"
+              onclick={handleCloseModal}
+            >
+              <svg
+                class="slds-button__icon slds-button__icon_large"
+                aria-hidden="true"
+              >
+                <use xlink:href="/assets/icons/utility-sprite.svg#close"></use>
+              </svg>
+              <span class="slds-assistive-text">Close</span>
+            </button>
+          </div>
+          <div class="slds-modal__content slds-p-around_large">
+            <h2
+              id="modal-heading-01"
+              class="slds-text-heading_medium slds-m-bottom_large"
+            >
+              Set Shipped Quantity
+            </h2>
+            <div class="slds-form_vertical">
+              <div class="slds-form-element">
+                <label class="slds-form-element__label" for="qty-input">
+                  Shipped Quantity (Max: {editingItem.Quantity__c})
+                </label>
+                <div class="slds-form-element__control">
+                  <input
+                    type="number"
+                    id="qty-input"
+                    class="slds-input"
+                    value={editingQuantity}
+                    min="0"
+                    max={editingItem.Quantity__c}
+                    onchange={handleQtyInputChange}
+                  />
+                </div>
+              </div>
+            </div>
+          </div>
+          <div class="slds-modal__footer">
+            <button
+              class="slds-button slds-button_neutral"
+              onclick={handleCloseModal}
+            >
+              Cancel
+            </button>
+            <button
+              class="slds-button slds-button_brand"
+              onclick={handleConfirmSetQuantity}
+            >
+              Update Shipped Qty
+            </button>
+          </div>
+        </section>
+      </template>
+      <template if:true={showSetQtyModal}>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+    </div>
+  </div>
+</template>

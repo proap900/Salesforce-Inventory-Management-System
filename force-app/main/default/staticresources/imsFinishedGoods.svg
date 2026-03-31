@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="360" viewBox="0 0 640 360" role="img" aria-label="Finished goods">
+  <defs>
+    <linearGradient id="g1" x1="0" x2="1" y1="0" y2="1">
+      <stop offset="0%" stop-color="#f6fbff"/>
+      <stop offset="100%" stop-color="#d4ebff"/>
+    </linearGradient>
+  </defs>
+  <rect width="640" height="360" fill="url(#g1)"/>
+  <rect x="64" y="82" width="180" height="180" rx="14" fill="#8fb7dd"/>
+  <rect x="230" y="102" width="180" height="140" rx="12" fill="#6ea4d5"/>
+  <rect x="390" y="122" width="180" height="100" rx="10" fill="#4f8ec8"/>
+  <text x="42" y="330" font-size="34" font-family="Arial, sans-serif" fill="#1a4168">Finished Goods</text>
+</svg>

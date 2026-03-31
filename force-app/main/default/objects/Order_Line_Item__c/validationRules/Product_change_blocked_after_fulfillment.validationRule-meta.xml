@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_change_blocked_after_fulfillment</fullName>
+    <active>true</active>
+    <description>Blocks Product updates once fulfillment activity has started.</description>
+    <errorConditionFormula>AND(
+NOT(ISNEW()),
+ISCHANGED(Product__c),
+OR(
+Is_Fulfilled__c = TRUE,
+BLANKVALUE(Shipped_Qty__c, 0) &gt; 0
+)
+)</errorConditionFormula>
+    <errorDisplayField>Product__c</errorDisplayField>
+    <errorMessage>Product cannot be changed after fulfillment has started (Shipped Qty &gt; 0 or line is fulfilled).</errorMessage>
+</ValidationRule>

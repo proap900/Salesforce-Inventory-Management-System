@@ -1,326 +1,823 @@
 <template>
-    <section class="sales-wrap">
-        <template if:true={isLoading}>
-            <div class="loading-overlay">
-                <lightning-spinner alternative-text="Loading sales dashboard" size="medium"></lightning-spinner>
+  <section class="sales-wrap">
+    <template if:true={isLoading}>
+      <div class="loading-overlay">
+        <lightning-spinner
+          alternative-text="Loading sales dashboard"
+          size="medium"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-title">
+          <h1>Sales Operations Command</h1>
+          <p>
+            Enterprise sales cockpit for order execution, invoicing performance,
+            and fulfillment risk visibility.
+          </p>
+        </div>
+        <div class="hero-chip-row">
+          <div class="hero-chip tone-blue">
+            <span class="chip-label">Last Sync</span>
+            <span class="chip-value">{lastRefreshedLabel}</span>
+          </div>
+          <div class="hero-chip tone-green">
+            <span class="chip-label">Open Orders</span>
+            <span class="chip-value">{openOrders}</span>
+          </div>
+          <div class="hero-chip tone-red">
+            <span class="chip-label">Overdue Invoices</span>
+            <span class="chip-value">{overdueInvoices}</span>
+          </div>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <div class="hero-actions-head">Dashboard Controls</div>
+        <lightning-button
+          label="Refresh Data"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button>
+        <p class="hero-refresh">
+          Actions are grouped below for faster execution.
+        </p>
+      </div>
+    </header>
+
+    <section class="action-board">
+      <div class="action-board-head">
+        <h2>Action Center</h2>
+        <span>Run operational workflows from one place.</span>
+      </div>
+
+      <div class="action-columns">
+        <article class="action-card">
+          <div class="action-head">
+            <div class="action-title-wrap">
+              <lightning-icon
+                icon-name="utility:add"
+                size="x-small"
+                alternative-text="Create"
+              ></lightning-icon>
+              <h3>Create Operations</h3>
             </div>
-        </template>
+            <span>Start new sales transactions.</span>
+          </div>
+          <div class="action-grid">
+            <template if:true={canCreateOrders}>
+              <lightning-button
+                stretch
+                variant="brand"
+                label="New Order"
+                onclick={handleNewOrder}
+              ></lightning-button>
+            </template>
+            <template if:true={canCreateOrderLines}>
+              <lightning-button
+                stretch
+                label="New Order Line"
+                onclick={handleNewOrderLineItem}
+              ></lightning-button>
+            </template>
+            <template if:true={canCreateInvoices}>
+              <lightning-button
+                stretch
+                variant="brand-outline"
+                label="New Invoice"
+                onclick={handleNewInvoice}
+              ></lightning-button>
+            </template>
+            <span
+              class="action-slot action-slot-empty"
+              aria-hidden="true"
+            ></span>
+          </div>
+        </article>
 
-        <header class="hero">
-            <div class="hero-main">
-                <div class="hero-title">
-                    <h1>Sales Operations Command</h1>
-                    <p>Enterprise sales cockpit for order execution, invoicing performance, and fulfillment risk visibility.</p>
-                </div>
-                <div class="hero-chip-row">
-                    <div class="hero-chip tone-blue">
-                        <span class="chip-label">Last Sync</span>
-                        <span class="chip-value">{lastRefreshedLabel}</span>
-                    </div>
-                    <div class="hero-chip tone-green">
-                        <span class="chip-label">Open Orders</span>
-                        <span class="chip-value">{openOrders}</span>
-                    </div>
-                    <div class="hero-chip tone-red">
-                        <span class="chip-label">Overdue Invoices</span>
-                        <span class="chip-value">{overdueInvoices}</span>
-                    </div>
-                </div>
+        <article class="action-card">
+          <div class="action-head">
+            <div class="action-title-wrap">
+              <lightning-icon
+                icon-name="utility:rows"
+                size="x-small"
+                alternative-text="Navigate"
+              ></lightning-icon>
+              <h3>Quick Navigation</h3>
             </div>
-            <div class="hero-actions">
-                <div class="hero-actions-head">Dashboard Controls</div>
-                <lightning-button label="Refresh Data" onclick={handleRefresh} disabled={isLoading}></lightning-button>
-                <p class="hero-refresh">Actions are grouped below for faster execution.</p>
-            </div>
-        </header>
-
-        <section class="action-board">
-            <div class="action-board-head">
-                <h2>Action Center</h2>
-                <span>Run operational workflows from one place.</span>
-            </div>
-
-            <div class="action-columns">
-                <article class="action-card">
-                    <div class="action-head">
-                        <div class="action-title-wrap">
-                            <lightning-icon icon-name="utility:add" size="x-small" alternative-text="Create"></lightning-icon>
-                            <h3>Create Operations</h3>
-                        </div>
-                        <span>Start new sales transactions.</span>
-                    </div>
-                    <div class="action-grid">
-                        <template if:true={canCreateOrders}>
-                            <lightning-button stretch variant="brand" label="New Order" onclick={handleNewOrder}></lightning-button>
-                        </template>
-                        <template if:true={canCreateOrderLines}>
-                            <lightning-button stretch label="New Order Line" onclick={handleNewOrderLineItem}></lightning-button>
-                        </template>
-                        <template if:true={canCreateInvoices}>
-                            <lightning-button stretch variant="brand-outline" label="New Invoice" onclick={handleNewInvoice}></lightning-button>
-                        </template>
-                        <span class="action-slot action-slot-empty" aria-hidden="true"></span>
-                    </div>
-                </article>
-
-                <article class="action-card">
-                    <div class="action-head">
-                        <div class="action-title-wrap">
-                            <lightning-icon icon-name="utility:rows" size="x-small" alternative-text="Navigate"></lightning-icon>
-                            <h3>Quick Navigation</h3>
-                        </div>
-                        <span>Jump to operational lists and queues.</span>
-                    </div>
-                    <div class="action-grid">
-                        <lightning-button stretch variant="brand" label="Open Orders" onclick={handleOpenOrders}></lightning-button>
-                        <lightning-button stretch label="Open Invoices" onclick={handleOpenInvoices}></lightning-button>
-                        <lightning-button stretch label="Open Order Lines" onclick={handleOpenOrderLineItems}></lightning-button>
-                        <lightning-button stretch label="Open Inventory" onclick={handleOpenInventory}></lightning-button>
-                    </div>
-                </article>
-            </div>
-        </section>
-
-        <template if:true={hasData}>
-            <section class="kpi-grid">
-                <article class="kpi-card accent-blue">
-                    <span class="kpi-label">Open Orders</span>
-                    <span class="kpi-value">{openOrders}</span>
-                    <template if:true={canReadOrders}>
-                        <button class="link-btn" onclick={handleOpenOrders}>Order List</button>
-                    </template>
-                </article>
-
-                <article class="kpi-card accent-amber">
-                    <span class="kpi-label">Partially Fulfilled Orders</span>
-                    <span class="kpi-value">{partiallyFulfilledOrders}</span>
-                    <template if:true={canReadOrderLines}>
-                        <button class="link-btn" onclick={handleOpenOrderLineItems}>Order Line List</button>
-                    </template>
-                </article>
-
-                <article class="kpi-card accent-purple">
-                    <span class="kpi-label">Draft Invoices</span>
-                    <span class="kpi-value">{draftInvoices}</span>
-                    <template if:true={canReadInvoices}>
-                        <button class="link-btn" onclick={handleOpenInvoices}>Invoice List</button>
-                    </template>
-                </article>
-
-                <article class="kpi-card accent-red">
-                    <span class="kpi-label">Overdue Invoices</span>
-                    <span class="kpi-value">{overdueInvoices}</span>
-                </article>
-
-                <article class="kpi-card accent-green">
-                    <span class="kpi-label">Low Stock Risk Items</span>
-                    <span class="kpi-value">{lowStockRiskItems}</span>
-                    <template if:true={canReadInventory}>
-                        <button class="link-btn" onclick={handleOpenInventory}>Inventory List</button>
-                    </template>
-                </article>
-            </section>
-
-            <section class="analytics-grid">
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Sales Performance (30 Days)</h2>
-                    </div>
-                    <div class="metric-row">
-                        <div>
-                            <div class="metric-label">Sales Value</div>
-                            <lightning-formatted-number value={salesValue30d} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                        </div>
-                        <div>
-                            <div class="metric-label">Invoiced Value</div>
-                            <lightning-formatted-number value={invoicedValue30d} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                        </div>
-                    </div>
-                    <div class="metric-foot">Pipeline Amount: <lightning-formatted-number value={pipelineAmount} format-style="currency" currency-code="USD"></lightning-formatted-number></div>
-                </article>
-
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Demand vs Available Stock</h2>
-                    </div>
-                    <div class="metric-row">
-                        <div>
-                            <div class="metric-label">Open Demand Qty</div>
-                            <lightning-formatted-number value={openDemandQty} maximum-fraction-digits="0"></lightning-formatted-number>
-                        </div>
-                        <div>
-                            <div class="metric-label">Available Stock Qty</div>
-                            <lightning-formatted-number value={availableStockQty} maximum-fraction-digits="0"></lightning-formatted-number>
-                        </div>
-                    </div>
-                </article>
-
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Execution Quality</h2>
-                    </div>
-                    <div class="metric-big">
-                        <lightning-formatted-number value={fulfillmentRatePct} maximum-fraction-digits="1"></lightning-formatted-number>%
-                    </div>
-                    <div class="metric-foot">Fulfillment rate across active order lines.</div>
-                    <div class="metric-foot">Collection rate: <lightning-formatted-number value={invoiceCollectionPct} maximum-fraction-digits="1"></lightning-formatted-number>%</div>
-                </article>
-            </section>
-
-            <section class="content-grid">
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Order Pipeline</h2>
-                        <span>{orderPipeline.length} items</span>
-                    </div>
-                    <template if:true={hasOrderPipeline}>
-                        <div class="table-shell">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th><button class="th-btn" data-field="orderNumber" onclick={handleSortOrders}>{orderHeaderOrder}</button></th>
-                                        <th><button class="th-btn" data-field="customerName" onclick={handleSortOrders}>{orderHeaderCustomer}</button></th>
-                                        <th><button class="th-btn" data-field="status" onclick={handleSortOrders}>{orderHeaderStatus}</button></th>
-                                        <th><button class="th-btn" data-field="orderDate" onclick={handleSortOrders}>{orderHeaderDate}</button></th>
-                                        <th class="num-col"><button class="th-btn num-col" data-field="totalAmount" onclick={handleSortOrders}>{orderHeaderTotal}</button></th>
-                                        <th></th>
-                                        <th></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <template for:each={sortedOrderPipeline} for:item="row">
-                                        <tr key={row.id}>
-                                            <td>{row.orderNumber}</td>
-                                            <td>{row.customerName}</td>
-                                            <td><span class={row.statusClass}>{row.status}</span></td>
-                                            <td>
-                                                <lightning-formatted-date-time value={row.orderDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
-                                            </td>
-                                            <td class="num-col amount-cell">
-                                                <lightning-formatted-number value={row.totalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                                            </td>
-                                            <td class="action-cell">
-                                                <lightning-button label="View" data-id={row.id} onclick={handleViewOrder}></lightning-button>
-                                            </td>
-                                            <td class="action-cell">
-                                                <lightning-button variant="neutral" label="Edit" data-id={row.id} onclick={handleEditOrder}></lightning-button>
-                                            </td>
-                                        </tr>
-                                    </template>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="summary-footer">
-                            <span>{orderPipeline.length} active</span>
-                            <span>
-                                <lightning-formatted-number value={orderTotalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                            </span>
-                        </div>
-                    </template>
-                    <template if:false={hasOrderPipeline}>
-                        <p class="empty">No active orders in pipeline.</p>
-                    </template>
-                </article>
-
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Invoice Worklist</h2>
-                        <span>{invoiceWorklist.length} items</span>
-                    </div>
-                    <template if:true={hasInvoiceWorklist}>
-                        <div class="table-shell">
-                            <table>
-                                <thead>
-                                    <tr>
-                                        <th><button class="th-btn" data-field="invoiceNumber" onclick={handleSortInvoices}>{invoiceHeaderNumber}</button></th>
-                                        <th><button class="th-btn" data-field="status" onclick={handleSortInvoices}>{invoiceHeaderStatus}</button></th>
-                                        <th><button class="th-btn" data-field="dueDate" onclick={handleSortInvoices}>{invoiceHeaderDueDate}</button></th>
-                                        <th class="num-col"><button class="th-btn num-col" data-field="total" onclick={handleSortInvoices}>{invoiceHeaderTotal}</button></th>
-                                        <th><button class="th-btn" data-field="orderNumber" onclick={handleSortInvoices}>{invoiceHeaderOrder}</button></th>
-                                        <th></th>
-                                        <th></th>
-                                    </tr>
-                                </thead>
-                                <tbody>
-                                    <template for:each={sortedInvoiceWorklist} for:item="row">
-                                        <tr key={row.id}>
-                                            <td>{row.invoiceNumber}</td>
-                                            <td><span class={row.statusClass}>{row.status}</span></td>
-                                            <td>
-                                                <lightning-formatted-date-time value={row.dueDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
-                                            </td>
-                                            <td class="num-col amount-cell">
-                                                <lightning-formatted-number value={row.total} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                                            </td>
-                                            <td>{row.orderNumber}</td>
-                                            <td class="action-cell">
-                                                <lightning-button label="View" data-id={row.id} onclick={handleViewInvoice}></lightning-button>
-                                            </td>
-                                            <td class="action-cell">
-                                                <lightning-button variant="neutral" label="Edit" data-id={row.id} onclick={handleEditInvoice}></lightning-button>
-                                            </td>
-                                        </tr>
-                                    </template>
-                                </tbody>
-                            </table>
-                        </div>
-                        <div class="summary-footer">
-                            <span>{invoiceWorklist.length} active</span>
-                            <span>
-                                <lightning-formatted-number value={invoiceTotalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                            </span>
-                            <span>Critical {invoiceOverdueWorklistCount}</span>
-                        </div>
-                    </template>
-                    <template if:false={hasInvoiceWorklist}>
-                        <p class="empty">No invoices requiring action.</p>
-                    </template>
-                </article>
-            </section>
-
-            <section class="panel panel-wide">
-                <div class="panel-header">
-                    <h2>Low Stock Risk Watchlist</h2>
-                    <span>{lowStockRisk.length} items</span>
-                </div>
-                <template if:true={hasLowStockRisk}>
-                    <div class="table-shell">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Product</th>
-                                    <th>Warehouse</th>
-                                    <th>Available</th>
-                                    <th>Reorder</th>
-                                    <th>Status</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={lowStockRiskRows} for:item="row">
-                                    <tr key={row.id}>
-                                        <td>{row.productName}</td>
-                                        <td>{row.warehouseName}</td>
-                                        <td>{row.availableQty}</td>
-                                        <td>{row.reorderLevel}</td>
-                                        <td><span class={row.stockStatusClass}>{row.stockStatus}</span></td>
-                                        <td class="action-cell">
-                                            <lightning-button label="View" data-id={row.id} onclick={handleViewInventory}></lightning-button>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </template>
-                <template if:false={hasLowStockRisk}>
-                    <p class="empty">No immediate low-stock risk in current view.</p>
-                </template>
-            </section>
-        </template>
-
-        <template if:true={error}>
-            <div class="error-box">Unable to load sales officer dashboard. Check IMS permissions and refresh.</div>
-        </template>
+            <span>Jump to operational lists and queues.</span>
+          </div>
+          <div class="action-grid">
+            <lightning-button
+              stretch
+              variant="brand"
+              label="Open Orders"
+              onclick={handleOpenOrders}
+            ></lightning-button>
+            <lightning-button
+              stretch
+              label="Open Invoices"
+              onclick={handleOpenInvoices}
+            ></lightning-button>
+            <lightning-button
+              stretch
+              label="Open Order Lines"
+              onclick={handleOpenOrderLineItems}
+            ></lightning-button>
+            <lightning-button
+              stretch
+              label="Open Inventory"
+              onclick={handleOpenInventory}
+            ></lightning-button>
+          </div>
+        </article>
+      </div>
     </section>
+
+    <template if:true={hasData}>
+      <section class="kpi-grid">
+        <article class="kpi-card accent-blue">
+          <span class="kpi-label">Open Orders</span>
+          <span class="kpi-value">{openOrders}</span>
+          <template if:true={canReadOrders}>
+            <button class="link-btn" onclick={handleOpenOrders}>
+              Order List
+            </button>
+          </template>
+        </article>
+
+        <article class="kpi-card accent-amber">
+          <span class="kpi-label">Partially Fulfilled Orders</span>
+          <span class="kpi-value">{partiallyFulfilledOrders}</span>
+          <template if:true={canReadOrderLines}>
+            <button class="link-btn" onclick={handleOpenOrderLineItems}>
+              Order Line List
+            </button>
+          </template>
+        </article>
+
+        <article class="kpi-card accent-purple">
+          <span class="kpi-label">Draft Invoices</span>
+          <span class="kpi-value">{draftInvoices}</span>
+          <template if:true={canReadInvoices}>
+            <button class="link-btn" onclick={handleOpenInvoices}>
+              Invoice List
+            </button>
+          </template>
+        </article>
+
+        <article class="kpi-card accent-red">
+          <span class="kpi-label">Overdue Invoices</span>
+          <span class="kpi-value">{overdueInvoices}</span>
+        </article>
+
+        <article class="kpi-card accent-green">
+          <span class="kpi-label">Low Stock Risk Items</span>
+          <span class="kpi-value">{lowStockRiskItems}</span>
+          <template if:true={canReadInventory}>
+            <button class="link-btn" onclick={handleOpenInventory}>
+              Inventory List
+            </button>
+          </template>
+        </article>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Sales Performance (30 Days)</h2>
+          </div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-label">Sales Value</div>
+              <lightning-formatted-number
+                value={salesValue30d}
+                format-style="currency"
+                currency-code="USD"
+              ></lightning-formatted-number>
+            </div>
+            <div>
+              <div class="metric-label">Invoiced Value</div>
+              <lightning-formatted-number
+                value={invoicedValue30d}
+                format-style="currency"
+                currency-code="USD"
+              ></lightning-formatted-number>
+            </div>
+          </div>
+          <div class="metric-foot">
+            Pipeline Amount:
+            <lightning-formatted-number
+              value={pipelineAmount}
+              format-style="currency"
+              currency-code="USD"
+            ></lightning-formatted-number>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Demand vs Available Stock</h2>
+          </div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-label">Open Demand Qty</div>
+              <lightning-formatted-number
+                value={openDemandQty}
+                maximum-fraction-digits="0"
+              ></lightning-formatted-number>
+            </div>
+            <div>
+              <div class="metric-label">Available Stock Qty</div>
+              <lightning-formatted-number
+                value={availableStockQty}
+                maximum-fraction-digits="0"
+              ></lightning-formatted-number>
+            </div>
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Revenue Recognition</h2>
+          </div>
+          <div class="metric-big">
+            <lightning-formatted-number
+              value={revenueRecognitionPct}
+              maximum-fraction-digits="1"
+            ></lightning-formatted-number
+            >%
+          </div>
+          <div class="metric-foot">Orders invoiced out of total sales.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Avg Order Value</h2>
+          </div>
+          <div class="metric-big">
+            $<lightning-formatted-number
+              value={avgOrderValue}
+              maximum-fraction-digits="0"
+            ></lightning-formatted-number>
+          </div>
+          <div class="metric-foot">Average value per order (30d).</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Avg Payment Days</h2>
+          </div>
+          <div class="metric-big">
+            <lightning-formatted-number
+              value={avgPaymentDays}
+              maximum-fraction-digits="0"
+            ></lightning-formatted-number>
+            days
+          </div>
+          <div class="metric-foot">Average days to collect payment.</div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Orders 30d</h2>
+          </div>
+          <div class="metric-big">{totalOrders30d}</div>
+          <div class="metric-foot">Total orders created (30d).</div>
+        </article>
+      </section>
+
+      <section class="content-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Order Pipeline</h2>
+            <span>{orderPipeline.length} items</span>
+          </div>
+          <template if:true={hasOrderPipeline}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th class="expand-header"></th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="orderNumber"
+                        onclick={handleSortOrders}
+                      >
+                        {orderHeaderOrder}
+                      </button>
+                    </th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="customerName"
+                        onclick={handleSortOrders}
+                      >
+                        {orderHeaderCustomer}
+                      </button>
+                    </th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="status"
+                        onclick={handleSortOrders}
+                      >
+                        {orderHeaderStatus}
+                      </button>
+                    </th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="orderDate"
+                        onclick={handleSortOrders}
+                      >
+                        {orderHeaderDate}
+                      </button>
+                    </th>
+                    <th class="num-col">
+                      <button
+                        class="th-btn num-col"
+                        data-field="totalAmount"
+                        onclick={handleSortOrders}
+                      >
+                        {orderHeaderTotal}
+                      </button>
+                    </th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={sortedOrderPipeline} for:item="row">
+                    <tr key={row.id}>
+                      <td class="expand-cell">
+                        <button
+                          class="expand-btn"
+                          data-id={row.id}
+                          onclick={handleToggleOrderLines}
+                          title="Show order line items"
+                        >
+                          <lightning-icon
+                            icon-name={row.expandIconName}
+                            size="x-small"
+                            alternative-text="Toggle"
+                          >
+                          </lightning-icon>
+                        </button>
+                      </td>
+                      <td>{row.orderNumber}</td>
+                      <td>{row.customerName}</td>
+                      <td><span class={row.statusClass}>{row.status}</span></td>
+                      <td>
+                        <lightning-formatted-date-time
+                          value={row.orderDate}
+                          year="numeric"
+                          month="short"
+                          day="2-digit"
+                        ></lightning-formatted-date-time>
+                      </td>
+                      <td class="num-col amount-cell">
+                        <lightning-formatted-number
+                          value={row.totalAmount}
+                          format-style="currency"
+                          currency-code="USD"
+                        ></lightning-formatted-number>
+                      </td>
+                      <td class="action-cell">
+                        <template if:true={canCreateOrderLines}>
+                          <button
+                            class="row-action-btn row-action-btn-primary"
+                            data-id={row.id}
+                            onclick={handleAddOrderLineToOrder}
+                          >
+                            <span class="row-action-icon" aria-hidden="true"
+                              >+</span
+                            >
+                            <span>Add Line</span>
+                          </button>
+                        </template>
+                      </td>
+                      <td class="action-cell">
+                        <lightning-button
+                          label="View"
+                          data-id={row.id}
+                          onclick={handleViewOrder}
+                        ></lightning-button>
+                      </td>
+                      <td class="action-cell">
+                        <lightning-button
+                          variant="neutral"
+                          label="Edit"
+                          data-id={row.id}
+                          onclick={handleEditOrder}
+                        ></lightning-button>
+                      </td>
+                    </tr>
+                    <template if:true={row.isExpanded}>
+                      <tr key={row.expandedRowKey} class="line-items-row">
+                        <td colspan="9">
+                          <div class="line-items-container">
+                            <div class="line-items-header-section">
+                              <div class="line-items-header-left">
+                                <h4 class="line-items-title">
+                                  Order Line Items
+                                </h4>
+                                <span class="line-items-count"
+                                  >{row.lineItemsCount} item(s)</span
+                                >
+                              </div>
+                              <template if:true={canCreateOrderLines}>
+                                <button
+                                  class="line-items-btn-add"
+                                  data-id={row.id}
+                                  onclick={handleAddOrderLineToOrder}
+                                  title="Add new line item"
+                                >
+                                  <lightning-icon
+                                    icon-name="utility:add"
+                                    size="x-small"
+                                    alternative-text="Add"
+                                  ></lightning-icon>
+                                  <span>Add Line Item</span>
+                                </button>
+                              </template>
+                            </div>
+                            <template if:true={row.lineItemsCount}>
+                              <div class="line-items-table-wrapper">
+                                <div class="line-items-table">
+                                  <div class="line-items-table-header">
+                                    <div class="line-col line-col-product">
+                                      <span class="col-header">Product</span>
+                                    </div>
+                                    <div class="line-col line-col-qty">
+                                      <span class="col-header">Qty</span>
+                                    </div>
+                                    <div class="line-col line-col-price">
+                                      <span class="col-header">Unit Price</span>
+                                    </div>
+                                    <div class="line-col line-col-total">
+                                      <span class="col-header">Line Total</span>
+                                    </div>
+                                    <div class="line-col line-col-shipped">
+                                      <span class="col-header">Shipped</span>
+                                    </div>
+                                    <div class="line-col line-col-remaining">
+                                      <span class="col-header">Remaining</span>
+                                    </div>
+                                    <div class="line-col line-col-status">
+                                      <span class="col-header">Status</span>
+                                    </div>
+                                    <div class="line-col line-col-action">
+                                      <span class="col-header">Actions</span>
+                                    </div>
+                                  </div>
+                                  <template
+                                    for:each={row.lineItems}
+                                    for:item="lineItem"
+                                  >
+                                    <div
+                                      key={lineItem.Id}
+                                      class="line-items-table-row"
+                                    >
+                                      <div class="line-col line-col-product">
+                                        <span class="col-value">
+                                          {lineItem.Product__r.Name}
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-qty">
+                                        <span
+                                          class="col-value col-value-numeric"
+                                        >
+                                          {lineItem.Quantity__c}
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-price">
+                                        <span
+                                          class="col-value col-value-numeric"
+                                        >
+                                          <lightning-formatted-number
+                                            value={lineItem.Unit_Price_Live__c}
+                                            format-style="currency"
+                                            currency-code="USD"
+                                          ></lightning-formatted-number>
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-total">
+                                        <span
+                                          class="col-value col-value-numeric col-value-bold"
+                                        >
+                                          <lightning-formatted-number
+                                            value={lineItem.Line_Total__c}
+                                            format-style="currency"
+                                            currency-code="USD"
+                                          ></lightning-formatted-number>
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-shipped">
+                                        <div class="shipped-qty-control">
+                                          <span
+                                            class="col-value col-value-numeric shipped-value"
+                                          >
+                                            {lineItem.Shipped_Qty__c}
+                                          </span>
+                                          <template
+                                            if:true={canCreateOrderLines}
+                                          >
+                                            <button
+                                              class="quick-action-btn increment-shipped"
+                                              data-id={lineItem.Id}
+                                              data-current={lineItem.Shipped_Qty__c}
+                                              data-max={lineItem.Quantity__c}
+                                              onclick={handleIncrementShippedQty}
+                                              title="Increase shipped quantity"
+                                              aria-label="Increment shipped quantity"
+                                            >
+                                              <lightning-icon
+                                                icon-name="utility:chevronup"
+                                                size="x-small"
+                                                alternative-text="Increment"
+                                              ></lightning-icon>
+                                            </button>
+                                          </template>
+                                        </div>
+                                      </div>
+                                      <div class="line-col line-col-remaining">
+                                        <span class="badge badge-remaining">
+                                          {lineItem.Remaining__c}
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-status">
+                                        <span
+                                          if:true={lineItem.Is_Fulfilled__c}
+                                          class="status-badge status-fulfilled"
+                                        >
+                                          <lightning-icon
+                                            icon-name="utility:check"
+                                            size="x-small"
+                                            alternative-text="Fulfilled"
+                                          ></lightning-icon>
+                                          Fulfilled
+                                        </span>
+                                        <span
+                                          if:false={lineItem.Is_Fulfilled__c}
+                                          class="status-badge status-pending"
+                                        >
+                                          <lightning-icon
+                                            icon-name="utility:clock"
+                                            size="x-small"
+                                            alternative-text="Pending"
+                                          ></lightning-icon>
+                                          Pending
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-action">
+                                        <lightning-button-menu
+                                          alternative-text="Show menu"
+                                          placement="bottom-right"
+                                          class="line-item-menu"
+                                        >
+                                          <lightning-menu-item
+                                            label="View"
+                                            data-id={lineItem.Id}
+                                            onclick={handleViewLineItem}
+                                          ></lightning-menu-item>
+                                          <lightning-menu-item
+                                            label="Edit"
+                                            data-id={lineItem.Id}
+                                            onclick={handleEditLineItem}
+                                          ></lightning-menu-item>
+                                        </lightning-button-menu>
+                                      </div>
+                                    </div>
+                                  </template>
+                                </div>
+                              </div>
+                            </template>
+                            <template if:false={row.lineItemsCount}>
+                              <div class="line-items-empty">
+                                <lightning-icon
+                                  icon-name="utility:inbox"
+                                  size="large"
+                                  alternative-text="No items"
+                                ></lightning-icon>
+                                <p class="empty-message">
+                                  No line items for this order.
+                                </p>
+                                <template if:true={canCreateOrderLines}>
+                                  <button
+                                    class="line-items-btn-add"
+                                    data-id={row.id}
+                                    onclick={handleAddOrderLineToOrder}
+                                  >
+                                    <lightning-icon
+                                      icon-name="utility:add"
+                                      size="x-small"
+                                      alternative-text="Add"
+                                    ></lightning-icon>
+                                    <span>Add First Line Item</span>
+                                  </button>
+                                </template>
+                              </div>
+                            </template>
+                          </div>
+                        </td>
+                      </tr>
+                    </template>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+            <div class="summary-footer">
+              <span>{orderPipeline.length} active</span>
+              <span>
+                <lightning-formatted-number
+                  value={orderTotalAmount}
+                  format-style="currency"
+                  currency-code="USD"
+                ></lightning-formatted-number>
+              </span>
+            </div>
+          </template>
+          <template if:false={hasOrderPipeline}>
+            <p class="empty">No active orders in pipeline.</p>
+          </template>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Invoice Worklist</h2>
+            <span>{invoiceWorklist.length} items</span>
+          </div>
+          <template if:true={hasInvoiceWorklist}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="invoiceNumber"
+                        onclick={handleSortInvoices}
+                      >
+                        {invoiceHeaderNumber}
+                      </button>
+                    </th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="status"
+                        onclick={handleSortInvoices}
+                      >
+                        {invoiceHeaderStatus}
+                      </button>
+                    </th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="dueDate"
+                        onclick={handleSortInvoices}
+                      >
+                        {invoiceHeaderDueDate}
+                      </button>
+                    </th>
+                    <th class="num-col">
+                      <button
+                        class="th-btn num-col"
+                        data-field="total"
+                        onclick={handleSortInvoices}
+                      >
+                        {invoiceHeaderTotal}
+                      </button>
+                    </th>
+                    <th>
+                      <button
+                        class="th-btn"
+                        data-field="orderNumber"
+                        onclick={handleSortInvoices}
+                      >
+                        {invoiceHeaderOrder}
+                      </button>
+                    </th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={sortedInvoiceWorklist} for:item="row">
+                    <tr key={row.id}>
+                      <td>{row.invoiceNumber}</td>
+                      <td><span class={row.statusClass}>{row.status}</span></td>
+                      <td>
+                        <lightning-formatted-date-time
+                          value={row.dueDate}
+                          year="numeric"
+                          month="short"
+                          day="2-digit"
+                        ></lightning-formatted-date-time>
+                      </td>
+                      <td class="num-col amount-cell">
+                        <lightning-formatted-number
+                          value={row.total}
+                          format-style="currency"
+                          currency-code="USD"
+                        ></lightning-formatted-number>
+                      </td>
+                      <td>{row.orderNumber}</td>
+                      <td class="action-cell">
+                        <lightning-button
+                          label="View"
+                          data-id={row.id}
+                          onclick={handleViewInvoice}
+                        ></lightning-button>
+                      </td>
+                      <td class="action-cell">
+                        <lightning-button
+                          variant="neutral"
+                          label="Edit"
+                          data-id={row.id}
+                          onclick={handleEditInvoice}
+                        ></lightning-button>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+            <div class="summary-footer">
+              <span>{invoiceWorklist.length} active</span>
+              <span>
+                <lightning-formatted-number
+                  value={invoiceTotalAmount}
+                  format-style="currency"
+                  currency-code="USD"
+                ></lightning-formatted-number>
+              </span>
+              <span>Critical {invoiceOverdueWorklistCount}</span>
+            </div>
+          </template>
+          <template if:false={hasInvoiceWorklist}>
+            <p class="empty">No invoices requiring action.</p>
+          </template>
+        </article>
+      </section>
+
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <h2>Low Stock Risk Watchlist</h2>
+          <span>{lowStockRisk.length} items</span>
+        </div>
+        <template if:true={hasLowStockRisk}>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th>Product</th>
+                  <th>Warehouse</th>
+                  <th>Available</th>
+                  <th>Reorder</th>
+                  <th>Status</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={lowStockRiskRows} for:item="row">
+                  <tr key={row.id}>
+                    <td>{row.productName}</td>
+                    <td>{row.warehouseName}</td>
+                    <td>{row.availableQty}</td>
+                    <td>{row.reorderLevel}</td>
+                    <td>
+                      <span class={row.stockStatusClass}
+                        >{row.stockStatus}</span
+                      >
+                    </td>
+                    <td class="action-cell">
+                      <lightning-button
+                        label="View"
+                        data-id={row.id}
+                        onclick={handleViewInventory}
+                      ></lightning-button>
+                    </td>
+                  </tr>
+                </template>
+              </tbody>
+            </table>
+          </div>
+        </template>
+        <template if:false={hasLowStockRisk}>
+          <p class="empty">No immediate low-stock risk in current view.</p>
+        </template>
+      </section>
+    </template>
+
+    <template if:true={error}>
+      <div class="error-box">
+        Unable to load sales officer dashboard. Check IMS permissions and
+        refresh.
+      </div>
+    </template>
+  </section>
 </template>

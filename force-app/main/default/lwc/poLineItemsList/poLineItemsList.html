@@ -1,0 +1,132 @@
+<template>
+  <div class="slds-box slds-m-bottom_large">
+    <div class="slds-p-around_medium">
+      <h2 class="slds-text-heading_medium slds-m-bottom_small">
+        PO Line Items
+      </h2>
+
+      <template if:true={isLoading}>
+        <div class="slds-spinner_container">
+          <div role="status" class="slds-spinner slds-spinner_medium">
+            <span class="slds-assistive-text">Loading PO line items...</span>
+            <div class="slds-spinner__dot-a"></div>
+            <div class="slds-spinner__dot-b"></div>
+          </div>
+        </div>
+      </template>
+
+      <template if:true={hasLineItems}>
+        <div class="slds-scrollable_x">
+          <table class="slds-table slds-table_bordered slds-table_striped">
+            <thead>
+              <tr class="slds-line-height_reset">
+                <th class="slds-text-title_caps" scope="col">Product</th>
+                <th class="slds-text-title_caps" scope="col">Quantity</th>
+                <th class="slds-text-title_caps" scope="col">Unit Price</th>
+                <th class="slds-text-title_caps" scope="col">Line Total</th>
+                <th class="slds-text-title_caps" scope="col">Received Qty</th>
+                <th class="slds-text-title_caps" scope="col">Remaining</th>
+                <th class="slds-text-title_caps" scope="col">Status</th>
+                <th class="slds-text-title_caps" scope="col">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              <template for:each={lineItems} for:item="item">
+                <tr key={item.Id} class="slds-hint-parent">
+                  <td data-label="Product">
+                    <lightning-button
+                      variant="base"
+                      label={item.Product__r.Name}
+                      onclick={handleNavigateToLineItem}
+                      data-line-id={item.Id}
+                      class="slds-p-horizontal_xx-small"
+                    >
+                    </lightning-button>
+                  </td>
+                  <td data-label="Quantity" class="slds-text-align_center">
+                    {item.Quantity__c}
+                  </td>
+                  <td data-label="Unit Price" class="slds-text-align_right">
+                    <lightning-formatted-number
+                      value={item.Unit_Price__c}
+                      format-style="currency"
+                      currency-code="USD"
+                    ></lightning-formatted-number>
+                  </td>
+                  <td data-label="Line Total" class="slds-text-align_right">
+                    <lightning-formatted-number
+                      value={item.Line_Total__c}
+                      format-style="currency"
+                      currency-code="USD"
+                    ></lightning-formatted-number>
+                  </td>
+                  <td data-label="Received Qty" class="slds-text-align_center">
+                    {item.Received_Qty__c}
+                  </td>
+                  <td data-label="Remaining" class="slds-text-align_center">
+                    <span class="slds-badge slds-badge_lightest">
+                      {item.Remaining__c}
+                    </span>
+                  </td>
+                  <td data-label="Status">
+                    <span
+                      if:true={item.Is_Fully_Received__c}
+                      class="slds-badge slds-badge_success"
+                    >
+                      Fully Received
+                    </span>
+                    <span
+                      if:false={item.Is_Fully_Received__c}
+                      class="slds-badge slds-badge_warning"
+                    >
+                      Pending
+                    </span>
+                  </td>
+                  <td data-label="Actions" class="slds-cell-shrink">
+                    <lightning-button-menu
+                      alternative-text="Show menu"
+                      placement="bottom-left"
+                    >
+                      <lightning-menu-item
+                        label="View Details"
+                        onclick={handleNavigateToLineItem}
+                        data-line-id={item.Id}
+                      >
+                      </lightning-menu-item>
+                      <lightning-menu-item
+                        label="Edit"
+                        onclick={handleEditLineItem}
+                        data-line-id={item.Id}
+                      >
+                      </lightning-menu-item>
+                    </lightning-button-menu>
+                  </td>
+                </tr>
+              </template>
+            </tbody>
+          </table>
+        </div>
+      </template>
+
+      <template if:false={hasLineItems}>
+        <template if:false={isLoading}>
+          <div class="slds-text-align_center slds-p-vertical_large">
+            <div class="slds-text-body_regular slds-text-color_weak">
+              No PO line items for this purchase order.
+            </div>
+          </div>
+        </template>
+      </template>
+
+      <template if:true={errorMessage}>
+        <div
+          class="slds-notify slds-notify_alert slds-alert_error slds-m-top_medium"
+          role="alert"
+        >
+          <span class="slds-assistive-text">Error</span>
+          <h2 class="slds-text-heading_small">{errorMessage}</h2>
+        </div>
+      </template>
+    </div>
+  </div>
+</template>

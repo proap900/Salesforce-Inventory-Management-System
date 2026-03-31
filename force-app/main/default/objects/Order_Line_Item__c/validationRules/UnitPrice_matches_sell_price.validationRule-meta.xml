@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>UnitPrice_matches_sell_price</fullName>
+    <active>true</active>
+    <description>Ensures unit price always matches selected product selling price.</description>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(Product__c)),
+NOT(ISBLANK(Product__r.Selling_Price__c)),
+NOT(ISBLANK(Unit_Price__c)),
+Unit_Price__c &lt;&gt; Product__r.Selling_Price__c
+)</errorConditionFormula>
+    <errorMessage>Unit Price must match Product Selling Price. Re-select Product or refresh the form.</errorMessage>
+</ValidationRule>

@@ -2,6 +2,7 @@ import { LightningElement, wire } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { refreshApex } from '@salesforce/apex';
 import getManagerDashboard from '@salesforce/apex/IMSUiController.getManagerDashboard';
+import { buildHeaderChips, formatLastRefreshedLabel } from 'c/imsManagerHubUtils';
 
 export default class ImsManagerHub extends NavigationMixin(LightningElement) {
     dashboard;
@@ -104,46 +105,16 @@ export default class ImsManagerHub extends NavigationMixin(LightningElement) {
     }
 
     get headerChips() {
-        return [
-            {
-                key: 'approvals',
-                label: 'Pending Approvals',
-                value: this.pendingApprovals,
-                chipClass: 'hero-chip tone-blue'
-            },
-            {
-                key: 'salesOrders',
-                label: 'Open Sales Orders',
-                value: this.openSalesOrders,
-                chipClass: 'hero-chip tone-green'
-            },
-            {
-                key: 'purchaseOrders',
-                label: 'Open Purchase Orders',
-                value: this.openPurchaseOrders,
-                chipClass: 'hero-chip tone-amber'
-            },
-            {
-                key: 'lowStock',
-                label: 'Low Stock Items',
-                value: this.lowStockItems,
-                chipClass: 'hero-chip tone-red'
-            }
-        ];
+        return buildHeaderChips({
+            pendingApprovals: this.pendingApprovals,
+            openSalesOrders: this.openSalesOrders,
+            openPurchaseOrders: this.openPurchaseOrders,
+            lowStockItems: this.lowStockItems
+        });
     }
 
     get lastRefreshedLabel() {
-        if (!this.lastRefreshedAt) {
-            return 'Not refreshed yet';
-        }
-
-        return new Intl.DateTimeFormat(undefined, {
-            year: 'numeric',
-            month: 'short',
-            day: '2-digit',
-            hour: '2-digit',
-            minute: '2-digit'
-        }).format(this.lastRefreshedAt);
+        return formatLastRefreshedLabel(this.lastRefreshedAt);
     }
 
     async handleRefresh() {

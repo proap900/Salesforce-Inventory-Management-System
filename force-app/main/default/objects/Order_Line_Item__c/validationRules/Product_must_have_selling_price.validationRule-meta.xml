@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Product_must_have_selling_price</fullName>
+    <active>true</active>
+    <description>Blocks order line creation when selected product has no selling price.</description>
+    <errorConditionFormula>AND(
+NOT(ISBLANK(Product__c)),
+ISBLANK(Product__r.Selling_Price__c)
+)</errorConditionFormula>
+    <errorDisplayField>Product__c</errorDisplayField>
+    <errorMessage>Selected Product has no Selling Price. Update Product Selling Price before creating this order line.</errorMessage>
+</ValidationRule>

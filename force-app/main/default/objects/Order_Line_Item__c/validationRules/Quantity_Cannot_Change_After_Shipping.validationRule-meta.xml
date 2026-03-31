@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Quantity_Cannot_Change_After_Shipping</fullName>
+    <active>true</active>
+    <description>Prevents quantity from being changed once shipping has started</description>
+    <errorConditionFormula>AND(
+        NOT(ISNEW()),
+        ISCHANGED(Quantity__c),
+        PRIORVALUE(Shipped_Qty__c) &gt; 0
+    )</errorConditionFormula>
+    <errorDisplayField>Quantity__c</errorDisplayField>
+    <errorMessage>Cannot modify ordered quantity once shipping has started on this line item.</errorMessage>
+</ValidationRule>

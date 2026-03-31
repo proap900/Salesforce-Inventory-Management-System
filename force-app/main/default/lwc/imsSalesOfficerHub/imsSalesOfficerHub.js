@@ -1,34 +1,19 @@
-import { LightningElement, wire } from 'lwc';
+import { LightningElement, wire, track } from 'lwc';
 import { NavigationMixin } from 'lightning/navigation';
 import { refreshApex } from '@salesforce/apex';
 import { encodeDefaultFieldValues } from 'lightning/pageReferenceUtils';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 import getSalesOfficerDashboard from '@salesforce/apex/IMSUiController.getSalesOfficerDashboard';
-
-const ORDER_STATUS_TONE_MAP = {
-    draft: 'tone-draft',
-    confirmed: 'tone-pending',
-    fulfilled: 'tone-approved',
-    partiallyfulfilled: 'tone-pending',
-    cancelled: 'tone-rejected'
-};
-
-const INVOICE_STATUS_TONE_MAP = {
-    draft: 'tone-draft',
-    submitted: 'tone-pending',
-    approved: 'tone-pending',
-    paid: 'tone-approved',
-    overdue: 'tone-rejected',
-    cancelled: 'tone-rejected'
-};
-
-const STOCK_STATUS_TONE_MAP = {
-    critical: 'tone-rejected',
-    low: 'tone-pending',
-    warning: 'tone-pending',
-    healthy: 'tone-approved',
-    available: 'tone-approved',
-    outofstock: 'tone-rejected'
-};
+import getOrderLineItems from '@salesforce/apex/IMSOrderService.getOrderLineItems';
+import updateShippedQuantity from '@salesforce/apex/IMSOrderService.updateShippedQuantity';
+import {
+    ORDER_STATUS_TONE_MAP,
+    INVOICE_STATUS_TONE_MAP,
+    STOCK_STATUS_TONE_MAP,
+    sortRows,
+    getHeaderLabel,
+    getStatusToneClass
+} from 'c/imsSalesOfficerHubUtils';
 
 export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement) {
     dashboard;
@@ -40,6 +25,8 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
     invoiceSortBy = 'dueDate';
     invoiceSortDirection = 'asc';
     lastRefreshedAt;
+    @track expandedOrderIds = new Set();
+    @track orderLineItems = {}; // Map of orderId -> line items
 
     @wire(getSalesOfficerDashboard, { limitSize: 10 })
     wiredDashboard(value) {
@@ -114,15 +101,39 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
         return this.dashboard?.invoiceCollectionPct ?? 0;
     }
 
+    get revenueRecognitionPct() {
+        return this.dashboard?.revenueRecognitionPct ?? 0;
+    }
+
+    get avgOrderValue() {
+        return this.dashboard?.avgOrderValue ?? 0;
+    }
+
+    get avgPaymentDays() {
+        return this.dashboard?.avgPaymentDays ?? 0;
+    }
+
+    get totalOrders30d() {
+        return this.dashboard?.totalOrders30d ?? 0;
+    }
+
     get orderPipeline() {
         return this.dashboard?.orderPipeline || [];
     }
 
     get sortedOrderPipeline() {
-        return this.sortRows(this.orderPipeline, this.orderSortBy, this.orderSortDirection).map((row) => ({
-            ...row,
-            statusClass: `status-chip ${this.getStatusToneClass(row.status, ORDER_STATUS_TONE_MAP)}`
-        }));
+        return sortRows(this.orderPipeline, this.orderSortBy, this.orderSortDirection).map((row) => {
+            const lineItems = this.orderLineItems[row.id] || [];
+            return {
+                ...row,
+                statusClass: `status-chip ${getStatusToneClass(row.status, ORDER_STATUS_TONE_MAP)}`,
+                expandIconName: this.isOrderExpanded(row.id) ? 'utility:chevrondown' : 'utility:chevronright',
+                isExpanded: this.isOrderExpanded(row.id),
+                expandedRowKey: `${row.id}_expanded`,
+                lineItems,
+                lineItemsCount: lineItems.length
+            };
+        });
     }
 
     get invoiceWorklist() {
@@ -130,9 +141,9 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
     }
 
     get sortedInvoiceWorklist() {
-        return this.sortRows(this.invoiceWorklist, this.invoiceSortBy, this.invoiceSortDirection).map((row) => ({
+        return sortRows(this.invoiceWorklist, this.invoiceSortBy, this.invoiceSortDirection).map((row) => ({
             ...row,
-            statusClass: `status-chip ${this.getStatusToneClass(row.status, INVOICE_STATUS_TONE_MAP)}`
+            statusClass: `status-chip ${getStatusToneClass(row.status, INVOICE_STATUS_TONE_MAP)}`
         }));
     }
 
@@ -143,7 +154,7 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
     get lowStockRiskRows() {
         return this.lowStockRisk.map((row) => ({
             ...row,
-            stockStatusClass: `status-chip ${this.getStatusToneClass(row.stockStatus, STOCK_STATUS_TONE_MAP)}`
+            stockStatusClass: `status-chip ${getStatusToneClass(row.stockStatus, STOCK_STATUS_TONE_MAP)}`
         }));
     }
 
@@ -175,47 +186,47 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
     }
 
     get invoiceOverdueWorklistCount() {
-        return this.invoiceWorklist.filter((row) => this.getStatusToneClass(row.status, INVOICE_STATUS_TONE_MAP) === 'tone-rejected').length;
+        return this.invoiceWorklist.filter((row) => getStatusToneClass(row.status, INVOICE_STATUS_TONE_MAP) === 'tone-rejected').length;
     }
 
     get orderHeaderOrder() {
-        return this.getHeaderLabel('Order', 'orderNumber', this.orderSortBy, this.orderSortDirection);
+        return getHeaderLabel('Order', 'orderNumber', this.orderSortBy, this.orderSortDirection);
     }
 
     get orderHeaderCustomer() {
-        return this.getHeaderLabel('Customer', 'customerName', this.orderSortBy, this.orderSortDirection);
+        return getHeaderLabel('Customer', 'customerName', this.orderSortBy, this.orderSortDirection);
     }
 
     get orderHeaderStatus() {
-        return this.getHeaderLabel('Status', 'status', this.orderSortBy, this.orderSortDirection);
+        return getHeaderLabel('Status', 'status', this.orderSortBy, this.orderSortDirection);
     }
 
     get orderHeaderDate() {
-        return this.getHeaderLabel('Date', 'orderDate', this.orderSortBy, this.orderSortDirection);
+        return getHeaderLabel('Date', 'orderDate', this.orderSortBy, this.orderSortDirection);
     }
 
     get orderHeaderTotal() {
-        return this.getHeaderLabel('Total', 'totalAmount', this.orderSortBy, this.orderSortDirection);
+        return getHeaderLabel('Total', 'totalAmount', this.orderSortBy, this.orderSortDirection);
     }
 
     get invoiceHeaderNumber() {
-        return this.getHeaderLabel('Invoice', 'invoiceNumber', this.invoiceSortBy, this.invoiceSortDirection);
+        return getHeaderLabel('Invoice', 'invoiceNumber', this.invoiceSortBy, this.invoiceSortDirection);
     }
 
     get invoiceHeaderStatus() {
-        return this.getHeaderLabel('Status', 'status', this.invoiceSortBy, this.invoiceSortDirection);
+        return getHeaderLabel('Status', 'status', this.invoiceSortBy, this.invoiceSortDirection);
     }
 
     get invoiceHeaderDueDate() {
-        return this.getHeaderLabel('Due Date', 'dueDate', this.invoiceSortBy, this.invoiceSortDirection);
+        return getHeaderLabel('Due Date', 'dueDate', this.invoiceSortBy, this.invoiceSortDirection);
     }
 
     get invoiceHeaderTotal() {
-        return this.getHeaderLabel('Total', 'total', this.invoiceSortBy, this.invoiceSortDirection);
+        return getHeaderLabel('Total', 'total', this.invoiceSortBy, this.invoiceSortDirection);
     }
 
     get invoiceHeaderOrder() {
-        return this.getHeaderLabel('Order', 'orderNumber', this.invoiceSortBy, this.invoiceSortDirection);
+        return getHeaderLabel('Order', 'orderNumber', this.invoiceSortBy, this.invoiceSortDirection);
     }
 
     get canCreateOrders() {
@@ -253,8 +264,39 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
 
         this.isLoading = true;
         try {
+            // Collapse all expanded orders
+            this.expandedOrderIds = new Set();
+            
+            // Clear cached line items to force fresh load
+            this.orderLineItems = {};
+            
+            // Reset sorting to defaults
+            this.orderSortBy = 'orderDate';
+            this.orderSortDirection = 'desc';
+            this.invoiceSortBy = 'dueDate';
+            this.invoiceSortDirection = 'asc';
+            
+            // Refresh main dashboard data
             await refreshApex(this.wiredResult);
+            
             this.lastRefreshedAt = new Date();
+            
+            // Show success notification
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Dashboard Refreshed',
+                    message: 'All data has been updated from the server.',
+                    variant: 'success'
+                })
+            );
+        } catch (error) {
+            this.dispatchEvent(
+                new ShowToastEvent({
+                    title: 'Refresh Failed',
+                    message: error?.body?.message || 'Failed to refresh dashboard',
+                    variant: 'error'
+                })
+            );
         } finally {
             this.isLoading = false;
         }
@@ -311,6 +353,18 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
         this.navigateToRecord(event.currentTarget.dataset.id, 'edit');
     }
 
+    handleAddOrderLineToOrder(event) {
+        const orderId = event.currentTarget.dataset.id;
+        if (!orderId) {
+            return;
+        }
+
+        const defaultFieldValues = encodeDefaultFieldValues({
+            Order__c: orderId
+        });
+        this.navigateToStandardNewForm('Order_Line_Item__c', defaultFieldValues);
+    }
+
     handleViewInvoice(event) {
         this.navigateToRecord(event.currentTarget.dataset.id, 'view');
     }
@@ -335,15 +389,16 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
     }
 
     navigateToStandardNewForm(objectApiName, defaultFieldValues) {
-        let url = `/lightning/o/${objectApiName}/new?nooverride=1&useRecordTypeCheck=1`;
-        if (defaultFieldValues) {
-            url += `&defaultFieldValues=${defaultFieldValues}`;
-        }
-
         this[NavigationMixin.Navigate]({
-            type: 'standard__webPage',
+            type: 'standard__objectPage',
             attributes: {
-                url
+                objectApiName,
+                actionName: 'new'
+            },
+            state: {
+                nooverride: '1',
+                useRecordTypeCheck: '1',
+                defaultFieldValues
             }
         });
     }
@@ -362,37 +417,146 @@ export default class ImsSalesOfficerHub extends NavigationMixin(LightningElement
         });
     }
 
-    sortRows(rows, sortBy, sortDirection) {
-        const list = [...(rows || [])];
-        const multiplier = sortDirection === 'desc' ? -1 : 1;
-        list.sort((a, b) => {
-            const aVal = a?.[sortBy];
-            const bVal = b?.[sortBy];
-
-            const aDate = Date.parse(aVal);
-            const bDate = Date.parse(bVal);
-            if (!Number.isNaN(aDate) && !Number.isNaN(bDate)) {
-                return (aDate - bDate) * multiplier;
-            }
-
-            if (typeof aVal === 'number' || typeof bVal === 'number') {
-                return ((Number(aVal) || 0) - (Number(bVal) || 0)) * multiplier;
-            }
-
-            return String(aVal || '').localeCompare(String(bVal || ''), undefined, { sensitivity: 'base' }) * multiplier;
-        });
-        return list;
-    }
-
-    getHeaderLabel(baseLabel, field, activeField, direction) {
-        if (field !== activeField) {
-            return `${baseLabel}`;
+    async handleToggleOrderLines(event) {
+        const orderId = event.currentTarget.dataset.id;
+        if (!orderId) {
+            return;
         }
-        return `${baseLabel} (${direction === 'asc' ? 'asc' : 'desc'})`;
+
+        if (this.expandedOrderIds.has(orderId)) {
+            this.expandedOrderIds.delete(orderId);
+        } else {
+            this.expandedOrderIds.add(orderId);
+            if (!this.orderLineItems[orderId]) {
+                await this.loadOrderLineItems(orderId);
+            }
+        }
+
+        this.expandedOrderIds = new Set(this.expandedOrderIds);
     }
 
-    getStatusToneClass(statusValue, toneMap) {
-        const normalizedStatus = String(statusValue || '').toLowerCase().replace(/[^a-z]/g, '');
-        return toneMap[normalizedStatus] || 'tone-neutral';
+    async loadOrderLineItems(orderId) {
+        try {
+            const result = await getOrderLineItems({ orderId });
+            if (result) {
+                this.orderLineItems[orderId] = result.map(item => ({
+                    ...item,
+                    Shipped_Qty__c: item.Shipped_Qty__c || 0,
+                    Remaining__c: (item.Quantity__c || 0) - (item.Shipped_Qty__c || 0)
+                }));
+                this.orderLineItems = { ...this.orderLineItems };
+            }
+        } catch (error) {
+            console.error('Error loading order line items:', error);
+        }
     }
+
+    getOrderLineItemsForOrder(orderId) {
+        return this.orderLineItems[orderId] || [];
+    }
+
+    isOrderExpanded(orderId) {
+        return this.expandedOrderIds.has(orderId);
+    }
+
+    handleEditLineItem(event) {
+        const lineItemId = event.currentTarget.dataset.id;
+        this.navigateToRecord(lineItemId, 'edit');
+    }
+
+    handleViewLineItem(event) {
+        const lineItemId = event.currentTarget.dataset.id;
+        this.navigateToRecord(lineItemId, 'view');
+    }
+
+    handleIncrementShippedQty(event) {
+        event.stopPropagation();
+        const btn = event.currentTarget;
+        const lineItemId = btn.dataset.id;
+        const currentQty = Number(btn.dataset.current) || 0;
+        const maxQty = Number(btn.dataset.max) || 0;
+
+        // Don't allow incrementing beyond total quantity
+        if (currentQty >= maxQty) {
+            this.showToast('Info', 'Cannot exceed order quantity', 'info');
+            return;
+        }
+
+        const newQty = currentQty + 1;
+        btn.disabled = true;
+        btn.classList.add('processing');
+
+        // Find and update the line item locally first for instant feedback
+        const orderId = this.findOrderIdForLineItem(lineItemId);
+        const updatedLocally = this.updateLineItemLocally(lineItemId, newQty, orderId);
+
+        // Call Apex to persist the update
+        updateShippedQuantity({ lineItemId, newShippedQty: newQty })
+            .then((result) => {
+                if (result.success) {
+                    this.showToast('Success', 'Shipped quantity updated', 'success');
+                } else {
+                    // Revert local update if Apex failed
+                    if (updatedLocally && orderId) {
+                        this.updateLineItemLocally(lineItemId, currentQty, orderId);
+                    }
+                    this.showToast('Error', result.message, 'error');
+                }
+            })
+            .catch((error) => {
+                // Revert local update if Apex failed
+                if (updatedLocally && orderId) {
+                    this.updateLineItemLocally(lineItemId, currentQty, orderId);
+                }
+                this.showToast('Error', 'Failed to update: ' + (error.body?.message || error.message), 'error');
+            })
+            .finally(() => {
+                btn.disabled = false;
+                btn.classList.remove('processing');
+            });
+    }
+
+    updateLineItemLocally(lineItemId, newShippedQty, orderId) {
+        if (!orderId || !this.orderLineItems[orderId]) {
+            return false;
+        }
+
+        const lineItems = this.orderLineItems[orderId];
+        const lineItem = lineItems.find(item => item.Id === lineItemId);
+
+        if (lineItem) {
+            // Update the shipped qty and calculated fields
+            lineItem.Shipped_Qty__c = newShippedQty;
+            lineItem.Remaining__c = (lineItem.Quantity__c || 0) - newShippedQty;
+            lineItem.Is_Fulfilled__c = newShippedQty >= (lineItem.Quantity__c || 0);
+
+            // Trigger reactivity by reassigning the array
+            this.orderLineItems[orderId] = [...lineItems];
+            this.orderLineItems = { ...this.orderLineItems };
+
+            return true;
+        }
+
+        return false;
+    }
+
+    showToast(title, message, variant) {
+        const event = new ShowToastEvent({
+            title,
+            message,
+            variant
+        });
+        this.dispatchEvent(event);
+    }
+
+    findOrderIdForLineItem(lineItemId) {
+        for (const orderId in this.orderLineItems) {
+            const lineItems = this.orderLineItems[orderId];
+            if (lineItems.some(item => item.Id === lineItemId)) {
+                return orderId;
+            }
+        }
+        return null;
+    }
+
 }

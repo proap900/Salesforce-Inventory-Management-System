@@ -3,13 +3,11 @@ import { NavigationMixin } from 'lightning/navigation';
 import { refreshApex } from '@salesforce/apex';
 import { encodeDefaultFieldValues } from 'lightning/pageReferenceUtils';
 import getWarehouseStaffDashboard from '@salesforce/apex/IMSUiController.getWarehouseStaffDashboard';
-
-const REQUEST_STATUS_TONE_MAP = {
-    'draft': 'tone-draft',
-    'submitted': 'tone-pending',
-    'approved': 'tone-approved',
-    'rejected': 'tone-rejected'
-};
+import {
+    getRequestStatusTone,
+    sortRows,
+    getSortableHeaderLabel
+} from 'c/imsWarehouseStaffHubUtils';
 
 export default class ImsWarehouseStaffHub extends NavigationMixin(LightningElement) {
     dashboard;
@@ -121,87 +119,46 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
         return !!this.capabilities.canEditInventory;
     }
 
-    getStatusToneClass(status) {
-        if (!status) return 'tone-neutral';
-        const normalized = status.toLowerCase().trim();
-        return REQUEST_STATUS_TONE_MAP[normalized] || 'tone-neutral';
-    }
-
-    sortRows(rows, sortBy, sortDirection) {
-        if (!rows || rows.length === 0) return rows;
-        const sorted = [...rows].sort((a, b) => {
-            let aVal = a[sortBy];
-            let bVal = b[sortBy];
-
-            if (typeof aVal === 'string') {
-                aVal = aVal.toLowerCase();
-                bVal = bVal.toLowerCase();
-                return sortDirection === 'asc' 
-                    ? aVal.localeCompare(bVal)
-                    : bVal.localeCompare(aVal);
-            }
-
-            if (typeof aVal === 'number') {
-                return sortDirection === 'asc' ? aVal - bVal : bVal - aVal;
-            }
-
-            return 0;
-        });
-        return sorted;
-    }
-
     get sortedPendingQueue() {
-        return this.sortRows(this.myPendingQueue, this.pendingQueueSortBy, this.pendingQueueSortDirection).map(row => ({
+        return sortRows(this.myPendingQueue, this.pendingQueueSortBy, this.pendingQueueSortDirection).map(row => ({
             ...row,
-            statusClass: this.getStatusToneClass(row.status)
+            statusClass: getRequestStatusTone(row.status)
         }));
     }
 
     get sortedRecentDecisions() {
-        return this.sortRows(this.recentDecisions, this.recentDecisionsSortBy, this.recentDecisionsSortDirection).map(row => ({
+        return sortRows(this.recentDecisions, this.recentDecisionsSortBy, this.recentDecisionsSortDirection).map(row => ({
             ...row,
-            statusClass: this.getStatusToneClass(row.status)
+            statusClass: getRequestStatusTone(row.status)
         }));
     }
 
     get pendingDraftCount() {
-        return this.myPendingQueue.filter(r => this.getStatusToneClass(r.status) === 'tone-draft').length;
+        return this.myPendingQueue.filter(r => getRequestStatusTone(r.status) === 'tone-draft').length;
     }
 
     get recentApprovedCount() {
-        return this.recentDecisions.filter(r => this.getStatusToneClass(r.status) === 'tone-approved').length;
+        return this.recentDecisions.filter(r => getRequestStatusTone(r.status) === 'tone-approved').length;
     }
 
     get recentRejectedCount() {
-        return this.recentDecisions.filter(r => this.getStatusToneClass(r.status) === 'tone-rejected').length;
+        return this.recentDecisions.filter(r => getRequestStatusTone(r.status) === 'tone-rejected').length;
     }
 
     get pendingQueueHeaderRequest() {
-        const dir = this.pendingQueueSortBy === 'name' 
-            ? (this.pendingQueueSortDirection === 'asc' ? ' ▲' : ' ▼')
-            : ' ↕';
-        return `Request${dir}`;
+        return getSortableHeaderLabel('Request', this.pendingQueueSortBy, 'name', this.pendingQueueSortDirection);
     }
 
     get pendingQueueHeaderStatus() {
-        const dir = this.pendingQueueSortBy === 'status'
-            ? (this.pendingQueueSortDirection === 'asc' ? ' ▲' : ' ▼')
-            : ' ↕';
-        return `Status${dir}`;
+        return getSortableHeaderLabel('Status', this.pendingQueueSortBy, 'status', this.pendingQueueSortDirection);
     }
 
     get recentDecisionsHeaderRequest() {
-        const dir = this.recentDecisionsSortBy === 'name'
-            ? (this.recentDecisionsSortDirection === 'asc' ? ' ▲' : ' ▼')
-            : ' ↕';
-        return `Request${dir}`;
+        return getSortableHeaderLabel('Request', this.recentDecisionsSortBy, 'name', this.recentDecisionsSortDirection);
     }
 
     get recentDecisionsHeaderStatus() {
-        const dir = this.recentDecisionsSortBy === 'status'
-            ? (this.recentDecisionsSortDirection === 'asc' ? ' ▲' : ' ▼')
-            : ' ↕';
-        return `Status${dir}`;
+        return getSortableHeaderLabel('Status', this.recentDecisionsSortBy, 'status', this.recentDecisionsSortDirection);
     }
 
     async handleRefresh() {
@@ -240,6 +197,14 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(LightningEleme
     handleNewOutRequest() {
         const defaultFieldValues = encodeDefaultFieldValues({
             Type__c: 'Out',
+            Approval_Status__c: 'Draft'
+        });
+        this.navigateToNewRequest(defaultFieldValues);
+    }
+
+    handleNewTransferRequest() {
+        const defaultFieldValues = encodeDefaultFieldValues({
+            Type__c: 'Transfer',
             Approval_Status__c: 'Draft'
         });
         this.navigateToNewRequest(defaultFieldValues);

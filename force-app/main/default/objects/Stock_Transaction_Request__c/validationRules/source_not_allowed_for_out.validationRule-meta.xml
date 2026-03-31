@@ -3,7 +3,7 @@
     <fullName>source_not_allowed_for_out</fullName>
     <active>true</active>
     <errorConditionFormula>AND(
-    ISPICKVAL(Type__c, "Out"),
+    ISPICKVAL(Type__c, &quot;Out&quot;),
     NOT(ISBLANK(TEXT(Source_Type__c)))
 )</errorConditionFormula>
     <errorMessage>Source Type must be blank for stock out requests.</errorMessage>

@@ -3,5 +3,5 @@
     <description>Manager home dashboard for IMS operations, approvals, and analytics.</description>
     <label>Manager Home</label>
     <lwcComponent>imsManagerHubTab</lwcComponent>
-    <motif>Custom61: Stopwatch</motif>
+    <motif>Custom61: Castle</motif>
 </CustomTab>
