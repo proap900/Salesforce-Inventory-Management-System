@@ -1,61 +1,61 @@
 .workspace-wrap {
-    min-height: 100vh;
-    padding: 1rem;
-    background: linear-gradient(160deg, #f6fbff 0%, #eff5ff 46%, #f7fff9 100%);
+  min-height: 100vh;
+  padding: 1rem;
+  background: linear-gradient(160deg, #f6fbff 0%, #eff5ff 46%, #f7fff9 100%);
 }
 
 .workspace-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-    gap: 1rem;
-    margin-bottom: 0.9rem;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .workspace-header h1 {
-    font-size: 1.45rem;
-    font-weight: 700;
-    color: #102a43;
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: #102a43;
 }
 
 .workspace-header p {
-    margin-top: 0.22rem;
-    color: #486581;
+  margin-top: 0.22rem;
+  color: #486581;
 }
 
 .record-pill {
-    background: #1f3a5f;
-    color: #fff;
-    border-radius: 999px;
-    padding: 0.35rem 0.75rem;
-    font-size: 0.8rem;
+  background: #1f3a5f;
+  color: #fff;
+  border-radius: 999px;
+  padding: 0.35rem 0.75rem;
+  font-size: 0.8rem;
 }
 
 .header-actions {
-    display: flex;
-    align-items: center;
-    gap: 0.6rem;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
 }
 
 .table-shell {
-    background: #fff;
-    border-radius: 0.85rem;
-    border: 1px solid #d9e2ec;
-    box-shadow: 0 10px 24px rgba(16, 42, 67, 0.08);
-    padding: 0.5rem;
+  background: #fff;
+  border-radius: 0.85rem;
+  border: 1px solid #d9e2ec;
+  box-shadow: 0 10px 24px rgba(16, 42, 67, 0.08);
+  padding: 0.5rem;
 }
 
 .empty,
 .error {
-    background: #fff;
-    border: 1px dashed #bcccdc;
-    border-radius: 0.85rem;
-    padding: 1.2rem;
-    color: #486581;
+  background: #fff;
+  border: 1px dashed #bcccdc;
+  border-radius: 0.85rem;
+  padding: 1.2rem;
+  color: #486581;
 }
 
 .error {
-    border-color: #ef4e4e;
-    color: #b42318;
-    margin-top: 0.8rem;
+  border-color: #ef4e4e;
+  color: #b42318;
+  margin-top: 0.8rem;
 }

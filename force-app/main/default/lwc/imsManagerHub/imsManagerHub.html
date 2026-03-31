@@ -1,108 +1,167 @@
 <template>
-    <section class="manager-wrap">
-        <template if:true={isLoading}>
-            <div class="loading-overlay">
-                <lightning-spinner alternative-text="Loading IMS manager dashboard" size="medium"></lightning-spinner>
+  <section class="manager-wrap">
+    <template if:true={isLoading}>
+      <div class="loading-overlay">
+        <lightning-spinner
+          alternative-text="Loading IMS manager dashboard"
+          size="medium"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <header class="hero">
+      <div class="hero-main">
+        <div class="hero-title">
+          <h1>IMS Manager Command Center</h1>
+          <p>
+            Operational home for approvals, stock decisions, sales-procurement
+            balance, and inventory risk.
+          </p>
+        </div>
+        <div class="hero-chip-row">
+          <template for:each={headerChips} for:item="chip">
+            <article key={chip.key} class={chip.chipClass}>
+              <span class="chip-label">{chip.label}</span>
+              <span class="chip-value">{chip.value}</span>
+            </article>
+          </template>
+        </div>
+      </div>
+      <div class="hero-actions">
+        <lightning-button
+          variant="brand"
+          label="Refresh"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button>
+        <p class="hero-refresh">Last refreshed: {lastRefreshedLabel}</p>
+      </div>
+    </header>
+
+    <template if:true={hasData}>
+      <section class="command-strip">
+        <button class="cmd-btn" onclick={handleOpenOrders}>Open Orders</button>
+        <button class="cmd-btn" onclick={handleOpenPurchaseOrders}>
+          Open Purchase Orders
+        </button>
+        <button class="cmd-btn" onclick={handleOpenInventory}>
+          Review Inventory
+        </button>
+      </section>
+
+      <section class="analytics-grid">
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Purchase vs Sales (30 Days)</h2>
+          </div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-label">Purchase Value</div>
+              <lightning-formatted-number
+                value={purchaseValue30d}
+                format-style="currency"
+                currency-code="USD"
+              ></lightning-formatted-number>
             </div>
-        </template>
-
-        <header class="hero">
-            <div class="hero-main">
-                <div class="hero-title">
-                    <h1>IMS Manager Command Center</h1>
-                    <p>Operational home for approvals, stock decisions, sales-procurement balance, and inventory risk.</p>
-                </div>
-                <div class="hero-chip-row">
-                    <template for:each={headerChips} for:item="chip">
-                        <article key={chip.key} class={chip.chipClass}>
-                            <span class="chip-label">{chip.label}</span>
-                            <span class="chip-value">{chip.value}</span>
-                        </article>
-                    </template>
-                </div>
+            <div>
+              <div class="metric-label">Sales Value</div>
+              <lightning-formatted-number
+                value={salesValue30d}
+                format-style="currency"
+                currency-code="USD"
+              ></lightning-formatted-number>
             </div>
-            <div class="hero-actions">
-                <lightning-button variant="brand" label="Refresh" onclick={handleRefresh} disabled={isLoading}></lightning-button>
-                <p class="hero-refresh">Last refreshed: {lastRefreshedLabel}</p>
+          </div>
+          <lightning-progress-bar
+            value={purchaseVsSalesPct}
+            size="medium"
+          ></lightning-progress-bar>
+          <div class="metric-foot">
+            Purchase share:
+            <lightning-formatted-number
+              value={purchaseVsSalesPct}
+              maximum-fraction-digits="1"
+            ></lightning-formatted-number
+            >%
+          </div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Supply vs Demand (Open Qty)</h2>
+          </div>
+          <div class="metric-row">
+            <div>
+              <div class="metric-label">Open Supply Qty</div>
+              <lightning-formatted-number
+                value={supplyOpenQty}
+                maximum-fraction-digits="0"
+              ></lightning-formatted-number>
             </div>
-        </header>
+            <div>
+              <div class="metric-label">Open Demand Qty</div>
+              <lightning-formatted-number
+                value={demandOpenQty}
+                maximum-fraction-digits="0"
+              ></lightning-formatted-number>
+            </div>
+          </div>
+          <lightning-progress-bar
+            value={supplyVsDemandPct}
+            size="medium"
+          ></lightning-progress-bar>
+          <div class="metric-foot">
+            Supply share:
+            <lightning-formatted-number
+              value={supplyVsDemandPct}
+              maximum-fraction-digits="1"
+            ></lightning-formatted-number
+            >%
+          </div>
+        </article>
 
-        <template if:true={hasData}>
-            <section class="command-strip">
-                <button class="cmd-btn" onclick={handleOpenOrders}>Open Orders</button>
-                <button class="cmd-btn" onclick={handleOpenPurchaseOrders}>Open Purchase Orders</button>
-                <button class="cmd-btn" onclick={handleOpenInventory}>Review Inventory</button>
-            </section>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Fulfillment Health</h2>
+          </div>
+          <div class="metric-big">
+            <lightning-formatted-number
+              value={fulfillmentRatePct}
+              maximum-fraction-digits="1"
+            ></lightning-formatted-number
+            >%
+          </div>
+          <div class="metric-foot">
+            Line-level fulfillment rate for active sales pipeline.
+          </div>
+        </article>
+      </section>
 
-            <section class="analytics-grid">
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Purchase vs Sales (30 Days)</h2>
-                    </div>
-                    <div class="metric-row">
-                        <div>
-                            <div class="metric-label">Purchase Value</div>
-                            <lightning-formatted-number value={purchaseValue30d} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                        </div>
-                        <div>
-                            <div class="metric-label">Sales Value</div>
-                            <lightning-formatted-number value={salesValue30d} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                        </div>
-                    </div>
-                    <lightning-progress-bar value={purchaseVsSalesPct} size="medium"></lightning-progress-bar>
-                    <div class="metric-foot">Purchase share: <lightning-formatted-number value={purchaseVsSalesPct} maximum-fraction-digits="1"></lightning-formatted-number>%</div>
-                </article>
+      <section class="ops-grid">
+        <c-ims-manager-sales-ops
+          request-rows={salesOpsRows}
+          pipeline-rows={salesPipeline}
+          can-approve-stock-requests={capabilities.canApproveStockRequests}
+          can-create-stock-transactions={capabilities.canCreateStockTransactions}
+          can-read-orders={capabilities.canReadOrders}
+        >
+        </c-ims-manager-sales-ops>
 
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Supply vs Demand (Open Qty)</h2>
-                    </div>
-                    <div class="metric-row">
-                        <div>
-                            <div class="metric-label">Open Supply Qty</div>
-                            <lightning-formatted-number value={supplyOpenQty} maximum-fraction-digits="0"></lightning-formatted-number>
-                        </div>
-                        <div>
-                            <div class="metric-label">Open Demand Qty</div>
-                            <lightning-formatted-number value={demandOpenQty} maximum-fraction-digits="0"></lightning-formatted-number>
-                        </div>
-                    </div>
-                    <lightning-progress-bar value={supplyVsDemandPct} size="medium"></lightning-progress-bar>
-                    <div class="metric-foot">Supply share: <lightning-formatted-number value={supplyVsDemandPct} maximum-fraction-digits="1"></lightning-formatted-number>%</div>
-                </article>
+        <c-ims-manager-procurement-ops
+          request-rows={procurementOpsRows}
+          pipeline-rows={procurementPipeline}
+          can-approve-stock-requests={capabilities.canApproveStockRequests}
+          can-create-stock-transactions={capabilities.canCreateStockTransactions}
+          can-read-purchase-orders={capabilities.canReadPurchaseOrders}
+        >
+        </c-ims-manager-procurement-ops>
+      </section>
+    </template>
 
-                <article class="panel">
-                    <div class="panel-header">
-                        <h2>Fulfillment Health</h2>
-                    </div>
-                    <div class="metric-big">
-                        <lightning-formatted-number value={fulfillmentRatePct} maximum-fraction-digits="1"></lightning-formatted-number>%
-                    </div>
-                    <div class="metric-foot">Line-level fulfillment rate for active sales pipeline.</div>
-                </article>
-            </section>
-
-            <section class="ops-grid">
-                <c-ims-manager-sales-ops
-                    request-rows={salesOpsRows}
-                    pipeline-rows={salesPipeline}
-                    can-approve-stock-requests={capabilities.canApproveStockRequests}
-                    can-create-stock-transactions={capabilities.canCreateStockTransactions}
-                    can-read-orders={capabilities.canReadOrders}>
-                </c-ims-manager-sales-ops>
-
-                <c-ims-manager-procurement-ops
-                    request-rows={procurementOpsRows}
-                    pipeline-rows={procurementPipeline}
-                    can-approve-stock-requests={capabilities.canApproveStockRequests}
-                    can-create-stock-transactions={capabilities.canCreateStockTransactions}
-                    can-read-purchase-orders={capabilities.canReadPurchaseOrders}>
-                </c-ims-manager-procurement-ops>
-            </section>
-        </template>
-
-        <template if:true={error}>
-            <div class="error-box">Unable to load manager dashboard data. Check IMS access and try refresh.</div>
-        </template>
-    </section>
+    <template if:true={error}>
+      <div class="error-box">
+        Unable to load manager dashboard data. Check IMS access and try refresh.
+      </div>
+    </template>
+  </section>
 </template>

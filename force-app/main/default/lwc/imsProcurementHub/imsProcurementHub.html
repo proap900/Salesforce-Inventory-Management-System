@@ -1,437 +1,626 @@
 <template>
-    <section class="hub-wrap">
-        <template if:true={isLoading}>
-            <div class="loading-overlay">
-                <lightning-spinner alternative-text="Loading procurement dashboard" size="medium"></lightning-spinner>
-            </div>
-        </template>
+  <section class="hub-wrap">
+    <template if:true={isLoading}>
+      <div class="loading-overlay">
+        <lightning-spinner
+          alternative-text="Loading procurement dashboard"
+          size="medium"
+        ></lightning-spinner>
+      </div>
+    </template>
 
-        <div class="hero">
-            <div class="hero-main">
-                <h1>Procurement Control Tower</h1>
-                <p>Enterprise procurement workspace for approvals, supplier actions, and inbound inventory risk.</p>
-                <div class="hero-chip-row">
-                    <span class="hero-chip tone-draft">
-                        <span class="chip-count">{openPurchaseOrders}</span>
-                        <span>Open POs</span>
-                    </span>
-                    <span class="hero-chip tone-pending">
-                        <span class="chip-count">{pendingApprovals}</span>
-                        <span>Approvals</span>
-                    </span>
-                    <span class="hero-chip tone-rejected">
-                        <span class="chip-count">{lowStockItems}</span>
-                        <span>Low Stock</span>
-                    </span>
-                </div>
-            </div>
-            <div class="hero-actions">
-                <lightning-button variant="neutral" label="Refresh" title="Refresh procurement data" onclick={handleRefresh} disabled={isLoading}></lightning-button>
-                <template if:true={canCreatePurchaseOrder}>
-                    <lightning-button variant="brand" label="New Purchase Order" title="Create a purchase order" onclick={handleNewPurchaseOrder} disabled={isLoading}></lightning-button>
-                </template>
-            </div>
+    <div class="hero">
+      <div class="hero-main">
+        <h1>Procurement Control Tower</h1>
+        <p>
+          Enterprise procurement workspace for approvals, supplier actions, and
+          inbound inventory risk.
+        </p>
+        <div class="hero-chip-row">
+          <span class="hero-chip tone-draft">
+            <span class="chip-count">{openPurchaseOrders}</span>
+            <span>Open POs</span>
+          </span>
+          <span class="hero-chip tone-pending">
+            <span class="chip-count">{pendingApprovals}</span>
+            <span>Approvals</span>
+          </span>
+          <span class="hero-chip tone-rejected">
+            <span class="chip-count">{lowStockItems}</span>
+            <span>Low Stock</span>
+          </span>
         </div>
-
-        <template if:true={showSkeleton}>
-            <div class="skeleton-wrap" aria-hidden="true">
-                <div class="skeleton-grid">
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                    <div class="skeleton-card"></div>
-                </div>
-                <div class="skeleton-panel"></div>
-                <div class="skeleton-panel"></div>
-            </div>
+      </div>
+      <div class="hero-actions">
+        <lightning-button
+          variant="neutral"
+          label="Refresh"
+          title="Refresh procurement data"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button>
+        <template if:true={canCreatePurchaseOrder}>
+          <lightning-button
+            variant="brand"
+            label="New Purchase Order"
+            title="Create a purchase order"
+            onclick={handleNewPurchaseOrder}
+            disabled={isLoading}
+          ></lightning-button>
         </template>
+      </div>
+    </div>
 
-        <template if:true={hasDashboardData}>
-
-        <div class="filter-strip" role="group" aria-label="Purchase order quick filters">
-            <button class={allFilterClass} data-filter="ALL" onclick={handleFilterChange}>All</button>
-            <button class={overdueFilterClass} data-filter="OVERDUE" onclick={handleFilterChange}>Overdue</button>
-            <button class={submittedFilterClass} data-filter="SUBMITTED" onclick={handleFilterChange}>Submitted</button>
-            <button class={approvedFilterClass} data-filter="APPROVED" onclick={handleFilterChange}>Approved</button>
+    <template if:true={showSkeleton}>
+      <div class="skeleton-wrap" aria-hidden="true">
+        <div class="skeleton-grid">
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
+          <div class="skeleton-card"></div>
         </div>
+        <div class="skeleton-panel"></div>
+        <div class="skeleton-panel"></div>
+      </div>
+    </template>
 
-        <div class="kpi-grid">
-            <article class="kpi-card accent-blue">
-                <div class="kpi-label">Open Purchase Orders</div>
-                <div class="kpi-value">{openPurchaseOrders}</div>
-                <template if:true={canReadPurchaseOrders}>
-                    <button class="link-btn" onclick={handleOpenPurchaseOrders}>Open Orders</button>
-                </template>
-            </article>
-            <article class="kpi-card accent-amber">
-                <div class="kpi-label">Pending Approval Requests</div>
-                <div class="kpi-value">{pendingApprovals}</div>
-            </article>
-            <article class="kpi-card accent-red">
-                <div class="kpi-label">Low Stock Alerts</div>
-                <div class="kpi-value">{lowStockItems}</div>
-                <template if:true={canReadInventory}>
-                    <button class="link-btn" onclick={handleOpenInventory}>Review Inventory</button>
-                </template>
-            </article>
-            <article class="kpi-card accent-green">
-                <div class="kpi-label">Active Suppliers</div>
-                <div class="kpi-value">{activeSuppliers}</div>
-                <template if:true={canReadSuppliers}>
-                    <button class="link-btn" onclick={handleOpenSuppliers}>Supplier Directory</button>
-                </template>
-            </article>
+    <template if:true={hasDashboardData}>
+      <div
+        class="filter-strip"
+        role="group"
+        aria-label="Purchase order quick filters"
+      >
+        <button
+          class={allFilterClass}
+          data-filter="ALL"
+          onclick={handleFilterChange}
+        >
+          All
+        </button>
+        <button
+          class={overdueFilterClass}
+          data-filter="OVERDUE"
+          onclick={handleFilterChange}
+        >
+          Overdue
+        </button>
+        <button
+          class={submittedFilterClass}
+          data-filter="SUBMITTED"
+          onclick={handleFilterChange}
+        >
+          Submitted
+        </button>
+        <button
+          class={approvedFilterClass}
+          data-filter="APPROVED"
+          onclick={handleFilterChange}
+        >
+          Approved
+        </button>
+      </div>
+
+      <div class="kpi-grid">
+        <article class="kpi-card accent-blue">
+          <div class="kpi-label">Open Purchase Orders</div>
+          <div class="kpi-value">{openPurchaseOrders}</div>
+          <template if:true={canReadPurchaseOrders}>
+            <button class="link-btn" onclick={handleOpenPurchaseOrders}>
+              Open Orders
+            </button>
+          </template>
+        </article>
+        <article class="kpi-card accent-amber">
+          <div class="kpi-label">Pending Approval Requests</div>
+          <div class="kpi-value">{pendingApprovals}</div>
+        </article>
+        <article class="kpi-card accent-red">
+          <div class="kpi-label">Low Stock Alerts</div>
+          <div class="kpi-value">{lowStockItems}</div>
+          <template if:true={canReadInventory}>
+            <button class="link-btn" onclick={handleOpenInventory}>
+              Review Inventory
+            </button>
+          </template>
+        </article>
+        <article class="kpi-card accent-green">
+          <div class="kpi-label">Active Suppliers</div>
+          <div class="kpi-value">{activeSuppliers}</div>
+          <template if:true={canReadSuppliers}>
+            <button class="link-btn" onclick={handleOpenSuppliers}>
+              Supplier Directory
+            </button>
+          </template>
+        </article>
+      </div>
+
+      <template if:true={hasAnyQuickActions}>
+        <div class="action-strip">
+          <template if:true={canCreateSupplier}>
+            <lightning-button
+              variant="brand-outline"
+              label="Add Supplier"
+              title="Add Supplier"
+              onclick={handleNewSupplier}
+            ></lightning-button>
+          </template>
+          <template if:true={canCreatePoLine}>
+            <lightning-button
+              variant="brand-outline"
+              label="Add PO Line"
+              title="Create Purchase Order Line"
+              onclick={handleNewPoLine}
+            ></lightning-button>
+          </template>
+          <template if:true={canReadPurchaseOrders}>
+            <lightning-button
+              variant="brand-outline"
+              label="Purchase Order List"
+              title="Open Purchase Order List"
+              onclick={handleOpenPurchaseOrders}
+            ></lightning-button>
+          </template>
+          <template if:true={canReadPoLines}>
+            <lightning-button
+              variant="brand-outline"
+              label="PO Line List"
+              title="Open Purchase Order Lines"
+              onclick={handleOpenPoLines}
+            ></lightning-button>
+          </template>
         </div>
+      </template>
 
-        <template if:true={hasAnyQuickActions}>
-            <div class="action-strip">
-                <template if:true={canCreateSupplier}>
-                    <lightning-button variant="brand-outline" label="Add Supplier" title="Add Supplier" onclick={handleNewSupplier}></lightning-button>
-                </template>
-                <template if:true={canCreatePoLine}>
-                    <lightning-button variant="brand-outline" label="Add PO Line" title="Create Purchase Order Line" onclick={handleNewPoLine}></lightning-button>
-                </template>
-                <template if:true={canReadPurchaseOrders}>
-                    <lightning-button variant="brand-outline" label="Purchase Order List" title="Open Purchase Order List" onclick={handleOpenPurchaseOrders}></lightning-button>
-                </template>
-                <template if:true={canReadPoLines}>
-                    <lightning-button variant="brand-outline" label="PO Line List" title="Open Purchase Order Lines" onclick={handleOpenPoLines}></lightning-button>
-                </template>
-            </div>
-        </template>
-
-        <template if:true={hasStatusLanes}>
-            <section class="workflow-panel">
-                <div class="workflow-header">
-                    <h2>Procurement Workflow Board</h2>
-                    <p>Track purchase orders across Draft, Submitted, Approved, and Received stages.</p>
+      <template if:true={hasStatusLanes}>
+        <section class="workflow-panel">
+          <div class="workflow-header">
+            <h2>Procurement Workflow Board</h2>
+            <p>
+              Track purchase orders across Draft, Submitted, Approved, and
+              Received stages.
+            </p>
+          </div>
+          <div class="kanban-grid">
+            <template for:each={statusLanes} for:item="lane">
+              <article key={lane.key} class={lane.laneClass}>
+                <div class="lane-header">
+                  <h3>{lane.label}</h3>
+                  <span>{lane.displayedCount}</span>
                 </div>
-                <div class="kanban-grid">
-                    <template for:each={statusLanes} for:item="lane">
-                        <article key={lane.key} class={lane.laneClass}>
-                            <div class="lane-header">
-                                <h3>{lane.label}</h3>
-                                <span>{lane.displayedCount}</span>
-                            </div>
-                            <template if:true={lane.records.length}>
-                                <div class="lane-list">
-                                    <template for:each={lane.records} for:item="po">
-                                        <div key={po.id} class={po.laneCardClass}>
-                                            <div class="lane-card-top">
-                                                <div class="lane-po">{po.poNumber}</div>
-                                                <span class={po.statusClass}>{po.status}</span>
-                                            </div>
-                                            <div class="lane-supplier">{po.supplierName}</div>
-                                            <div class="lane-meta-row">
-                                                <lightning-formatted-date-time value={po.expectedDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
-                                                <lightning-formatted-number value={po.totalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                                            </div>
-                                            <div class="lane-actions">
-                                                <button class="row-btn" data-id={po.id} onclick={handleViewLanePo}>View</button>
-                                                <template if:true={canEditPurchaseOrders}>
-                                                    <button class="row-btn" data-id={po.id} onclick={handleEditLanePo}>Edit</button>
-                                                </template>
-                                            </div>
-                                        </div>
-                                    </template>
-                                </div>
-                            </template>
-                            <template if:false={lane.records.length}>
-                                <p class="lane-empty">{laneEmptyMessage}</p>
-                            </template>
-                        </article>
+                <template if:true={lane.records.length}>
+                  <div class="lane-list">
+                    <template for:each={lane.records} for:item="po">
+                      <div key={po.id} class={po.laneCardClass}>
+                        <div class="lane-card-top">
+                          <div class="lane-po">{po.poNumber}</div>
+                          <span class={po.statusClass}>{po.status}</span>
+                        </div>
+                        <div class="lane-supplier">{po.supplierName}</div>
+                        <div class="lane-meta-row">
+                          <lightning-formatted-date-time
+                            value={po.expectedDate}
+                            year="numeric"
+                            month="short"
+                            day="2-digit"
+                          ></lightning-formatted-date-time>
+                          <lightning-formatted-number
+                            value={po.totalAmount}
+                            format-style="currency"
+                            currency-code="USD"
+                          ></lightning-formatted-number>
+                        </div>
+                        <div class="lane-actions">
+                          <button
+                            class="row-btn"
+                            data-id={po.id}
+                            onclick={handleViewLanePo}
+                          >
+                            View
+                          </button>
+                          <template if:true={canEditPurchaseOrders}>
+                            <button
+                              class="row-btn"
+                              data-id={po.id}
+                              onclick={handleEditLanePo}
+                            >
+                              Edit
+                            </button>
+                          </template>
+                        </div>
+                      </div>
                     </template>
-                </div>
-            </section>
-        </template>
+                  </div>
+                </template>
+                <template if:false={lane.records.length}>
+                  <p class="lane-empty">{laneEmptyMessage}</p>
+                </template>
+              </article>
+            </template>
+          </div>
+        </section>
+      </template>
 
-        <div class="content-grid">
-            <section class="panel">
-                <div class="panel-header">
-                    <h2>Priority Purchase Orders</h2>
-                    <span>{urgentPurchaseOrders.length} items</span>
-                </div>
-                <template if:true={hasUrgentPurchaseOrders}>
-                    <div class="table-shell">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        <button class="header-btn" data-sort="poNumber" onclick={handleSortUrgent}>
-                                            {urgentHeaderPo}
-                                        </button>
-                                    </th>
-                                    <th>Supplier</th>
-                                    <th>
-                                        <button class="header-btn" data-sort="status" onclick={handleSortUrgent}>
-                                            {urgentHeaderStatus}
-                                        </button>
-                                    </th>
-                                    <th>Expected</th>
-                                    <th>Total</th>
-                                    <th></th>
-                                    <th></th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={sortedUrgentPurchaseOrders} for:item="po">
-                                    <tr key={po.id} class={po.rowClass}>
-                                        <td>{po.poNumber}</td>
-                                        <td>{po.supplierName}</td>
-                                        <td>
-                                            <span class="status-chip {po.statusToneClass}">{po.status}</span>
-                                            <template if:true={po.isOverdue}>
-                                                <span class="overdue-chip">Overdue</span>
-                                            </template>
-                                        </td>
-                                        <td>
-                                            <lightning-formatted-date-time value={po.expectedDate} year="numeric" month="short" day="2-digit"></lightning-formatted-date-time>
-                                        </td>
-                                        <td>
-                                            <lightning-formatted-number value={po.totalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                                        </td>
-                                        <td>
-                                            <button class="row-btn" data-id={po.id} onclick={handleViewPo}>View</button>
-                                        </td>
-                                        <td>
-                                            <button class="row-btn" data-id={po.id} onclick={handleAddLineFromPo}>Add Line</button>
-                                        </td>
-                                        <td>
-                                            <template if:true={canEditPurchaseOrders}>
-                                                <button class="row-btn" data-id={po.id} onclick={handleEditPo}>Edit</button>
-                                            </template>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                    <footer class="summary-footer">
-                        <span class="footer-item">
-                            <strong>{urgentDraftCount}</strong>
-                            Draft
-                        </span>
-                        <span class="footer-item">
-                            <strong>{urgentPendingCount}</strong>
-                            Pending
-                        </span>
-                        <span class="footer-item">
-                            <strong>{urgentApprovedCount}</strong>
-                            Approved
-                        </span>
-                        <span class="footer-item">
-                            Total: <strong><lightning-formatted-number value={urgentTotalAmount} format-style="currency" currency-code="USD"></lightning-formatted-number></strong>
-                        </span>
-                    </footer>
-                </template>
-                <template if:false={hasUrgentPurchaseOrders}>
-                    <p class="empty">{urgentEmptyMessage}</p>
-                </template>
-            </section>
-
-            <section class="panel">
-                <div class="panel-header">
-                    <h2>Critical Inventory Positions</h2>
-                    <span>{criticalInventory.length} alerts</span>
-                </div>
-                <template if:true={hasCriticalInventory}>
-                    <div class="table-shell">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>Product</th>
-                                    <th>Warehouse</th>
-                                    <th>Available</th>
-                                    <th>Reorder</th>
-                                    <th>Status</th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={criticalInventory} for:item="inv">
-                                    <tr key={inv.id}>
-                                        <td>{inv.productName}</td>
-                                        <td>{inv.warehouseName}</td>
-                                        <td>{inv.availableQty}</td>
-                                        <td>{inv.reorderLevel}</td>
-                                        <td>{inv.stockStatus}</td>
-                                        <td>
-                                            <button class="row-btn" data-id={inv.id} onclick={handleViewInventory}>View</button>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </template>
-                <template if:false={hasCriticalInventory}>
-                    <p class="empty">{criticalInventoryEmptyMessage}</p>
-                </template>
-            </section>
-        </div>
-
-        <template if:true={canReadPoLines}>
-            <section class="panel panel-wide">
-                <div class="panel-header">
-                    <h2>Recent Purchase Order Lines</h2>
-                    <span>{recentPoLines.length} items</span>
-                </div>
-                <template if:true={hasRecentPoLines}>
-                    <div class="table-shell">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>
-                                        <button class="header-btn" data-sort="name" onclick={handleSortPoLines}>
-                                            {poLinesHeaderName}
-                                        </button>
-                                    </th>
-                                    <th>PO</th>
-                                    <th>Product</th>
-                                    <th>Qty</th>
-                                    <th>Received</th>
-                                    <th>Unit Price</th>
-                                    <th></th>
-                                    <th></th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={sortedPoLines} for:item="line">
-                                    <tr key={line.id}>
-                                        <td>{line.name}</td>
-                                        <td>{line.poNumber}</td>
-                                        <td>{line.productName}</td>
-                                        <td>{line.quantity}</td>
-                                        <td>{line.receivedQty}</td>
-                                        <td>
-                                            <lightning-formatted-number value={line.unitPrice} format-style="currency" currency-code="USD"></lightning-formatted-number>
-                                        </td>
-                                        <td>
-                                            <button class="row-btn" data-id={line.id} onclick={handleViewPoLine}>View</button>
-                                        </td>
-                                        <td>
-                                            <template if:true={canEditPoLines}>
-                                                <button class="row-btn" data-id={line.id} onclick={handleEditPoLine}>Edit</button>
-                                            </template>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </template>
-                <template if:false={hasRecentPoLines}>
-                    <p class="empty">{poLinesEmptyMessage}</p>
-                </template>
-            </section>
-
-            <section class="panel panel-wide receiving-panel">
-                <div class="panel-header">
-                    <h2>Receiving Desk</h2>
-                    <span>{receivingWorklist.length} lines</span>
-                </div>
-                <template if:true={actionError}>
-                    <div class="error-banner">{actionError}</div>
-                </template>
-                <template if:true={hasReceivingWorklist}>
-                    <div class="table-shell">
-                        <table>
-                            <thead>
-                                <tr>
-                                    <th>PO Line</th>
-                                    <th>PO</th>
-                                    <th>Product</th>
-                                    <th>Ordered</th>
-                                    <th>Received</th>
-                                    <th>Remaining</th>
-                                    <th>Status</th>
-                                    <th>Actions</th>
-                                </tr>
-                            </thead>
-                            <tbody>
-                                <template for:each={receivingWorklist} for:item="line">
-                                    <tr key={line.id}>
-                                        <td>{line.name}</td>
-                                        <td>{line.poNumber}</td>
-                                        <td>{line.productName}</td>
-                                        <td>{line.orderedQty}</td>
-                                        <td>{line.receivedQty}</td>
-                                        <td>{line.remainingQty}</td>
-                                        <td>
-                                            <span class="status-chip {line.receiveStatusClass}">
-                                                <template if:true={line.isFullyReceived}>Received</template>
-                                                <template if:false={line.isFullyReceived}>Pending Receipt</template>
-                                            </span>
-                                        </td>
-                                        <td>
-                                            <div class="row-action-group">
-                                                <button 
-                                                    class="row-btn {line.markReceivedButtonClass}"
-                                                    data-id={line.id} 
-                                                    data-ordered={line.orderedQty} 
-                                                    onclick={handleMarkLineReceived}
-                                                    disabled={line.isFullyReceived}
-                                                >
-                                                    <template if:true={line.isFullyReceived}>✓ Received</template>
-                                                    <template if:false={line.isFullyReceived}>Mark Received</template>
-                                                </button>
-                                                <button
-                                                    class="row-btn"
-                                                    data-id={line.id}
-                                                    data-name={line.name}
-                                                    data-ordered={line.orderedQty}
-                                                    data-received={line.receivedQty}
-                                                    onclick={handleOpenReceiveQtyModal}
-                                                >
-                                                    Update Qty
-                                                </button>
-                                            </div>
-                                        </td>
-                                    </tr>
-                                </template>
-                            </tbody>
-                        </table>
-                    </div>
-                </template>
-                <template if:false={hasReceivingWorklist}>
-                    <p class="empty">No PO lines available for receiving updates.</p>
-                </template>
-            </section>
-        </template>
-
-        <template if:true={hasError}>
-            <div class="error-box">Unable to load procurement dashboard data. Check object and field access.</div>
-        </template>
-
-        <template if:true={isReceiveQtyModalOpen}>
-            <section role="dialog" tabindex="-1" aria-modal="true" aria-label="Update received quantity" class="slds-modal slds-fade-in-open">
-                <div class="slds-modal__container">
-                    <header class="slds-modal__header">
-                        <h2 class="slds-text-heading_medium">Update Received Quantity</h2>
-                    </header>
-                    <div class="slds-modal__content slds-p-around_medium">
-                        <p class="modal-note">{selectedPoLineName}</p>
-                        <p class="modal-note">Ordered Qty: {selectedPoLineOrderedQty}</p>
-                        <lightning-input
-                            type="number"
-                            label="Received Quantity"
-                            min="0"
-                            value={receiveQtyInput}
-                            onchange={handleReceiveQtyInputChange}
-                        ></lightning-input>
-                        <template if:true={receiptUpdateError}>
-                            <p class="modal-error">{receiptUpdateError}</p>
+      <div class="content-grid">
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Priority Purchase Orders</h2>
+            <span>{urgentPurchaseOrders.length} items</span>
+          </div>
+          <template if:true={hasUrgentPurchaseOrders}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <button
+                        class="header-btn"
+                        data-sort="poNumber"
+                        onclick={handleSortUrgent}
+                      >
+                        {urgentHeaderPo}
+                      </button>
+                    </th>
+                    <th>Supplier</th>
+                    <th>
+                      <button
+                        class="header-btn"
+                        data-sort="status"
+                        onclick={handleSortUrgent}
+                      >
+                        {urgentHeaderStatus}
+                      </button>
+                    </th>
+                    <th>Expected</th>
+                    <th>Total</th>
+                    <th></th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={sortedUrgentPurchaseOrders} for:item="po">
+                    <tr key={po.id} class={po.rowClass}>
+                      <td>{po.poNumber}</td>
+                      <td>{po.supplierName}</td>
+                      <td>
+                        <span class="status-chip {po.statusToneClass}"
+                          >{po.status}</span
+                        >
+                        <template if:true={po.isOverdue}>
+                          <span class="overdue-chip">Overdue</span>
                         </template>
-                    </div>
-                    <footer class="slds-modal__footer">
-                        <lightning-button label="Cancel" onclick={handleCloseReceiveQtyModal}></lightning-button>
-                        <lightning-button variant="brand" label="Save" onclick={handleSaveReceiveQty}></lightning-button>
-                    </footer>
-                </div>
-            </section>
-            <div class="slds-backdrop slds-backdrop_open"></div>
-        </template>
-        </template>
-    </section>
+                      </td>
+                      <td>
+                        <lightning-formatted-date-time
+                          value={po.expectedDate}
+                          year="numeric"
+                          month="short"
+                          day="2-digit"
+                        ></lightning-formatted-date-time>
+                      </td>
+                      <td>
+                        <lightning-formatted-number
+                          value={po.totalAmount}
+                          format-style="currency"
+                          currency-code="USD"
+                        ></lightning-formatted-number>
+                      </td>
+                      <td>
+                        <button
+                          class="row-btn"
+                          data-id={po.id}
+                          onclick={handleViewPo}
+                        >
+                          View
+                        </button>
+                      </td>
+                      <td>
+                        <button
+                          class="row-btn"
+                          data-id={po.id}
+                          onclick={handleAddLineFromPo}
+                        >
+                          Add Line
+                        </button>
+                      </td>
+                      <td>
+                        <template if:true={canEditPurchaseOrders}>
+                          <button
+                            class="row-btn"
+                            data-id={po.id}
+                            onclick={handleEditPo}
+                          >
+                            Edit
+                          </button>
+                        </template>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+            <footer class="summary-footer">
+              <span class="footer-item">
+                <strong>{urgentDraftCount}</strong>
+                Draft
+              </span>
+              <span class="footer-item">
+                <strong>{urgentPendingCount}</strong>
+                Pending
+              </span>
+              <span class="footer-item">
+                <strong>{urgentApprovedCount}</strong>
+                Approved
+              </span>
+              <span class="footer-item">
+                Total:
+                <strong
+                  ><lightning-formatted-number
+                    value={urgentTotalAmount}
+                    format-style="currency"
+                    currency-code="USD"
+                  ></lightning-formatted-number
+                ></strong>
+              </span>
+            </footer>
+          </template>
+          <template if:false={hasUrgentPurchaseOrders}>
+            <p class="empty">{urgentEmptyMessage}</p>
+          </template>
+        </section>
+
+        <section class="panel">
+          <div class="panel-header">
+            <h2>Critical Inventory Positions</h2>
+            <span>{criticalInventory.length} alerts</span>
+          </div>
+          <template if:true={hasCriticalInventory}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Warehouse</th>
+                    <th>Available</th>
+                    <th>Reorder</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={criticalInventory} for:item="inv">
+                    <tr key={inv.id}>
+                      <td>{inv.productName}</td>
+                      <td>{inv.warehouseName}</td>
+                      <td>{inv.availableQty}</td>
+                      <td>{inv.reorderLevel}</td>
+                      <td>{inv.stockStatus}</td>
+                      <td>
+                        <button
+                          class="row-btn"
+                          data-id={inv.id}
+                          onclick={handleViewInventory}
+                        >
+                          View
+                        </button>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+          <template if:false={hasCriticalInventory}>
+            <p class="empty">{criticalInventoryEmptyMessage}</p>
+          </template>
+        </section>
+      </div>
+
+      <template if:true={canReadPoLines}>
+        <section class="panel panel-wide">
+          <div class="panel-header">
+            <h2>Recent Purchase Order Lines</h2>
+            <span>{recentPoLines.length} items</span>
+          </div>
+          <template if:true={hasRecentPoLines}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>
+                      <button
+                        class="header-btn"
+                        data-sort="name"
+                        onclick={handleSortPoLines}
+                      >
+                        {poLinesHeaderName}
+                      </button>
+                    </th>
+                    <th>PO</th>
+                    <th>Product</th>
+                    <th>Qty</th>
+                    <th>Received</th>
+                    <th>Unit Price</th>
+                    <th></th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={sortedPoLines} for:item="line">
+                    <tr key={line.id}>
+                      <td>{line.name}</td>
+                      <td>{line.poNumber}</td>
+                      <td>{line.productName}</td>
+                      <td>{line.quantity}</td>
+                      <td>{line.receivedQty}</td>
+                      <td>
+                        <lightning-formatted-number
+                          value={line.unitPrice}
+                          format-style="currency"
+                          currency-code="USD"
+                        ></lightning-formatted-number>
+                      </td>
+                      <td>
+                        <button
+                          class="row-btn"
+                          data-id={line.id}
+                          onclick={handleViewPoLine}
+                        >
+                          View
+                        </button>
+                      </td>
+                      <td>
+                        <template if:true={canEditPoLines}>
+                          <button
+                            class="row-btn"
+                            data-id={line.id}
+                            onclick={handleEditPoLine}
+                          >
+                            Edit
+                          </button>
+                        </template>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+          <template if:false={hasRecentPoLines}>
+            <p class="empty">{poLinesEmptyMessage}</p>
+          </template>
+        </section>
+
+        <section class="panel panel-wide receiving-panel">
+          <div class="panel-header">
+            <h2>Receiving Desk</h2>
+            <span>{receivingWorklist.length} lines</span>
+          </div>
+          <template if:true={actionError}>
+            <div class="error-banner">{actionError}</div>
+          </template>
+          <template if:true={hasReceivingWorklist}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>PO Line</th>
+                    <th>PO</th>
+                    <th>Product</th>
+                    <th>Ordered</th>
+                    <th>Received</th>
+                    <th>Remaining</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={receivingWorklist} for:item="line">
+                    <tr key={line.id}>
+                      <td>{line.name}</td>
+                      <td>{line.poNumber}</td>
+                      <td>{line.productName}</td>
+                      <td>{line.orderedQty}</td>
+                      <td>{line.receivedQty}</td>
+                      <td>{line.remainingQty}</td>
+                      <td>
+                        <span class="status-chip {line.receiveStatusClass}">
+                          <template if:true={line.isFullyReceived}
+                            >Received</template
+                          >
+                          <template if:false={line.isFullyReceived}
+                            >Pending Receipt</template
+                          >
+                        </span>
+                      </td>
+                      <td>
+                        <div class="row-action-group">
+                          <button
+                            class="row-btn {line.markReceivedButtonClass}"
+                            data-id={line.id}
+                            data-ordered={line.orderedQty}
+                            onclick={handleMarkLineReceived}
+                            disabled={line.isFullyReceived}
+                          >
+                            <template if:true={line.isFullyReceived}
+                              >✓ Received</template
+                            >
+                            <template if:false={line.isFullyReceived}
+                              >Mark Received</template
+                            >
+                          </button>
+                          <button
+                            class="row-btn"
+                            data-id={line.id}
+                            data-name={line.name}
+                            data-ordered={line.orderedQty}
+                            data-received={line.receivedQty}
+                            onclick={handleOpenReceiveQtyModal}
+                          >
+                            Update Qty
+                          </button>
+                        </div>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+          <template if:false={hasReceivingWorklist}>
+            <p class="empty">No PO lines available for receiving updates.</p>
+          </template>
+        </section>
+      </template>
+
+      <template if:true={hasError}>
+        <div class="error-box">
+          Unable to load procurement dashboard data. Check object and field
+          access.
+        </div>
+      </template>
+
+      <template if:true={isReceiveQtyModalOpen}>
+        <section
+          role="dialog"
+          tabindex="-1"
+          aria-modal="true"
+          aria-label="Update received quantity"
+          class="slds-modal slds-fade-in-open"
+        >
+          <div class="slds-modal__container">
+            <header class="slds-modal__header">
+              <h2 class="slds-text-heading_medium">Update Received Quantity</h2>
+            </header>
+            <div class="slds-modal__content slds-p-around_medium">
+              <p class="modal-note">{selectedPoLineName}</p>
+              <p class="modal-note">Ordered Qty: {selectedPoLineOrderedQty}</p>
+              <lightning-input
+                type="number"
+                label="Received Quantity"
+                min="0"
+                value={receiveQtyInput}
+                onchange={handleReceiveQtyInputChange}
+              ></lightning-input>
+              <template if:true={receiptUpdateError}>
+                <p class="modal-error">{receiptUpdateError}</p>
+              </template>
+            </div>
+            <footer class="slds-modal__footer">
+              <lightning-button
+                label="Cancel"
+                onclick={handleCloseReceiveQtyModal}
+              ></lightning-button>
+              <lightning-button
+                variant="brand"
+                label="Save"
+                onclick={handleSaveReceiveQty}
+              ></lightning-button>
+            </footer>
+          </div>
+        </section>
+        <div class="slds-backdrop slds-backdrop_open"></div>
+      </template>
+    </template>
+  </section>
 </template>

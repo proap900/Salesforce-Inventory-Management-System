@@ -1,92 +1,91 @@
-import { LightningElement, api, wire } from 'lwc';
-import { refreshApex } from '@salesforce/apex';
-import getDailyStockReport from '@salesforce/apex/IMSUiController.getWarehouseStaffDashboard';
+import { LightningElement, api } from "lwc";
 
 export default class ImsDailyStockReport extends LightningElement {
-    @api dashboardData;
-    
-    isLoading = false;
-    sortBy = 'quantity';
-    sortDirection = 'asc';
-    wiredResult;
+  @api dashboardData;
 
-    get criticalItems() {
-        return this.dashboardData?.criticalInventory || [];
-    }
+  isLoading = false;
+  sortBy = "quantity";
+  sortDirection = "asc";
+  wiredResult;
 
-    get inventoryMonitor() {
-        return this.dashboardData?.inventoryMonitor || [];
-    }
+  get criticalItems() {
+    return this.dashboardData?.criticalInventory || [];
+  }
 
-    get hasCriticalItems() {
-        return this.criticalItems.length > 0;
-    }
+  get inventoryMonitor() {
+    return this.dashboardData?.inventoryMonitor || [];
+  }
 
-    get hasMonitorItems() {
-        return this.inventoryMonitor.length > 0;
-    }
+  get hasCriticalItems() {
+    return this.criticalItems.length > 0;
+  }
 
-    get sortedCriticalItems() {
-        return this.sortData(this.criticalItems);
-    }
+  get hasMonitorItems() {
+    return this.inventoryMonitor.length > 0;
+  }
 
-    get sortedMonitorItems() {
-        return this.sortData(this.inventoryMonitor);
-    }
+  get sortedCriticalItems() {
+    return this.sortData(this.criticalItems);
+  }
 
-    handleSort(event) {
-        const field = event.currentTarget.dataset.field;
-        this.sortDirection = this.sortBy === field && this.sortDirection === 'asc' ? 'desc' : 'asc';
-        this.sortBy = field;
-    }
+  get sortedMonitorItems() {
+    return this.sortData(this.inventoryMonitor);
+  }
 
-    sortData(items) {
-        if (!items || items.length === 0) return [];
-        
-        const sorted = [...items].sort((a, b) => {
-            let aVal = a[this.sortBy];
-            let bVal = b[this.sortBy];
-            
-            // Handle null/undefined
-            if (aVal == null) aVal = '';
-            if (bVal == null) bVal = '';
-            
-            // Numeric comparison
-            if (typeof aVal === 'number' && typeof bVal === 'number') {
-                return this.sortDirection === 'asc' ? aVal - bVal : bVal - aVal;
-            }
-            
-            // String comparison
-            return this.sortDirection === 'asc' 
-                ? String(aVal).localeCompare(String(bVal))
-                : String(bVal).localeCompare(String(aVal));
-        });
-        
-        return sorted.map((row, index) => ({
-            ...row,
-            rowKey: `${row.id}-${index}`,
-            statusClass: this.getStatusClass(row.stockStatus)
-        }));
-    }
+  handleSort(event) {
+    const field = event.currentTarget.dataset.field;
+    this.sortDirection =
+      this.sortBy === field && this.sortDirection === "asc" ? "desc" : "asc";
+    this.sortBy = field;
+  }
 
-    getStatusClass(status) {
-        const classMap = {
-            'Low': 'status-low',
-            'Optimal': 'status-optimal',
-            'Overstock': 'status-overstock'
-        };
-        return classMap[status] || 'status-neutral';
-    }
+  sortData(items) {
+    if (!items || items.length === 0) return [];
 
-    get reportTimestamp() {
-        return new Date().toLocaleString();
-    }
+    const sorted = [...items].sort((a, b) => {
+      let aVal = a[this.sortBy];
+      let bVal = b[this.sortBy];
 
-    get criticalItemsCount() {
-        return this.criticalItems?.length || 0;
-    }
+      // Handle null/undefined
+      if (aVal == null) aVal = "";
+      if (bVal == null) bVal = "";
 
-    get monitorItemsCount() {
-        return this.inventoryMonitor?.length || 0;
-    }
+      // Numeric comparison
+      if (typeof aVal === "number" && typeof bVal === "number") {
+        return this.sortDirection === "asc" ? aVal - bVal : bVal - aVal;
+      }
+
+      // String comparison
+      return this.sortDirection === "asc"
+        ? String(aVal).localeCompare(String(bVal))
+        : String(bVal).localeCompare(String(aVal));
+    });
+
+    return sorted.map((row, index) => ({
+      ...row,
+      rowKey: `${row.id}-${index}`,
+      statusClass: this.getStatusClass(row.stockStatus)
+    }));
+  }
+
+  getStatusClass(status) {
+    const classMap = {
+      Low: "status-low",
+      Optimal: "status-optimal",
+      Overstock: "status-overstock"
+    };
+    return classMap[status] || "status-neutral";
+  }
+
+  get reportTimestamp() {
+    return new Date().toLocaleString();
+  }
+
+  get criticalItemsCount() {
+    return this.criticalItems?.length || 0;
+  }
+
+  get monitorItemsCount() {
+    return this.inventoryMonitor?.length || 0;
+  }
 }
