@@ -288,364 +288,427 @@
         </article>
       </section>
 
-      <section class="content-grid">
-        <article class="panel">
-          <div class="panel-header">
-            <h2>Order Pipeline</h2>
-            <span>{orderPipeline.length} items</span>
-          </div>
-          <template if:true={hasOrderPipeline}>
-            <div class="table-shell">
-              <table>
-                <thead>
-                  <tr>
-                    <th class="expand-header"></th>
-                    <th>
+      <section class="panel panel-wide">
+        <div class="panel-header">
+          <h2>Order Pipeline</h2>
+          <span>{totalOrderRecords} items</span>
+        </div>
+        <template if:true={hasOrderPipeline}>
+          <div class="table-shell">
+            <table>
+              <thead>
+                <tr>
+                  <th class="expand-header"></th>
+                  <th>
+                    <button
+                      class="th-btn"
+                      data-field="orderNumber"
+                      onclick={handleSortOrders}
+                    >
+                      {orderHeaderOrder}
+                    </button>
+                  </th>
+                  <th>
+                    <button
+                      class="th-btn"
+                      data-field="customerName"
+                      onclick={handleSortOrders}
+                    >
+                      {orderHeaderCustomer}
+                    </button>
+                  </th>
+                  <th>
+                    <button
+                      class="th-btn"
+                      data-field="status"
+                      onclick={handleSortOrders}
+                    >
+                      {orderHeaderStatus}
+                    </button>
+                  </th>
+                  <th>
+                    <button
+                      class="th-btn"
+                      data-field="orderDate"
+                      onclick={handleSortOrders}
+                    >
+                      {orderHeaderDate}
+                    </button>
+                  </th>
+                  <th class="num-col">
+                    <button
+                      class="th-btn num-col"
+                      data-field="totalAmount"
+                      onclick={handleSortOrders}
+                    >
+                      {orderHeaderTotal}
+                    </button>
+                  </th>
+                  <th></th>
+                  <th></th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody>
+                <template for:each={sortedOrderPipeline} for:item="row">
+                  <tr key={row.id}>
+                    <td class="expand-cell">
                       <button
-                        class="th-btn"
-                        data-field="orderNumber"
-                        onclick={handleSortOrders}
+                        class="expand-btn"
+                        data-id={row.id}
+                        onclick={handleToggleOrderLines}
+                        title="Show order line items"
                       >
-                        {orderHeaderOrder}
-                      </button>
-                    </th>
-                    <th>
-                      <button
-                        class="th-btn"
-                        data-field="customerName"
-                        onclick={handleSortOrders}
-                      >
-                        {orderHeaderCustomer}
-                      </button>
-                    </th>
-                    <th>
-                      <button
-                        class="th-btn"
-                        data-field="status"
-                        onclick={handleSortOrders}
-                      >
-                        {orderHeaderStatus}
-                      </button>
-                    </th>
-                    <th>
-                      <button
-                        class="th-btn"
-                        data-field="orderDate"
-                        onclick={handleSortOrders}
-                      >
-                        {orderHeaderDate}
-                      </button>
-                    </th>
-                    <th class="num-col">
-                      <button
-                        class="th-btn num-col"
-                        data-field="totalAmount"
-                        onclick={handleSortOrders}
-                      >
-                        {orderHeaderTotal}
-                      </button>
-                    </th>
-                    <th></th>
-                    <th></th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <template for:each={sortedOrderPipeline} for:item="row">
-                    <tr key={row.id}>
-                      <td class="expand-cell">
-                        <button
-                          class="expand-btn"
-                          data-id={row.id}
-                          onclick={handleToggleOrderLines}
-                          title="Show order line items"
+                        <lightning-icon
+                          icon-name={row.expandIconName}
+                          size="x-small"
+                          alternative-text="Toggle"
                         >
-                          <lightning-icon
-                            icon-name={row.expandIconName}
-                            size="x-small"
-                            alternative-text="Toggle"
+                        </lightning-icon>
+                      </button>
+                    </td>
+                    <td>{row.orderNumber}</td>
+                    <td>{row.customerName}</td>
+                    <td><span class={row.statusClass}>{row.status}</span></td>
+                    <td>
+                      <lightning-formatted-date-time
+                        value={row.orderDate}
+                        year="numeric"
+                        month="short"
+                        day="2-digit"
+                      ></lightning-formatted-date-time>
+                    </td>
+                    <td class="num-col amount-cell">
+                      <lightning-formatted-number
+                        value={row.totalAmount}
+                        format-style="currency"
+                        currency-code="USD"
+                      ></lightning-formatted-number>
+                    </td>
+                    <td class="action-cell">
+                      <template if:true={canCreateOrderLines}>
+                        <button
+                          class="row-action-btn row-action-btn-primary"
+                          data-id={row.id}
+                          onclick={handleAddOrderLineToOrder}
+                        >
+                          <span class="row-action-icon" aria-hidden="true"
+                            >+</span
                           >
-                          </lightning-icon>
+                          <span>Add Line</span>
                         </button>
-                      </td>
-                      <td>{row.orderNumber}</td>
-                      <td>{row.customerName}</td>
-                      <td><span class={row.statusClass}>{row.status}</span></td>
-                      <td>
-                        <lightning-formatted-date-time
-                          value={row.orderDate}
-                          year="numeric"
-                          month="short"
-                          day="2-digit"
-                        ></lightning-formatted-date-time>
-                      </td>
-                      <td class="num-col amount-cell">
-                        <lightning-formatted-number
-                          value={row.totalAmount}
-                          format-style="currency"
-                          currency-code="USD"
-                        ></lightning-formatted-number>
-                      </td>
-                      <td class="action-cell">
-                        <template if:true={canCreateOrderLines}>
-                          <button
-                            class="row-action-btn row-action-btn-primary"
-                            data-id={row.id}
-                            onclick={handleAddOrderLineToOrder}
-                          >
-                            <span class="row-action-icon" aria-hidden="true"
-                              >+</span
-                            >
-                            <span>Add Line</span>
-                          </button>
-                        </template>
-                      </td>
-                      <td class="action-cell">
-                        <lightning-button
-                          label="View"
-                          data-id={row.id}
-                          onclick={handleViewOrder}
-                        ></lightning-button>
-                      </td>
-                      <td class="action-cell">
-                        <lightning-button
-                          variant="neutral"
-                          label="Edit"
-                          data-id={row.id}
-                          onclick={handleEditOrder}
-                        ></lightning-button>
-                      </td>
-                    </tr>
-                    <template if:true={row.isExpanded}>
-                      <tr key={row.expandedRowKey} class="line-items-row">
-                        <td colspan="9">
-                          <div class="line-items-container">
-                            <div class="line-items-header-section">
-                              <div class="line-items-header-left">
-                                <h4 class="line-items-title">
-                                  Order Line Items
-                                </h4>
-                                <span class="line-items-count"
-                                  >{row.lineItemsCount} item(s)</span
+                      </template>
+                    </td>
+                    <td class="action-cell">
+                      <lightning-button
+                        label="View"
+                        data-id={row.id}
+                        onclick={handleViewOrder}
+                      ></lightning-button>
+                    </td>
+                    <td class="action-cell">
+                      <lightning-button
+                        variant="neutral"
+                        label="Edit"
+                        data-id={row.id}
+                        onclick={handleEditOrder}
+                      ></lightning-button>
+                    </td>
+                  </tr>
+                  <template if:true={row.isExpanded}>
+                    <tr key={row.expandedRowKey} class="line-items-row">
+                      <td colspan="9">
+                        <div class="line-items-container">
+                          <div class="line-items-header-section">
+                            <div class="line-items-header-left">
+                              <h4 class="line-items-title">Order Line Items</h4>
+                              <span class="line-items-count"
+                                >{row.lineItemsCount} item(s)</span
+                              >
+                            </div>
+                            <template if:true={canCreateOrderLines}>
+                              <button
+                                class="line-items-btn-add"
+                                data-id={row.id}
+                                onclick={handleAddOrderLineToOrder}
+                                title="Add new line item"
+                              >
+                                <lightning-icon
+                                  icon-name="utility:add"
+                                  size="x-small"
+                                  alternative-text="Add"
+                                ></lightning-icon>
+                                <span>Add Line Item</span>
+                              </button>
+                            </template>
+                          </div>
+                          <template if:true={row.lineItemsCount}>
+                            <div class="line-items-table-wrapper">
+                              <div class="line-items-table">
+                                <div class="line-items-table-header">
+                                  <div class="line-col line-col-product">
+                                    <span class="col-header">Product</span>
+                                  </div>
+                                  <div class="line-col line-col-qty">
+                                    <span class="col-header">Qty</span>
+                                  </div>
+                                  <div class="line-col line-col-price">
+                                    <span class="col-header">Unit Price</span>
+                                  </div>
+                                  <div class="line-col line-col-total">
+                                    <span class="col-header">Line Total</span>
+                                  </div>
+                                  <div class="line-col line-col-shipped">
+                                    <span class="col-header">Shipped</span>
+                                  </div>
+                                  <div class="line-col line-col-remaining">
+                                    <span class="col-header">Remaining</span>
+                                  </div>
+                                  <div class="line-col line-col-status">
+                                    <span class="col-header">Status</span>
+                                  </div>
+                                  <div class="line-col line-col-action">
+                                    <span class="col-header">Actions</span>
+                                  </div>
+                                </div>
+                                <template
+                                  for:each={row.lineItems}
+                                  for:item="lineItem"
                                 >
+                                  <div
+                                    key={lineItem.Id}
+                                    class="line-items-table-row"
+                                  >
+                                    <div class="line-col line-col-product">
+                                      <span class="col-value">
+                                        {lineItem.Product__r.Name}
+                                      </span>
+                                    </div>
+                                    <div class="line-col line-col-qty">
+                                      <span class="col-value col-value-numeric">
+                                        {lineItem.Quantity__c}
+                                      </span>
+                                    </div>
+                                    <div class="line-col line-col-price">
+                                      <span class="col-value col-value-numeric">
+                                        <lightning-formatted-number
+                                          value={lineItem.Unit_Price_Live__c}
+                                          format-style="currency"
+                                          currency-code="USD"
+                                        ></lightning-formatted-number>
+                                      </span>
+                                    </div>
+                                    <div class="line-col line-col-total">
+                                      <span
+                                        class="col-value col-value-numeric col-value-bold"
+                                      >
+                                        <lightning-formatted-number
+                                          value={lineItem.Line_Total__c}
+                                          format-style="currency"
+                                          currency-code="USD"
+                                        ></lightning-formatted-number>
+                                      </span>
+                                    </div>
+                                    <div class="line-col line-col-shipped">
+                                      <div class="shipped-qty-control">
+                                        <span
+                                          class="col-value col-value-numeric shipped-value"
+                                        >
+                                          {lineItem.Shipped_Qty__c}
+                                        </span>
+                                        <template if:true={canCreateOrderLines}>
+                                          <button
+                                            class="quick-action-btn increment-shipped"
+                                            data-id={lineItem.Id}
+                                            data-current={lineItem.Shipped_Qty__c}
+                                            data-max={lineItem.Quantity__c}
+                                            onclick={handleIncrementShippedQty}
+                                            title="Increase shipped quantity"
+                                            aria-label="Increment shipped quantity"
+                                          >
+                                            <lightning-icon
+                                              icon-name="utility:chevronup"
+                                              size="x-small"
+                                              alternative-text="Increment"
+                                            ></lightning-icon>
+                                          </button>
+                                        </template>
+                                      </div>
+                                    </div>
+                                    <div class="line-col line-col-remaining">
+                                      <span class="badge badge-remaining">
+                                        {lineItem.Remaining__c}
+                                      </span>
+                                    </div>
+                                    <div class="line-col line-col-status">
+                                      <span
+                                        if:true={lineItem.Is_Fulfilled__c}
+                                        class="status-badge status-fulfilled"
+                                      >
+                                        <lightning-icon
+                                          icon-name="utility:check"
+                                          size="x-small"
+                                          alternative-text="Fulfilled"
+                                        ></lightning-icon>
+                                        Fulfilled
+                                      </span>
+                                      <span
+                                        if:false={lineItem.Is_Fulfilled__c}
+                                        class="status-badge status-pending"
+                                      >
+                                        <lightning-icon
+                                          icon-name="utility:clock"
+                                          size="x-small"
+                                          alternative-text="Pending"
+                                        ></lightning-icon>
+                                        Pending
+                                      </span>
+                                    </div>
+                                    <div class="line-col line-col-action">
+                                      <lightning-button-menu
+                                        alternative-text="Show menu"
+                                        placement="bottom-right"
+                                        class="line-item-menu"
+                                      >
+                                        <lightning-menu-item
+                                          label="View"
+                                          data-id={lineItem.Id}
+                                          onclick={handleViewLineItem}
+                                        ></lightning-menu-item>
+                                        <lightning-menu-item
+                                          label="Edit"
+                                          data-id={lineItem.Id}
+                                          onclick={handleEditLineItem}
+                                        ></lightning-menu-item>
+                                      </lightning-button-menu>
+                                    </div>
+                                  </div>
+                                </template>
                               </div>
+                            </div>
+                          </template>
+                          <template if:false={row.lineItemsCount}>
+                            <div class="line-items-empty">
+                              <lightning-icon
+                                icon-name="utility:inbox"
+                                size="large"
+                                alternative-text="No items"
+                              ></lightning-icon>
+                              <p class="empty-message">
+                                No line items for this order.
+                              </p>
                               <template if:true={canCreateOrderLines}>
                                 <button
                                   class="line-items-btn-add"
                                   data-id={row.id}
                                   onclick={handleAddOrderLineToOrder}
-                                  title="Add new line item"
                                 >
                                   <lightning-icon
                                     icon-name="utility:add"
                                     size="x-small"
                                     alternative-text="Add"
                                   ></lightning-icon>
-                                  <span>Add Line Item</span>
+                                  <span>Add First Line Item</span>
                                 </button>
                               </template>
                             </div>
-                            <template if:true={row.lineItemsCount}>
-                              <div class="line-items-table-wrapper">
-                                <div class="line-items-table">
-                                  <div class="line-items-table-header">
-                                    <div class="line-col line-col-product">
-                                      <span class="col-header">Product</span>
-                                    </div>
-                                    <div class="line-col line-col-qty">
-                                      <span class="col-header">Qty</span>
-                                    </div>
-                                    <div class="line-col line-col-price">
-                                      <span class="col-header">Unit Price</span>
-                                    </div>
-                                    <div class="line-col line-col-total">
-                                      <span class="col-header">Line Total</span>
-                                    </div>
-                                    <div class="line-col line-col-shipped">
-                                      <span class="col-header">Shipped</span>
-                                    </div>
-                                    <div class="line-col line-col-remaining">
-                                      <span class="col-header">Remaining</span>
-                                    </div>
-                                    <div class="line-col line-col-status">
-                                      <span class="col-header">Status</span>
-                                    </div>
-                                    <div class="line-col line-col-action">
-                                      <span class="col-header">Actions</span>
-                                    </div>
-                                  </div>
-                                  <template
-                                    for:each={row.lineItems}
-                                    for:item="lineItem"
-                                  >
-                                    <div
-                                      key={lineItem.Id}
-                                      class="line-items-table-row"
-                                    >
-                                      <div class="line-col line-col-product">
-                                        <span class="col-value">
-                                          {lineItem.Product__r.Name}
-                                        </span>
-                                      </div>
-                                      <div class="line-col line-col-qty">
-                                        <span
-                                          class="col-value col-value-numeric"
-                                        >
-                                          {lineItem.Quantity__c}
-                                        </span>
-                                      </div>
-                                      <div class="line-col line-col-price">
-                                        <span
-                                          class="col-value col-value-numeric"
-                                        >
-                                          <lightning-formatted-number
-                                            value={lineItem.Unit_Price_Live__c}
-                                            format-style="currency"
-                                            currency-code="USD"
-                                          ></lightning-formatted-number>
-                                        </span>
-                                      </div>
-                                      <div class="line-col line-col-total">
-                                        <span
-                                          class="col-value col-value-numeric col-value-bold"
-                                        >
-                                          <lightning-formatted-number
-                                            value={lineItem.Line_Total__c}
-                                            format-style="currency"
-                                            currency-code="USD"
-                                          ></lightning-formatted-number>
-                                        </span>
-                                      </div>
-                                      <div class="line-col line-col-shipped">
-                                        <div class="shipped-qty-control">
-                                          <span
-                                            class="col-value col-value-numeric shipped-value"
-                                          >
-                                            {lineItem.Shipped_Qty__c}
-                                          </span>
-                                          <template
-                                            if:true={canCreateOrderLines}
-                                          >
-                                            <button
-                                              class="quick-action-btn increment-shipped"
-                                              data-id={lineItem.Id}
-                                              data-current={lineItem.Shipped_Qty__c}
-                                              data-max={lineItem.Quantity__c}
-                                              onclick={handleIncrementShippedQty}
-                                              title="Increase shipped quantity"
-                                              aria-label="Increment shipped quantity"
-                                            >
-                                              <lightning-icon
-                                                icon-name="utility:chevronup"
-                                                size="x-small"
-                                                alternative-text="Increment"
-                                              ></lightning-icon>
-                                            </button>
-                                          </template>
-                                        </div>
-                                      </div>
-                                      <div class="line-col line-col-remaining">
-                                        <span class="badge badge-remaining">
-                                          {lineItem.Remaining__c}
-                                        </span>
-                                      </div>
-                                      <div class="line-col line-col-status">
-                                        <span
-                                          if:true={lineItem.Is_Fulfilled__c}
-                                          class="status-badge status-fulfilled"
-                                        >
-                                          <lightning-icon
-                                            icon-name="utility:check"
-                                            size="x-small"
-                                            alternative-text="Fulfilled"
-                                          ></lightning-icon>
-                                          Fulfilled
-                                        </span>
-                                        <span
-                                          if:false={lineItem.Is_Fulfilled__c}
-                                          class="status-badge status-pending"
-                                        >
-                                          <lightning-icon
-                                            icon-name="utility:clock"
-                                            size="x-small"
-                                            alternative-text="Pending"
-                                          ></lightning-icon>
-                                          Pending
-                                        </span>
-                                      </div>
-                                      <div class="line-col line-col-action">
-                                        <lightning-button-menu
-                                          alternative-text="Show menu"
-                                          placement="bottom-right"
-                                          class="line-item-menu"
-                                        >
-                                          <lightning-menu-item
-                                            label="View"
-                                            data-id={lineItem.Id}
-                                            onclick={handleViewLineItem}
-                                          ></lightning-menu-item>
-                                          <lightning-menu-item
-                                            label="Edit"
-                                            data-id={lineItem.Id}
-                                            onclick={handleEditLineItem}
-                                          ></lightning-menu-item>
-                                        </lightning-button-menu>
-                                      </div>
-                                    </div>
-                                  </template>
-                                </div>
-                              </div>
-                            </template>
-                            <template if:false={row.lineItemsCount}>
-                              <div class="line-items-empty">
-                                <lightning-icon
-                                  icon-name="utility:inbox"
-                                  size="large"
-                                  alternative-text="No items"
-                                ></lightning-icon>
-                                <p class="empty-message">
-                                  No line items for this order.
-                                </p>
-                                <template if:true={canCreateOrderLines}>
-                                  <button
-                                    class="line-items-btn-add"
-                                    data-id={row.id}
-                                    onclick={handleAddOrderLineToOrder}
-                                  >
-                                    <lightning-icon
-                                      icon-name="utility:add"
-                                      size="x-small"
-                                      alternative-text="Add"
-                                    ></lightning-icon>
-                                    <span>Add First Line Item</span>
-                                  </button>
-                                </template>
-                              </div>
-                            </template>
-                          </div>
-                        </td>
-                      </tr>
-                    </template>
+                          </template>
+                        </div>
+                      </td>
+                    </tr>
                   </template>
-                </tbody>
-              </table>
+                </template>
+              </tbody>
+            </table>
+          </div>
+          <div class="pagination-container">
+            <span class="pagination-info"
+              >Showing {orderStartRecord} - {orderEndRecord} of
+              {totalOrderRecords}</span
+            >
+            <div class="pagination-controls">
+              <button
+                class="btn btn-pagination"
+                disabled={canPreviousOrderPaginationDisabled}
+                onclick={handlePreviousOrderPage}
+              >
+                <lightning-icon
+                  icon-name="utility:left"
+                  size="x-small"
+                ></lightning-icon>
+                Previous
+              </button>
+              <span class="page-counter"
+                >{orderPageNumber} / {totalOrderPages}</span
+              >
+              <button
+                class="btn btn-pagination"
+                disabled={canNextOrderPaginationDisabled}
+                onclick={handleNextOrderPage}
+              >
+                Next
+                <lightning-icon
+                  icon-name="utility:right"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
             </div>
-            <div class="summary-footer">
-              <span>{orderPipeline.length} active</span>
-              <span>
-                <lightning-formatted-number
-                  value={orderTotalAmount}
-                  format-style="currency"
-                  currency-code="USD"
-                ></lightning-formatted-number>
-              </span>
+          </div>
+          <div class="summary-footer">
+            <span>{totalOrderRecords} active</span>
+            <span>
+              <lightning-formatted-number
+                value={orderTotalAmount}
+                format-style="currency"
+                currency-code="USD"
+              ></lightning-formatted-number>
+            </span>
+          </div>
+          <div class="pagination-container order-pagination">
+            <div class="pagination-info">
+              <span class="info-label">Results</span>
+              <span class="info-value"
+                >{orderStartRecord}–{orderEndRecord} of
+                {totalOrderRecords}</span
+              >
             </div>
-          </template>
-          <template if:false={hasOrderPipeline}>
-            <p class="empty">No active orders in pipeline.</p>
-          </template>
-        </article>
+            <div class="pagination-nav">
+              <button
+                class="pagination-btn"
+                disabled={canPreviousOrderPaginationDisabled}
+                onclick={handlePreviousOrderPage}
+                title="Previous page"
+              >
+                <lightning-icon
+                  icon-name="utility:left"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
+              <div class="page-display">
+                <span class="page-number">{orderPageNumber}</span>
+                <span class="page-divider">/</span>
+                <span class="page-total">{totalOrderPages}</span>
+              </div>
+              <button
+                class="pagination-btn"
+                disabled={canNextOrderPaginationDisabled}
+                onclick={handleNextOrderPage}
+                title="Next page"
+              >
+                <lightning-icon
+                  icon-name="utility:right"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
+            </div>
+          </div>
+        </template>
+        <template if:false={hasOrderPipeline}>
+          <p class="empty">No active orders in pipeline.</p>
+        </template>
+      </section>
 
+      <section class="content-grid">
         <article class="panel">
           <div class="panel-header">
             <h2>Invoice Worklist</h2>
@@ -762,54 +825,54 @@
             <p class="empty">No invoices requiring action.</p>
           </template>
         </article>
-      </section>
 
-      <section class="panel panel-wide">
-        <div class="panel-header">
-          <h2>Low Stock Risk Watchlist</h2>
-          <span>{lowStockRisk.length} items</span>
-        </div>
-        <template if:true={hasLowStockRisk}>
-          <div class="table-shell">
-            <table>
-              <thead>
-                <tr>
-                  <th>Product</th>
-                  <th>Warehouse</th>
-                  <th>Available</th>
-                  <th>Reorder</th>
-                  <th>Status</th>
-                  <th></th>
-                </tr>
-              </thead>
-              <tbody>
-                <template for:each={lowStockRiskRows} for:item="row">
-                  <tr key={row.id}>
-                    <td>{row.productName}</td>
-                    <td>{row.warehouseName}</td>
-                    <td>{row.availableQty}</td>
-                    <td>{row.reorderLevel}</td>
-                    <td>
-                      <span class={row.stockStatusClass}
-                        >{row.stockStatus}</span
-                      >
-                    </td>
-                    <td class="action-cell">
-                      <lightning-button
-                        label="View"
-                        data-id={row.id}
-                        onclick={handleViewInventory}
-                      ></lightning-button>
-                    </td>
-                  </tr>
-                </template>
-              </tbody>
-            </table>
+        <article class="panel">
+          <div class="panel-header">
+            <h2>Low Stock Risk Watchlist</h2>
+            <span>{lowStockRisk.length} items</span>
           </div>
-        </template>
-        <template if:false={hasLowStockRisk}>
-          <p class="empty">No immediate low-stock risk in current view.</p>
-        </template>
+          <template if:true={hasLowStockRisk}>
+            <div class="table-shell">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>Warehouse</th>
+                    <th>Available</th>
+                    <th>Reorder</th>
+                    <th>Status</th>
+                    <th></th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={lowStockRiskRows} for:item="row">
+                    <tr key={row.id}>
+                      <td>{row.productName}</td>
+                      <td>{row.warehouseName}</td>
+                      <td>{row.availableQty}</td>
+                      <td>{row.reorderLevel}</td>
+                      <td>
+                        <span class={row.stockStatusClass}
+                          >{row.stockStatus}</span
+                        >
+                      </td>
+                      <td class="action-cell">
+                        <lightning-button
+                          label="View"
+                          data-id={row.id}
+                          onclick={handleViewInventory}
+                        ></lightning-button>
+                      </td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+          </template>
+          <template if:false={hasLowStockRisk}>
+            <p class="empty">No immediate low-stock risk in current view.</p>
+          </template>
+        </article>
       </section>
     </template>
 

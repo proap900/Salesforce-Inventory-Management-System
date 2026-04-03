@@ -20,6 +20,14 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(
   pendingQueueSortDirection = "desc";
   recentDecisionsSortBy = "requestedDate";
   recentDecisionsSortDirection = "desc";
+  criticalStockSortBy = "productName";
+  criticalStockSortDirection = "asc";
+  criticalStockPageNumber = 1;
+  criticalStockPageSize = 10;
+  inventorySortBy = "productName";
+  inventorySortDirection = "asc";
+  inventoryPageNumber = 1;
+  inventoryPageSize = 10;
 
   @wire(getWarehouseStaffDashboard, { limitSize: 10 })
   wiredDashboard(value) {
@@ -101,8 +109,101 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(
     return this.criticalInventory.length > 0;
   }
 
-  get hasInventoryMonitor() {
-    return this.inventoryMonitor.length > 0;
+  get allInventory() {
+    // Use all inventory records from inventory monitor
+    return this.inventoryMonitor;
+  }
+
+  get sortedAllInventory() {
+    const sorted = sortRows(
+      this.allInventory,
+      this.inventorySortBy,
+      this.inventorySortDirection
+    );
+
+    const startIndex = (this.inventoryPageNumber - 1) * this.inventoryPageSize;
+    const endIndex = startIndex + this.inventoryPageSize;
+    return sorted.slice(startIndex, endIndex);
+  }
+
+  get totalInventoryRecords() {
+    return this.allInventory.length;
+  }
+
+  get totalInventoryPages() {
+    return Math.ceil(this.totalInventoryRecords / this.inventoryPageSize);
+  }
+
+  get canPreviousInventoryPage() {
+    return this.inventoryPageNumber > 1;
+  }
+
+  get canNextInventoryPage() {
+    return this.inventoryPageNumber < this.totalInventoryPages;
+  }
+
+  get canPreviousInventoryPaginationDisabled() {
+    return !this.canPreviousInventoryPage;
+  }
+
+  get canNextInventoryPaginationDisabled() {
+    return !this.canNextInventoryPage;
+  }
+
+  get inventoryStartRecord() {
+    return this.totalInventoryRecords === 0 ? 0 : (this.inventoryPageNumber - 1) * this.inventoryPageSize + 1;
+  }
+
+  get inventoryEndRecord() {
+    return Math.min(this.inventoryPageNumber * this.inventoryPageSize, this.totalInventoryRecords);
+  }
+
+  get hasAllInventory() {
+    return this.allInventory.length > 0;
+  }
+
+  get sortedCriticalStock() {
+    const sorted = sortRows(
+      this.criticalInventory,
+      this.criticalStockSortBy,
+      this.criticalStockSortDirection
+    );
+
+    const startIndex = (this.criticalStockPageNumber - 1) * this.criticalStockPageSize;
+    const endIndex = startIndex + this.criticalStockPageSize;
+    return sorted.slice(startIndex, endIndex);
+  }
+
+  get totalCriticalStockRecords() {
+    return this.criticalInventory.length;
+  }
+
+  get totalCriticalStockPages() {
+    return Math.ceil(this.totalCriticalStockRecords / this.criticalStockPageSize);
+  }
+
+  get canPreviousCriticalStockPage() {
+    return this.criticalStockPageNumber > 1;
+  }
+
+  get canNextCriticalStockPage() {
+    return this.criticalStockPageNumber < this.totalCriticalStockPages;
+  }
+
+  get canPreviousCriticalStockPaginationDisabled() {
+    return !this.canPreviousCriticalStockPage;
+  }
+
+  get canNextCriticalStockPaginationDisabled() {
+    return !this.canNextCriticalStockPage;
+  }
+
+  get criticalStockStartRecord() {
+    return this.totalCriticalStockRecords === 0 ? 0 : (this.criticalStockPageNumber - 1) * this.criticalStockPageSize + 1;
+  }
+
+  get criticalStockEndRecord() {
+    return Math.min(this.criticalStockPageNumber * this.criticalStockPageSize, this.totalCriticalStockRecords);
   }
 
   get canCreateRequest() {
@@ -283,6 +384,56 @@ export default class ImsWarehouseStaffHub extends NavigationMixin(
 
   handleEditInventory(event) {
     this.navigateToRecord(event.currentTarget.dataset.id, "edit");
+  }
+
+  handlePreviousInventoryPage() {
+    if (this.canPreviousInventoryPage) {
+      this.inventoryPageNumber--;
+    }
+  }
+
+  handleNextInventoryPage() {
+    if (this.canNextInventoryPage) {
+      this.inventoryPageNumber++;
+    }
+  }
+
+  handleSortAllInventory(event) {
+    const sortField = event.currentTarget.dataset.sort;
+    if (!sortField) return;
+
+    if (this.inventorySortBy === sortField) {
+      this.inventorySortDirection = this.inventorySortDirection === "asc" ? "desc" : "asc";
+    } else {
+      this.inventorySortBy = sortField;
+      this.inventorySortDirection = "asc";
+    }
+    this.inventoryPageNumber = 1;
+  }
+
+  handlePreviousCriticalStockPage() {
+    if (this.canPreviousCriticalStockPage) {
+      this.criticalStockPageNumber--;
+    }
+  }
+
+  handleNextCriticalStockPage() {
+    if (this.canNextCriticalStockPage) {
+      this.criticalStockPageNumber++;
+    }
+  }
+
+  handleSortCriticalStock(event) {
+    const sortField = event.currentTarget.dataset.sort;
+    if (!sortField) return;
+
+    if (this.criticalStockSortBy === sortField) {
+      this.criticalStockSortDirection = this.criticalStockSortDirection === "asc" ? "desc" : "asc";
+    } else {
+      this.criticalStockSortBy = sortField;
+      this.criticalStockSortDirection = "asc";
+    }
+    this.criticalStockPageNumber = 1;
   }
 
   navigateToObjectList(objectApiName) {

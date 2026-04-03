@@ -1,0 +1,157 @@
+<template>
+  <div class="slds-box slds-m-around_medium">
+    <div class="header-section">
+      <h2 class="slds-text-heading_medium slds-m-bottom_medium">
+        <lightning-icon
+          icon-name="custom:custom16"
+          size="small"
+        ></lightning-icon>
+        Warehouse Stock Availability
+      </h2>
+      <template if:true={productName}>
+        <p class="slds-text-body_regular slds-m-bottom_medium">
+          <strong>Product:</strong> {productName}
+        </p>
+      </template>
+    </div>
+
+    <template if:true={isLoading}>
+      <lightning-spinner
+        alternative-text="Loading"
+        size="small"
+      ></lightning-spinner>
+    </template>
+
+    <template if:true={error}>
+      <div class="slds-notify slds-notify_alert slds-alert_error" role="alert">
+        <h2 class="slds-text-heading_small slds-m-bottom_small">
+          Error Loading Inventory
+        </h2>
+        <p>{error}</p>
+      </div>
+    </template>
+
+    <template if:false={hasInventories}>
+      <template if:false={isLoading}>
+        <div class="slds-box slds-box_small slds-text-align_center">
+          <p class="slds-text-body_regular slds-text-color_weak">
+            No inventory records found for this product across warehouses.
+          </p>
+        </div>
+      </template>
+    </template>
+
+    <template if:true={isOutOfStock}>
+      <div
+        class="slds-notify slds-notify_alert slds-alert_warning out-of-stock-alert"
+        role="alert"
+      >
+        <lightning-icon
+          icon-name="utility:warning"
+          size="small"
+          class="slds-m-right_small"
+        ></lightning-icon>
+        <strong>OUT OF STOCK</strong>
+        <p class="slds-m-top_small">
+          This product is currently out of stock across all warehouses.
+        </p>
+      </div>
+    </template>
+
+    <template if:true={hasInventories}>
+      <!-- Summary Stats -->
+      <div class="slds-grid slds-wrap slds-m-bottom_large">
+        <div class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+          <div class="stat-card slds-box">
+            <div class="stat-label">Total Stock</div>
+            <div class="stat-value">{totalStock}</div>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+          <div class="stat-card slds-box">
+            <div class="stat-label">Reserved</div>
+            <div class="stat-value reserved">{totalReserved}</div>
+          </div>
+        </div>
+        <div class="slds-col slds-size_1-of-3 slds-m-bottom_small">
+          <div class="stat-card slds-box">
+            <div class="stat-label">Available</div>
+            <div class="stat-value available">{totalAvailable}</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Warehouse Details Table -->
+      <div class="table-container">
+        <table class="slds-table slds-table_striped slds-table_bordered">
+          <thead>
+            <tr class="slds-text-heading_label">
+              <th scope="col" class="slds-text-align_left">
+                <div class="slds-truncate">Warehouse</div>
+              </th>
+              <th scope="col" class="slds-text-align_right">
+                <div class="slds-truncate">Total Qty</div>
+              </th>
+              <th scope="col" class="slds-text-align_right">
+                <div class="slds-truncate">Reserved</div>
+              </th>
+              <th scope="col" class="slds-text-align_right">
+                <div class="slds-truncate">Available</div>
+              </th>
+              <th scope="col" class="slds-text-align_right">
+                <div class="slds-truncate">Reorder Level</div>
+              </th>
+              <th scope="col" class="slds-text-align_right">
+                <div class="slds-truncate">Max Level</div>
+              </th>
+              <th scope="col" class="slds-text-align_center">
+                <div class="slds-truncate">Status</div>
+              </th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={inventories} for:item="inv">
+              <tr key={inv.Id} class="inventory-row">
+                <td class="slds-text-align_left">
+                  <span class="slds-truncate" title={inv.warehouseName}>
+                    {inv.warehouseName}
+                  </span>
+                </td>
+                <td class="slds-text-align_right">
+                  <lightning-formatted-number
+                    value={inv.quantity}
+                  ></lightning-formatted-number>
+                </td>
+                <td class="slds-text-align_right">
+                  <lightning-formatted-number
+                    value={inv.reservedQty}
+                  ></lightning-formatted-number>
+                </td>
+                <td class="slds-text-align_right">
+                  <strong>
+                    <lightning-formatted-number
+                      value={inv.remainingQty}
+                    ></lightning-formatted-number>
+                  </strong>
+                </td>
+                <td class="slds-text-align_right">
+                  <lightning-formatted-number
+                    value={inv.reorderLevel}
+                  ></lightning-formatted-number>
+                </td>
+                <td class="slds-text-align_right">
+                  <lightning-formatted-number
+                    value={inv.maxLevel}
+                  ></lightning-formatted-number>
+                </td>
+                <td class="slds-text-align_center">
+                  <span class={inv.statusClass}>{inv.stockStatus}</span>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+    </template>
+  </div>
+</template>

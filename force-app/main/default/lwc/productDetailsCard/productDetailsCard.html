@@ -1,0 +1,109 @@
+<template>
+  <div class="product-details-container">
+    <!-- Loading State -->
+    <template if:true={isLoading}>
+      <div class="loading-state">
+        <lightning-spinner
+          alternative-text="Loading product details..."
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <!-- Error State -->
+    <template if:true={error}>
+      <div class="error-state">
+        <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+        <p class="error-text">{error}</p>
+      </div>
+    </template>
+
+    <!-- Data State -->
+    <template if:true={hasData}>
+      <div class="product-card">
+        <!-- Product Image Section -->
+        <div class="image-section">
+          <template if:true={productDetails.productImage}>
+            <img
+              src={productDetails.productImage}
+              alt={productDetails.productName}
+              class="product-image"
+            />
+          </template>
+          <template if:false={productDetails.productImage}>
+            <div class="image-placeholder">
+              <lightning-icon
+                icon-name="utility:product"
+                size="large"
+              ></lightning-icon>
+            </div>
+          </template>
+        </div>
+
+        <!-- Product Header -->
+        <div class="product-header">
+          <h3 class="product-name">{productDetails.productName}</h3>
+          <p class="product-sku">SKU: {productDetails.productId}</p>
+        </div>
+
+        <!-- Product Description -->
+        <template if:true={productDetails.productDescription}>
+          <div class="description-section">
+            <p class="description">{productDetails.productDescription}</p>
+          </div>
+        </template>
+
+        <!-- Pricing Section -->
+        <div class="section pricing-section">
+          <div class="price-row">
+            <div class="price-item">
+              <span class="price-label">Unit Price</span>
+              <span class="price-value">{formattedUnitPrice}</span>
+            </div>
+            <div class="price-item">
+              <span class="price-label">Sell Price</span>
+              <span class="price-value">{formattedPrice}</span>
+            </div>
+            <div class="price-item cost-price">
+              <span class="price-label">Cost Price</span>
+              <span class="price-value cost-price">{formattedCost}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Inventory Section -->
+        <div class="section inventory-section">
+          <div class="inventory-row">
+            <div class="inventory-item">
+              <span class="inventory-label">{quantityLabel}</span>
+              <span class="inventory-value">{productDetails.quantity}</span>
+            </div>
+            <div class="inventory-item">
+              <span class="inventory-label">{fulfillmentLabel}</span>
+              <span class="inventory-value">{fulfillmentQty}</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Status Badge -->
+        <div class="status-bar">
+          <span class={statusBadgeClassFull}>{statusBadgeText}</span>
+        </div>
+      </div>
+    </template>
+
+    <!-- Empty State -->
+    <template if:false={hasData}>
+      <template if:false={isLoading}>
+        <template if:false={error}>
+          <div class="empty-state">
+            <lightning-icon
+              icon-name="utility:info"
+              size="small"
+            ></lightning-icon>
+            <p>No product information available</p>
+          </div>
+        </template>
+      </template>
+    </template>
+  </div>
+</template>

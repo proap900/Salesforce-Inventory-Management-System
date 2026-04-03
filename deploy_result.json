@@ -1,0 +1,3034 @@
+ ›   Warning: @salesforce/cli update available from [92m2.127.2[39m to [92m2.128.5[39m.
+{
+  "status": 0,
+  "result": {
+    "checkOnly": false,
+    "completedDate": "2026-03-31T05:08:28.000Z",
+    "createdBy": "005dL00001iWOGf",
+    "createdByName": "Aayush Pandey",
+    "createdDate": "2026-03-31T05:08:18.000Z",
+    "details": {
+      "componentSuccesses": [
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Product__c",
+          "id": "00NdL00001ztQXhUAM",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Order__c",
+          "id": "00NdL0000234XvcUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Purchase_Order__c",
+          "id": "00NdL0000234XvqUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Warehouse__c",
+          "id": "00NdL00001zotjYUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory_Update__e.object",
+          "fullName": "Inventory_Update__e.Change_Type__c",
+          "id": "00NdL000023e1nSUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory_Update__e.object",
+          "fullName": "Inventory_Update__e.New_Quantity__c",
+          "id": "00NdL000023e1nTUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory_Update__e.object",
+          "fullName": "Inventory_Update__e.Product_SKU__c",
+          "id": "00NdL000023e1nUUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory_Update__e.object",
+          "fullName": "Inventory_Update__e.Warehouse_Id__c",
+          "id": "00NdL000023e1nVUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Available_Qty__c",
+          "id": "00NdL00001zsYlvUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Last_Count_Date__c",
+          "id": "00NdL00001zpsfUUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Max_Level__c",
+          "id": "00NdL00001zw0QbUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Quantity__c",
+          "id": "00NdL00001zuKlBUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Reorder_Level__c",
+          "id": "00NdL00001zqiqxUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Reserved_Qty__c",
+          "id": "00NdL00001zvjnxUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Stock_Status__c",
+          "id": "00NdL00001zrkViUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Amount__c",
+          "id": "00NdL0000234XvVUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Due_Date__c",
+          "id": "00NdL0000234XvWUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Invoice_Number__c",
+          "id": "00NdL0000234XvXUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Order__c",
+          "id": "00NdL0000234XvYUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Paid_Date__c",
+          "id": "00NdL0000234XvZUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Shipping_Address__c",
+          "id": "00NdL000026SP7cUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Shipping_City__c",
+          "id": "00NdL000026SP7dUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Shipping_Country__c",
+          "id": "00NdL000026SP7eUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Shipping_Postal_Code__c",
+          "id": "00NdL000026SP7fUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Shipping_State__c",
+          "id": "00NdL000026SP7gUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Status__c",
+          "id": "00NdL0000234XvaUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Tax__c",
+          "id": "00NdL0000234XvbUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.Total__c",
+          "id": "00NdL0000234Xw4UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Is_Fulfilled__c",
+          "id": "00NdL0000234Xw5UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Line_Total__c",
+          "id": "00NdL0000234Xw6UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Product__c",
+          "id": "00NdL0000234XvdUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Quantity__c",
+          "id": "00NdL0000234XveUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Reserved__c",
+          "id": "00NdL0000234XvfUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Shipped_Qty__c",
+          "id": "00NdL0000234XvgUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Unit_Price_Info__c",
+          "id": "00NdL000025jgTpUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Unit_Price_Live__c",
+          "id": "00NdL000025jL62UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Unit_Price__c",
+          "id": "00NdL0000234XvhUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Customer_Email__c",
+          "id": "00NdL0000234XviUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Customer_Name__c",
+          "id": "00NdL0000234XvjUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Fulfillment_Status__c",
+          "id": "00NdL0000234Xw7UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Invoice_Generated__c",
+          "id": "00NdL000023jIneUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Order_Date__c",
+          "id": "00NdL0000234XvkUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Order_Number__c",
+          "id": "00NdL0000234XvlUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Shipping_Address__c",
+          "id": "00NdL000026SP7hUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Shipping_City__c",
+          "id": "00NdL000026SP7iUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Shipping_Country__c",
+          "id": "00NdL000026SP7jUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Shipping_Method__c",
+          "id": "00NdL0000234XvmUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Shipping_Postal_Code__c",
+          "id": "00NdL000026SP7kUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Shipping_State__c",
+          "id": "00NdL000026SP7lUAG",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Status__c",
+          "id": "00NdL0000234XvnUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Warehouse__c",
+          "id": "00NdL0000234XvoUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Is_Fully_Received__c",
+          "id": "00NdL0000234Xw8UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Line_Total__c",
+          "id": "00NdL0000234Xw9UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Product__c",
+          "id": "00NdL0000234XvpUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Quantity__c",
+          "id": "00NdL0000234XvrUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Received_Qty__c",
+          "id": "00NdL0000234XvsUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Unit_Price__c",
+          "id": "00NdL0000234XvtUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Category__c",
+          "id": "00NdL00001zmoOgUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Cost_Price__c",
+          "id": "00NdL00001zmp4bUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Description__c",
+          "id": "00NdL00001zlo5mUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Image__c",
+          "id": "00NdL00001zji8bUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Is_Active__c",
+          "id": "00NdL00001zn3FdUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Margin__c",
+          "id": "00NdL00001zmpxRUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.SKU__c",
+          "id": "00NdL00001zlbgQUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Selling_Price__c",
+          "id": "00NdL00001zmpCfUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Unit_of_Measure__c",
+          "id": "00NdL00001zikwPUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Approved_By__c",
+          "id": "00NdL0000234XvuUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Approved_Date__c",
+          "id": "00NdL0000234XvvUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Expected_Date__c",
+          "id": "00NdL0000234XvwUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Order_Date__c",
+          "id": "00NdL0000234XvxUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.PO_Number__c",
+          "id": "00NdL0000234XvyUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Status__c",
+          "id": "00NdL0000234XvzUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Supplier__c",
+          "id": "00NdL0000234Xw0UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Warehouse__c",
+          "id": "00NdL0000234Xw1UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Approval_Status__c",
+          "id": "00NdL000024kUfhUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Approved_By__c",
+          "id": "00NdL000024kUfiUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Approved_Date__c",
+          "id": "00NdL000024kUfjUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Inventory__c",
+          "id": "00NdL000024kUfkUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Manager_Remarks__c",
+          "id": "00NdL000024kUflUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Out_Reason__c",
+          "id": "00NdL000024kUfmUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Quantity__c",
+          "id": "00NdL000024kUfnUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Reference__c",
+          "id": "00NdL000024kUfoUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Requested_By__c",
+          "id": "00NdL000024kUfpUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Requested_Date__c",
+          "id": "00NdL000024kUfqUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Source_Type__c",
+          "id": "00NdL000024kUfrUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Staff_Reason__c",
+          "id": "00NdL000024kUfsUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Stock_Transaction__c",
+          "id": "00NdL000024jRpXUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.To_Inventory__c",
+          "id": "00NdL000026OvlRUAS",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.Type__c",
+          "id": "00NdL000024kUftUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Dest_Warehouse__c",
+          "id": "00NdL000022jImbUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Inventory__c",
+          "id": "00NdL000022h4NAUAY",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Notes__c",
+          "id": "00NdL000022ktKHUAY",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Performed_By__c",
+          "id": "00NdL000022dxxNUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Quantity__c",
+          "id": "00NdL000022j3cHUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Source_Warehouse__c",
+          "id": "00NdL000022fYzgUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Transaction_Date__c",
+          "id": "00NdL000022kgjdUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Transaction_Number__c",
+          "id": "00NdL000022gvKgUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Type__c",
+          "id": "00NdL000022izaHUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Address__c",
+          "id": "00NdL000022tKlVUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Contact_Person__c",
+          "id": "00NdL000022kquIUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Email__c",
+          "id": "00NdL000022n0zBUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Is_Active__c",
+          "id": "00NdL000022s78tUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Lead_Time_Days__c",
+          "id": "00NdL000022tPd7UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Phone__c",
+          "id": "00NdL000022s4A8UAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.Rating__c",
+          "id": "00NdL000022qhI2UAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Capacity__c",
+          "id": "00NdL00001zojPjUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Geolocation__c",
+          "id": "00NdL00001zmb9qUAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Is_Active__c",
+          "id": "00NdL00001zuvmLUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Location__c",
+          "id": "00NdL00001zkV6qUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Manager__c",
+          "id": "00NdL00001zogDjUAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Utilization_Pct__c",
+          "id": "00NdL00001znj82UAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Fulfilled_Line_Count__c",
+          "id": "00NdL0000234Xw2UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Line_Count__c",
+          "id": "00NdL0000234Xw3UAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Total_Amount__c",
+          "id": "00NdL0000234XwAUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Total_Ordered_Qty__c",
+          "id": "00NdL000025TLYDUA4",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Total_Shipped_Qty__c",
+          "id": "00NdL000025TLYEUA4",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.PO_Line_Count__c",
+          "id": "00NdL000025TLYFUA4",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Total_Amount__c",
+          "id": "00NdL0000234XwBUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Total_Ordered_Qty__c",
+          "id": "00NdL000025TLYGUA4",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Total_Received_Qty__c",
+          "id": "00NdL000025TLYHUA4",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomField",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.Current_Utilization__c",
+          "id": "00NdL00001zuADyUAM",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory_Update__e.object",
+          "fullName": "Inventory_Update__e",
+          "id": "01IdL00000DpjrdUAB",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c",
+          "id": "01IdL00000DjamDUAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c",
+          "id": "01IdL00000DjbOvUAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c",
+          "id": "01IdL00000DomBdUAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c",
+          "id": "01IdL00000DjaxVUAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c",
+          "id": "01IdL00000DjauHUAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c",
+          "id": "01IdL00000DjaKnUAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c",
+          "id": "01IdL00000DjasfUAB",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c",
+          "id": "01IdL00000DvKFRUA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c",
+          "id": "01IdL00000DjapRUAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c",
+          "id": "01IdL00000Djar3UAB",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CustomObject",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c",
+          "id": "01IdL00000DjaflUAB",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CompactLayout",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.IMS_Inventory_Compact",
+          "id": "0AHdL000004bzWrWAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CompactLayout",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.IMS_Product_Compact",
+          "id": "0AHdL000004bzWsWAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CompactLayout",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.IMS_PO_Compact",
+          "id": "0AHdL000004bzWtWAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CompactLayout",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.IMS_Stock_Txn_Compact",
+          "id": "0AHdL000004bzWuWAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CompactLayout",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Supplier__c.object",
+          "fullName": "Supplier__c.IMS_Supplier_Compact",
+          "id": "0AHdL000004bzWvWAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "CompactLayout",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.IMS_Warehouse_Compact",
+          "id": "0AHdL000004bzWwWAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Quantity_must_not_be_null_or_negative",
+          "id": "03ddL000009zxcHQAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.Reserved_qty_less_or_equal_to_quantity",
+          "id": "03ddL000009zxsPQAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Product_change_blocked_after_fulfillment",
+          "id": "03ddL00000A7OMPQA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Product_must_have_selling_price",
+          "id": "03ddL00000A7NmvQAF",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Quantity_Cannot_Change_After_Shipping",
+          "id": "03ddL00000A7anNQAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Quantity_must_be_greater_than_zero",
+          "id": "03ddL00000A7FZFQA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.Shipped_Qty_Cannot_Exceed_Ordered",
+          "id": "03ddL00000A7anOQAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.UnitPrice_matches_sell_price",
+          "id": "03ddL00000A7NmwQAF",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Address_Required_For_Invoice",
+          "id": "03ddL00000AAWqTQAX",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Customer_Name_required",
+          "id": "03ddL00000A1TILQA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.Order_Fulfillment_Lock",
+          "id": "03ddL00000A7anPQAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.Required_line_fields",
+          "id": "03ddL00000A60VpQAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.Display_an_error_if_sp_is_less_than_cp",
+          "id": "03ddL000009znmbQAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.SKU_format",
+          "id": "03ddL000009znMnQAI",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Expected_Date_not_before_Order_Date",
+          "id": "03ddL00000A1TIMQA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.Required_procurement_fields",
+          "id": "03ddL00000A60VqQAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.approver_details_required_on_approval",
+          "id": "03ddL00000A40TVQAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.manager_remarks_required_on_decision",
+          "id": "03ddL00000A40TWQAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.no_sales_fulfillment_reason",
+          "id": "03ddL00000A40TXQAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.out_reason_not_allowed_for_in",
+          "id": "03ddL00000A6YCYQA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.out_reason_required_for_out",
+          "id": "03ddL00000A40TYQAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.quantity_must_be_positive",
+          "id": "03ddL00000A40TZQAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.request_cannot_use_purchase_order_source",
+          "id": "03ddL00000A40TaQAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.source_not_allowed_for_out",
+          "id": "03ddL00000A6YCZQA3",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.source_required_for_in",
+          "id": "03ddL00000A40TbQAJ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.Quantity_must_not_be_null_or_negative",
+          "id": "03ddL00000A12GXQAZ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ValidationRule",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction__c.object",
+          "fullName": "Stock_Transaction__c.source_destination_validation",
+          "id": "03ddL00000A14lNQAR",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Inventory__c.object",
+          "fullName": "Inventory__c.All_Inventories",
+          "id": "00BdL000014iSyfUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Invoice__c.object",
+          "fullName": "Invoice__c.All_Invoices",
+          "id": "00BdL000014nNOrUAM",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order_Line_Item__c.object",
+          "fullName": "Order_Line_Item__c.All_Order_Line_Items",
+          "id": "00BdL000014hkuUUAQ",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Order__c.object",
+          "fullName": "Order__c.All_Orders",
+          "id": "00BdL000014i731UAA",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/PO_Line__c.object",
+          "fullName": "PO_Line__c.All",
+          "id": "00BdL000014iKrRUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Product__c.object",
+          "fullName": "Product__c.All",
+          "id": "00BdL000014i1AXUAY",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Purchase_Order__c.object",
+          "fullName": "Purchase_Order__c.All_Purchase_Orders",
+          "id": "00BdL000014iT3VUAU",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Stock_Transaction_Request__c.object",
+          "fullName": "Stock_Transaction_Request__c.All_Stock_Requests",
+          "id": "00BdL000014mEibUAE",
+          "success": true
+        },
+        {
+          "changed": false,
+          "componentType": "ListView",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "objects/Warehouse__c.object",
+          "fullName": "Warehouse__c.All_Warehouses",
+          "id": "00BdL000014iT0HUAU",
+          "success": true
+        },
+        {
+          "changed": true,
+          "componentType": "",
+          "created": false,
+          "createdDate": "2026-03-31T05:08:28.000Z",
+          "deleted": false,
+          "fileName": "package.xml",
+          "fullName": "package.xml",
+          "success": true
+        }
+      ],
+      "runTestResult": {
+        "numFailures": 0,
+        "numTestsRun": 0,
+        "totalTime": 0,
+        "codeCoverage": [],
+        "codeCoverageWarnings": [],
+        "failures": [],
+        "flowCoverage": [],
+        "flowCoverageWarnings": [],
+        "successes": []
+      },
+      "componentFailures": []
+    },
+    "done": true,
+    "id": "0AfdL00000YDuQbSAL",
+    "ignoreWarnings": false,
+    "lastModifiedDate": "2026-03-31T05:08:28.000Z",
+    "numberComponentErrors": 0,
+    "numberComponentsDeployed": 175,
+    "numberComponentsTotal": 175,
+    "numberFiles": "14",
+    "numberTestErrors": 0,
+    "numberTestsCompleted": 0,
+    "numberTestsTotal": 0,
+    "rollbackOnError": true,
+    "runTestsEnabled": false,
+    "startDate": "2026-03-31T05:08:20.000Z",
+    "status": "Succeeded",
+    "success": true,
+    "zipSize": 24218,
+    "files": [
+      {
+        "fullName": "Inventory__c.IMS_Inventory_Compact",
+        "type": "CompactLayout",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/compactLayouts/IMS_Inventory_Compact.compactLayout-meta.xml"
+      },
+      {
+        "fullName": "Product__c.IMS_Product_Compact",
+        "type": "CompactLayout",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/compactLayouts/IMS_Product_Compact.compactLayout-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.IMS_PO_Compact",
+        "type": "CompactLayout",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/compactLayouts/IMS_PO_Compact.compactLayout-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.IMS_Stock_Txn_Compact",
+        "type": "CompactLayout",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/compactLayouts/IMS_Stock_Txn_Compact.compactLayout-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.IMS_Supplier_Compact",
+        "type": "CompactLayout",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/compactLayouts/IMS_Supplier_Compact.compactLayout-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.IMS_Warehouse_Compact",
+        "type": "CompactLayout",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/compactLayouts/IMS_Warehouse_Compact.compactLayout-meta.xml"
+      },
+      {
+        "fullName": "Inventory_Update__e.Change_Type__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory_Update__e/fields/Change_Type__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory_Update__e.New_Quantity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory_Update__e/fields/New_Quantity__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory_Update__e.Product_SKU__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory_Update__e/fields/Product_SKU__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory_Update__e.Warehouse_Id__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory_Update__e/fields/Warehouse_Id__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Available_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Available_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Last_Count_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Last_Count_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Max_Level__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Max_Level__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Product__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Product__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Quantity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Quantity__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Reorder_Level__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Reorder_Level__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Reserved_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Reserved_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Stock_Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Stock_Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Warehouse__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/fields/Warehouse__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Amount__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Amount__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Due_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Due_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Invoice_Number__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Invoice_Number__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Order__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Order__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Paid_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Paid_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Shipping_Address__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Shipping_Address__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Shipping_City__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Shipping_City__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Shipping_Country__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Shipping_Country__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Shipping_Postal_Code__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Shipping_Postal_Code__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Shipping_State__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Shipping_State__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Tax__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Tax__c.field-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.Total__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/fields/Total__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Is_Fulfilled__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Is_Fulfilled__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Line_Total__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Line_Total__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Order__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Order__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Product__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Product__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Quantity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Quantity__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Reserved__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Reserved__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Shipped_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Shipped_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Unit_Price_Info__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Unit_Price_Info__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Unit_Price_Live__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Unit_Price_Live__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Unit_Price__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/fields/Unit_Price__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Customer_Email__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Customer_Email__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Customer_Name__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Customer_Name__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Fulfilled_Line_Count__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Fulfilled_Line_Count__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Fulfillment_Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Fulfillment_Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Invoice_Generated__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Invoice_Generated__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Line_Count__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Line_Count__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Order_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Order_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Order_Number__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Order_Number__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Shipping_Address__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Shipping_Address__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Shipping_City__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Shipping_City__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Shipping_Country__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Shipping_Country__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Shipping_Method__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Shipping_Method__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Shipping_Postal_Code__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Shipping_Postal_Code__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Shipping_State__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Shipping_State__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Total_Amount__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Total_Amount__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Total_Ordered_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Total_Ordered_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Total_Shipped_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Total_Shipped_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Warehouse__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/fields/Warehouse__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Is_Fully_Received__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Is_Fully_Received__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Line_Total__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Line_Total__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Product__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Product__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Purchase_Order__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Purchase_Order__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Quantity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Quantity__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Received_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Received_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Unit_Price__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/fields/Unit_Price__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Category__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Category__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Cost_Price__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Cost_Price__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Description__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Description__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Image__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Image__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Is_Active__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Is_Active__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Margin__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Margin__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.SKU__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/SKU__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Selling_Price__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Selling_Price__c.field-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Unit_of_Measure__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/fields/Unit_of_Measure__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Approved_By__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Approved_By__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Approved_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Approved_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Expected_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Expected_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Order_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Order_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.PO_Line_Count__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/PO_Line_Count__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.PO_Number__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/PO_Number__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Supplier__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Supplier__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Total_Amount__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Total_Amount__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Total_Ordered_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Total_Ordered_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Total_Received_Qty__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Total_Received_Qty__c.field-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Warehouse__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/fields/Warehouse__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Approval_Status__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Approval_Status__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Approved_By__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Approved_By__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Approved_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Approved_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Inventory__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Inventory__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Manager_Remarks__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Manager_Remarks__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Out_Reason__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Out_Reason__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Quantity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Quantity__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Reference__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Reference__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Requested_By__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Requested_By__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Requested_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Requested_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Source_Type__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Source_Type__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Staff_Reason__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Staff_Reason__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Stock_Transaction__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Stock_Transaction__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.To_Inventory__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/To_Inventory__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.Type__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/fields/Type__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Dest_Warehouse__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Dest_Warehouse__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Inventory__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Inventory__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Notes__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Notes__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Performed_By__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Performed_By__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Quantity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Quantity__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Source_Warehouse__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Source_Warehouse__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Transaction_Date__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Transaction_Date__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Transaction_Number__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Transaction_Number__c.field-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Type__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/fields/Type__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Address__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Address__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Contact_Person__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Contact_Person__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Email__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Email__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Is_Active__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Is_Active__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Lead_Time_Days__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Lead_Time_Days__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Phone__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Phone__c.field-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c.Rating__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/fields/Rating__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Capacity__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Capacity__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Current_Utilization__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Current_Utilization__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Geolocation__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Geolocation__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Is_Active__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Is_Active__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Location__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Location__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Manager__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Manager__c.field-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.Utilization_Pct__c",
+        "type": "CustomField",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/fields/Utilization_Pct__c.field-meta.xml"
+      },
+      {
+        "fullName": "Inventory_Update__e",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory_Update__e/Inventory_Update__e.object-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/Inventory__c.object-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/Invoice__c.object-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/Order_Line_Item__c.object-meta.xml"
+      },
+      {
+        "fullName": "Order__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/Order__c.object-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/PO_Line__c.object-meta.xml"
+      },
+      {
+        "fullName": "Product__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/Product__c.object-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/Purchase_Order__c.object-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/Stock_Transaction_Request__c.object-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/Stock_Transaction__c.object-meta.xml"
+      },
+      {
+        "fullName": "Supplier__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Supplier__c/Supplier__c.object-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c",
+        "type": "CustomObject",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/Warehouse__c.object-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.All_Inventories",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/listViews/All_Inventories.listView-meta.xml"
+      },
+      {
+        "fullName": "Invoice__c.All_Invoices",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Invoice__c/listViews/All_Invoices.listView-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.All_Order_Line_Items",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/listViews/All_Order_Line_Items.listView-meta.xml"
+      },
+      {
+        "fullName": "Order__c.All_Orders",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/listViews/All_Orders.listView-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.All",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/listViews/All.listView-meta.xml"
+      },
+      {
+        "fullName": "Product__c.All",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/listViews/All.listView-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.All_Purchase_Orders",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/listViews/All_Purchase_Orders.listView-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.All_Stock_Requests",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/listViews/All_Stock_Requests.listView-meta.xml"
+      },
+      {
+        "fullName": "Warehouse__c.All_Warehouses",
+        "type": "ListView",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Warehouse__c/listViews/All_Warehouses.listView-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Quantity_must_not_be_null_or_negative",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/validationRules/Quantity_must_not_be_null_or_negative.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Inventory__c.Reserved_qty_less_or_equal_to_quantity",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Inventory__c/validationRules/Reserved_qty_less_or_equal_to_quantity.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Product_change_blocked_after_fulfillment",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/validationRules/Product_change_blocked_after_fulfillment.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Product_must_have_selling_price",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/validationRules/Product_must_have_selling_price.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Quantity_Cannot_Change_After_Shipping",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/validationRules/Quantity_Cannot_Change_After_Shipping.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Quantity_must_be_greater_than_zero",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/validationRules/Quantity_must_be_greater_than_zero.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.Shipped_Qty_Cannot_Exceed_Ordered",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/validationRules/Shipped_Qty_Cannot_Exceed_Ordered.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order_Line_Item__c.UnitPrice_matches_sell_price",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order_Line_Item__c/validationRules/UnitPrice_matches_sell_price.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Address_Required_For_Invoice",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/validationRules/Address_Required_For_Invoice.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Customer_Name_required",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/validationRules/Customer_Name_required.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Order__c.Order_Fulfillment_Lock",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Order__c/validationRules/Order_Fulfillment_Lock.validationRule-meta.xml"
+      },
+      {
+        "fullName": "PO_Line__c.Required_line_fields",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/PO_Line__c/validationRules/Required_line_fields.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Product__c.Display_an_error_if_sp_is_less_than_cp",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/validationRules/Display_an_error_if_sp_is_less_than_cp.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Product__c.SKU_format",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Product__c/validationRules/SKU_format.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Expected_Date_not_before_Order_Date",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/validationRules/Expected_Date_not_before_Order_Date.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Purchase_Order__c.Required_procurement_fields",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Purchase_Order__c/validationRules/Required_procurement_fields.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.approver_details_required_on_approval",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/approver_details_required_on_approval.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.manager_remarks_required_on_decision",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/manager_remarks_required_on_decision.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.no_sales_fulfillment_reason",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/no_sales_fulfillment_reason.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.out_reason_not_allowed_for_in",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/out_reason_not_allowed_for_in.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.out_reason_required_for_out",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/out_reason_required_for_out.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.quantity_must_be_positive",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/quantity_must_be_positive.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.request_cannot_use_purchase_order_source",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/request_cannot_use_purchase_order_source.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.source_not_allowed_for_out",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/source_not_allowed_for_out.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction_Request__c.source_required_for_in",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction_Request__c/validationRules/source_required_for_in.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.Quantity_must_not_be_null_or_negative",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/validationRules/Quantity_must_not_be_null_or_negative.validationRule-meta.xml"
+      },
+      {
+        "fullName": "Stock_Transaction__c.source_destination_validation",
+        "type": "ValidationRule",
+        "state": "Unchanged",
+        "filePath": "/Users/proap/Documents/Salesforce/IMS/IMS/Inventory Management System/force-app/main/default/objects/Stock_Transaction__c/validationRules/source_destination_validation.validationRule-meta.xml"
+      }
+    ],
+    "zipFileCount": 13,
+    "deployUrl": "https://orgfarm-fad349470c-dev-ed.develop.my.salesforce.com/lightning/setup/DeployStatus/page?address=%2Fchangemgmt%2FmonitorDeploymentsDetails.apexp%3FasyncId%3D0AfdL00000YDuQbSAL%26retURL%3D%252Fchangemgmt%252FmonitorDeployment.apexp"
+  },
+  "warnings": []
+}

@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Edit_When_Order_Fulfilled</fullName>
+    <active>true</active>
+    <description>Prevents editing of Order Line Items when parent Order is Fulfilled</description>
+    <errorConditionFormula>AND(
+        NOT(ISNEW()),
+        OR(
+            TEXT(Order__r.Status__c) = &quot;Fulfilled&quot;,
+            TEXT(Order__r.Status__c) = &quot;Partially Fulfilled&quot;,
+            TEXT(Order__r.Status__c) = &quot;Cancelled&quot;
+        )
+    )</errorConditionFormula>
+    <errorMessage>Order Line Items cannot be edited after the Order has been Fulfilled, Partially Fulfilled, or Cancelled. To make changes, please create a new order or contact your administrator.</errorMessage>
+</ValidationRule>

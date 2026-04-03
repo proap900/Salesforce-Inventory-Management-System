@@ -24,6 +24,8 @@ export default class ImsSalesOfficerHub extends NavigationMixin(
   isLoading = true;
   orderSortBy = "orderDate";
   orderSortDirection = "desc";
+  orderPageNumber = 1;
+  orderPageSize = 10;
   invoiceSortBy = "dueDate";
   invoiceSortDirection = "asc";
   lastRefreshedAt;
@@ -124,11 +126,17 @@ export default class ImsSalesOfficerHub extends NavigationMixin(
   }
 
   get sortedOrderPipeline() {
-    return sortRows(
+    const sorted = sortRows(
       this.orderPipeline,
       this.orderSortBy,
       this.orderSortDirection
-    ).map((row) => {
+    );
+
+    const startIndex = (this.orderPageNumber - 1) * this.orderPageSize;
+    const endIndex = startIndex + this.orderPageSize;
+    const paginated = sorted.slice(startIndex, endIndex);
+
+    return paginated.map((row) => {
       const lineItems = this.orderLineItems[row.id] || [];
       return {
         ...row,
@@ -142,6 +150,38 @@ export default class ImsSalesOfficerHub extends NavigationMixin(
         lineItemsCount: lineItems.length
       };
     });
+  }
+
+  get totalOrderRecords() {
+    return this.orderPipeline.length;
+  }
+
+  get totalOrderPages() {
+    return Math.ceil(this.totalOrderRecords / this.orderPageSize);
+  }
+
+  get canPreviousOrderPage() {
+    return this.orderPageNumber > 1;
+  }
+
+  get canNextOrderPage() {
+    return this.orderPageNumber < this.totalOrderPages;
+  }
+
+  get canPreviousOrderPaginationDisabled() {
+    return !this.canPreviousOrderPage;
+  }
+
+  get canNextOrderPaginationDisabled() {
+    return !this.canNextOrderPage;
+  }
+
+  get orderStartRecord() {
+    return this.totalOrderRecords === 0 ? 0 : (this.orderPageNumber - 1) * this.orderPageSize + 1;
+  }
+
+  get orderEndRecord() {
+    return Math.min(this.orderPageNumber * this.orderPageSize, this.totalOrderRecords);
   }
 
   get invoiceWorklist() {
@@ -384,6 +424,7 @@ export default class ImsSalesOfficerHub extends NavigationMixin(
         ? "desc"
         : "asc";
     this.orderSortBy = field;
+    this.orderPageNumber = 1;
   }
 
   handleSortInvoices(event) {
@@ -393,6 +434,18 @@ export default class ImsSalesOfficerHub extends NavigationMixin(
         ? "desc"
         : "asc";
     this.invoiceSortBy = field;
+  }
+
+  handlePreviousOrderPage() {
+    if (this.canPreviousOrderPage) {
+      this.orderPageNumber--;
+    }
+  }
+
+  handleNextOrderPage() {
+    if (this.canNextOrderPage) {
+      this.orderPageNumber++;
+    }
   }
 
   handleNewOrder() {

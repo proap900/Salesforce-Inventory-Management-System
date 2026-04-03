@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Cannot_Edit_Approved_or_Received_PO</fullName>
+    <active>true</active>
+    <description>Prevents editing of Purchase Orders once they have been Approved or Received</description>
+    <errorConditionFormula>AND(
+        NOT(ISNEW()),
+        OR(
+            ISPICKVAL(Status__c, &quot;Approved&quot;),
+            ISPICKVAL(Status__c, &quot;Received&quot;),
+            ISPICKVAL(Status__c, &quot;Closed&quot;),
+            ISPICKVAL(Status__c, &quot;Cancelled&quot;)
+        )
+    )</errorConditionFormula>
+    <errorMessage>This Purchase Order cannot be edited because it has been Approved, Received, Closed, or Cancelled. To make changes, please create a new PO or contact your administrator.</errorMessage>
+</ValidationRule>

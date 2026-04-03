@@ -200,6 +200,39 @@ public with sharing class OrderLineItemTriggerHandler {
     // Future enhancement: Add additional after-update logic here if needed
   }
 
+  public static void handleBeforeDelete(List<Order_Line_Item__c> oldLineItems) {
+    if (oldLineItems == null || oldLineItems.isEmpty()) {
+      return;
+    }
+
+    Set<Id> orderIds = new Set<Id>();
+    for (Order_Line_Item__c lineItem : oldLineItems) {
+      if (lineItem.Order__c != null) {
+        orderIds.add(lineItem.Order__c);
+      }
+    }
+
+    Map<Id, Order__c> orderById = new Map<Id, Order__c>();
+    if (!orderIds.isEmpty()) {
+      orderById = new Map<Id, Order__c>(
+        [SELECT Id, Status__c FROM Order__c WHERE Id IN :orderIds]
+      );
+    }
+
+    for (Order_Line_Item__c lineItem : oldLineItems) {
+      Order__c parentOrder = orderById.get(lineItem.Order__c);
+      if (parentOrder != null) {
+        if (parentOrder.Status__c == 'Fulfilled' || parentOrder.Status__c == 'Cancelled') {
+          lineItem.addError(
+            'Cannot delete Order Line Items when the parent Order has status: ' +
+              parentOrder.Status__c +
+              '. Line items cannot be deleted from fulfilled or cancelled orders.'
+          );
+        }
+      }
+    }
+  }
+
   private static String buildInventoryKey(Id productId, Id warehouseId) {
     return String.valueOf(productId) + ':' + String.valueOf(warehouseId);
   }

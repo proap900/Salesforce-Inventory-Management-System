@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>dest_warehouse_required_for_transfer</fullName>
+    <active>true</active>
+    <errorConditionFormula>AND(
+    ISPICKVAL(Type__c, "Transfer"),
+    ISBLANK(Dest_Warehouse__c)
+)</errorConditionFormula>
+    <errorMessage>Destination Warehouse is mandatory for transfer requests.</errorMessage>
+</ValidationRule>

@@ -50,23 +50,25 @@ public with sharing class InventoryService {
       if (txn.Inventory__c != null) {
         inventoryIds.add(txn.Inventory__c);
       }
-      // For transfer transactions, also track destination inventory
-      if (txn.Dest_Warehouse__c != null && txn.Type__c == 'Transfer') {
-        // Note: Transfer type transactions need additional logic to identify destination inventory
-        // This would typically be handled via a lookup field To_Inventory__c if added
+      // For transfer transactions, track destination inventory if provided
+      if (txn.Type__c == 'Transfer' && txn.To_Inventory__c != null) {
+        toInventoryIds.add(txn.To_Inventory__c);
       }
     }
 
-    if (inventoryIds.isEmpty()) {
+    // Fetch all inventory records (both source and destination)
+    Set<Id> allInventoryIds = new Set<Id>(inventoryIds);
+    allInventoryIds.addAll(toInventoryIds);
+
+    if (allInventoryIds.isEmpty()) {
       return;
     }
 
-    // Fetch current inventory records
     Map<Id, Inventory__c> inventoriesById = new Map<Id, Inventory__c>(
       [
         SELECT Id, Quantity__c, Reserved_Qty__c, Available_Qty__c
         FROM Inventory__c
-        WHERE Id IN :inventoryIds
+        WHERE Id IN :allInventoryIds
       ]
     );
 
@@ -90,6 +92,14 @@ public with sharing class InventoryService {
       } else if (txn.Type__c == 'Transfer') {
         // Transfer Out: Decrease from source inventory
         inv.Quantity__c = Math.max(0, currentQty - txnQty);
+
+        // Transfer In: Increase destination inventory if specified
+        if (txn.To_Inventory__c != null && inventoriesById.containsKey(txn.To_Inventory__c)) {
+          Inventory__c destInv = inventoriesById.get(txn.To_Inventory__c);
+          Decimal destCurrentQty = destInv.Quantity__c == null ? 0 : destInv.Quantity__c;
+          destInv.Quantity__c = destCurrentQty + txnQty;
+          inventoriesToUpdate.add(destInv);
+        }
       }
 
       inventoriesToUpdate.add(inv);
@@ -99,88 +109,94 @@ public with sharing class InventoryService {
       update inventoriesToUpdate;
     }
 
-    // Handle Transfer destination inventory updates
+    // Handle Transfer destination inventory auto-matching (if no explicit To_Inventory__c)
     handleTransferDestinations(newTransactions);
   }
 
   /**
    * @description Handles inventory quantity updates for transfer destination warehouses
-   * @param transferTransactions Stock transactions of type 'Transfer'
+   * Automatically matches destination inventory by Product + Destination Warehouse (fallback for transfers without explicit To_Inventory__c)
+   * @param transferTransactions Stock transactions to process
    */
   private static void handleTransferDestinations(
     List<Stock_Transaction__c> transferTransactions
   ) {
-    // Filter only transfer type transactions with destination warehouse
-    List<Stock_Transaction__c> transfers = new List<Stock_Transaction__c>();
-    Set<Id> destWarehouseIds = new Set<Id>();
+    // Filter only transfer type transactions without explicit To_Inventory__c
+    // that have a destination warehouse
+    List<Stock_Transaction__c> autoMatchTransfers = new List<Stock_Transaction__c>();
+    Set<Id> sourceInventoryIds = new Set<Id>();
 
     for (Stock_Transaction__c txn : transferTransactions) {
-      if (txn.Type__c == 'Transfer' && txn.Dest_Warehouse__c != null) {
-        transfers.add(txn);
+      if (txn.Type__c == 'Transfer' &&
+          txn.Dest_Warehouse__c != null &&
+          txn.To_Inventory__c == null &&
+          txn.Inventory__c != null) {
+        autoMatchTransfers.add(txn);
+        sourceInventoryIds.add(txn.Inventory__c);
+      }
+    }
+
+    if (autoMatchTransfers.isEmpty()) {
+      return;
+    }
+
+    // Fetch source inventory records to get product information
+    Map<Id, Inventory__c> sourceInventoriesById = new Map<Id, Inventory__c>(
+      [
+        SELECT Id, Product__c, Warehouse__c
+        FROM Inventory__c
+        WHERE Id IN :sourceInventoryIds
+      ]
+    );
+
+    // Build queries for destination inventories
+    Set<Id> destProductIds = new Set<Id>();
+    Set<Id> destWarehouseIds = new Set<Id>();
+
+    for (Stock_Transaction__c txn : autoMatchTransfers) {
+      if (sourceInventoriesById.containsKey(txn.Inventory__c)) {
+        Inventory__c srcInv = sourceInventoriesById.get(txn.Inventory__c);
+        if (srcInv.Product__c != null) {
+          destProductIds.add(srcInv.Product__c);
+        }
+      }
+      if (txn.Dest_Warehouse__c != null) {
         destWarehouseIds.add(txn.Dest_Warehouse__c);
       }
     }
 
-    if (transfers.isEmpty()) {
+    if (destProductIds.isEmpty() || destWarehouseIds.isEmpty()) {
       return;
     }
 
-    // Get destination inventory records (Product + Destination Warehouse)
-    Set<Id> productIds = new Set<Id>();
-    for (Stock_Transaction__c txn : transfers) {
-      // Query the source inventory to get product info
-    }
-
-    List<Stock_Transaction__c> sourceInventories = [
-      SELECT
-        Id,
-        Inventory__c,
-        Inventory__r.Product__c,
-        Quantity__c,
-        Dest_Warehouse__c
-      FROM Stock_Transaction__c
-      WHERE
-        Type__c = 'Transfer'
-        AND Dest_Warehouse__c != NULL
-        AND Id IN :new Map<Id, Stock_Transaction__c>(transfers).keySet()
-    ];
-
+    // Fetch destination inventory records
     Map<String, Inventory__c> destInventoriesByKey = new Map<String, Inventory__c>();
-    Set<Id> destProductIds = new Set<Id>();
-
-    for (Stock_Transaction__c txn : sourceInventories) {
-      if (txn.Inventory__r.Product__c != null) {
-        destProductIds.add(txn.Inventory__r.Product__c);
-      }
-    }
-
-    // Find destination inventory records
-    if (!destProductIds.isEmpty() && !destWarehouseIds.isEmpty()) {
-      for (Inventory__c inv : [
-        SELECT Id, Product__c, Warehouse__c, Quantity__c
-        FROM Inventory__c
-        WHERE
-          Product__c IN :destProductIds
-          AND Warehouse__c IN :destWarehouseIds
-      ]) {
-        destInventoriesByKey.put(
-          buildKey(inv.Product__c, inv.Warehouse__c),
-          inv
-        );
-      }
+    for (Inventory__c inv : [
+      SELECT Id, Product__c, Warehouse__c, Quantity__c
+      FROM Inventory__c
+      WHERE Product__c IN :destProductIds AND Warehouse__c IN :destWarehouseIds
+    ]) {
+      destInventoriesByKey.put(
+        buildKey(inv.Product__c, inv.Warehouse__c),
+        inv
+      );
     }
 
     // Update destination inventory quantities
     List<Inventory__c> destInventoriesToUpdate = new List<Inventory__c>();
-    for (Stock_Transaction__c txn : sourceInventories) {
-      String key = buildKey(txn.Inventory__r.Product__c, txn.Dest_Warehouse__c);
+    for (Stock_Transaction__c txn : autoMatchTransfers) {
+      if (!sourceInventoriesById.containsKey(txn.Inventory__c)) {
+        continue;
+      }
+
+      Inventory__c srcInv = sourceInventoriesById.get(txn.Inventory__c);
+      String key = buildKey(srcInv.Product__c, txn.Dest_Warehouse__c);
+
       if (destInventoriesByKey.containsKey(key)) {
         Inventory__c destInv = destInventoriesByKey.get(key);
-        Decimal currentQty = destInv.Quantity__c == null
-          ? 0
-          : destInv.Quantity__c;
-        destInv.Quantity__c =
-          currentQty + (txn.Quantity__c == null ? 0 : txn.Quantity__c);
+        Decimal currentQty = destInv.Quantity__c == null ? 0 : destInv.Quantity__c;
+        Decimal txnQty = txn.Quantity__c == null ? 0 : txn.Quantity__c;
+        destInv.Quantity__c = currentQty + txnQty;
         destInventoriesToUpdate.add(destInv);
       }
     }

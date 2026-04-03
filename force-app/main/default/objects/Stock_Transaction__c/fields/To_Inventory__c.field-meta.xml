@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>To_Inventory__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Destination Inventory</label>
+    <referenceTo>Inventory__c</referenceTo>
+    <relationshipLabel>Stock Transfers (Destination)</relationshipLabel>
+    <relationshipName>Stock_Transfers_Destination</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+    <description>The destination inventory record when transferring stock between warehouses. Only used for Transfer type transactions.</description>
+</CustomField>

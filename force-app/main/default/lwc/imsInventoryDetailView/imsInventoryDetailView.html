@@ -1,0 +1,143 @@
+<template>
+  <div class="ims-inventory-detail-view">
+    <!-- Loading State -->
+    <template if:true={isLoading}>
+      <div class="loading-container">
+        <lightning-spinner
+          alternative-text="Loading inventory details"
+          size="medium"
+        ></lightning-spinner>
+        <p class="loading-text">Loading inventory details...</p>
+      </div>
+    </template>
+
+    <!-- Error State -->
+    <template if:true={error}>
+      <div class="error-container">
+        <div class="slds-notify slds-notify_alert slds-alert_error">
+          <div class="slds-notify__content">
+            <lightning-icon
+              icon-name="utility:error"
+              size="small"
+              class="slds-m-right_small"
+            ></lightning-icon>
+            <span>Unable to load inventory details. Please try again.</span>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <!-- Main Content -->
+    <template if:false={isLoading}>
+      <template if:false={error}>
+        <template if:true={hasData}>
+          <div class="main-wrapper">
+            <!-- Inventory Card -->
+            <div class="inventory-card">
+              <!-- Image Column -->
+              <div class="image-column">
+                <template if:true={productImage}>
+                  <img
+                    src={productImage}
+                    alt={product.productName}
+                    class="product-image"
+                  />
+                </template>
+                <template if:false={productImage}>
+                  <div class="image-placeholder">
+                    <lightning-icon
+                      icon-name="standard:product"
+                      size="large"
+                    ></lightning-icon>
+                    <p class="placeholder-text">No image available</p>
+                  </div>
+                </template>
+              </div>
+
+              <!-- Content Column -->
+              <div class="content-column">
+                <!-- Product Header -->
+                <div class="product-header">
+                  <h1 class="product-name">{product.productName}</h1>
+
+                  <div class="warehouse-details">
+                    <lightning-icon
+                      icon-name="utility:location"
+                      size="x-small"
+                      class="location-icon"
+                    ></lightning-icon>
+                    <div class="warehouse-text">
+                      <p class="warehouse-name">{warehouse.warehouseName}</p>
+                      <p class="warehouse-location">
+                        {warehouseLocationDisplay}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+
+                <!-- Stock Status -->
+                <div class="stock-status">
+                  <template if:true={isOutOfStock}>
+                    <div class="status-badge status-out-of-stock">
+                      <lightning-icon
+                        icon-name="utility:warning"
+                        size="x-small"
+                      ></lightning-icon>
+                      <span>OUT OF STOCK</span>
+                    </div>
+                  </template>
+                  <template if:false={isOutOfStock}>
+                    <div class="status-badge status-in-stock">
+                      <lightning-icon
+                        icon-name="utility:check"
+                        size="x-small"
+                      ></lightning-icon>
+                      <span>{stockStatus}</span>
+                    </div>
+                  </template>
+                </div>
+
+                <!-- Metrics -->
+                <div class="metrics">
+                  <div class="metric">
+                    <span class="metric-label">Total</span>
+                    <span class="metric-value">{inventory.quantity}</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">Available</span>
+                    <span class="metric-value available">{availableQty}</span>
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">Reserved</span>
+                    <span class="metric-value reserved"
+                      >{inventory.reservedQty}</span
+                    >
+                  </div>
+                  <div class="metric">
+                    <span class="metric-label">Reorder</span>
+                    <span class="metric-value">{inventory.reorderLevel}</span>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </template>
+
+        <!-- Empty State -->
+        <template if:false={hasData}>
+          <div class="empty-state-container">
+            <div class="empty-state">
+              <lightning-icon
+                icon-name="standard:product_required"
+                size="large"
+                class="empty-state-icon"
+              ></lightning-icon>
+              <h2>No Inventory Found</h2>
+              <p>Unable to retrieve inventory details for this record.</p>
+            </div>
+          </div>
+        </template>
+      </template>
+    </template>
+  </div>
+</template>

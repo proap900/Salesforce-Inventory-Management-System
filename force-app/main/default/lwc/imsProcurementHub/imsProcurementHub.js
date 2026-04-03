@@ -1,7 +1,8 @@
-import { LightningElement, wire } from "lwc";
+import { LightningElement, wire, track } from "lwc";
 import { NavigationMixin } from "lightning/navigation";
 import getProcurementDashboard from "@salesforce/apex/IMSUiController.getProcurementDashboard";
 import updatePoLineReceivedQty from "@salesforce/apex/IMSUiController.updatePoLineReceivedQty";
+import getPOLineItems from "@salesforce/apex/IMSProcurementService.getPOLineItems";
 import { refreshApex } from "@salesforce/apex";
 import { encodeDefaultFieldValues } from "lightning/pageReferenceUtils";
 import {
@@ -41,6 +42,14 @@ export default class ImsProcurementHub extends NavigationMixin(
   receiveQtyInput = 0;
   receiptUpdateError;
   actionError;
+  @track expandedPoIds = new Set();
+  @track poLineItems = {};
+  @track urgentPageNumber = 1;
+  urgentPageSize = 10;
+  @track receivingPageNumber = 1;
+  receivingPageSize = 10;
+  receivingSortBy = "poNumber";
+  receivingSortDirection = "asc";
 
   @wire(getProcurementDashboard, { limitSize: 8 })
   wiredDashboard(value) {
@@ -84,14 +93,31 @@ export default class ImsProcurementHub extends NavigationMixin(
   }
 
   get sortedUrgentPurchaseOrders() {
-    return sortRows(
+    const sorted = sortRows(
       this.urgentPurchaseOrders,
       this.urgentSortBy,
       this.urgentSortDirection
-    ).map((row) => ({
-      ...row,
-      statusToneClass: getStatusToneClass(row.status)
-    }));
+    );
+    
+    const startIndex = (this.urgentPageNumber - 1) * this.urgentPageSize;
+    const endIndex = startIndex + this.urgentPageSize;
+    const paginated = sorted.slice(startIndex, endIndex);
+    
+    return paginated.map((row) => {
+      const isExpanded = this.isPoExpanded(row.id);
+      const lineItems = this.getPoLineItemsForPo(row.id);
+      return {
+        ...row,
+        statusToneClass: getStatusToneClass(row.status),
+        isExpanded,
+        expandIconClass: isExpanded ? 'expanded' : '',
+        expandIconName: isExpanded ? 'utility:chevrondown' : 'utility:chevronright',
+        lineItems,
+        hasLineItems: lineItems.length > 0,
+        poLineItemsCount: lineItems.length,
+        expandedRowKey: row.id + '-expanded'
+      };
+    });
   }
 
   get sortedPoLines() {
@@ -106,11 +132,77 @@ export default class ImsProcurementHub extends NavigationMixin(
   }
 
   get receivingWorklist() {
+    const allItems = buildReceivingWorklist(this.sortedPoLines);
+    
+    // Sort receiving worklist
+    const sorted = allItems.sort((a, b) => {
+      let aVal, bVal;
+      
+      if (this.receivingSortBy === "poNumber") {
+        aVal = a.poNumber || "";
+        bVal = b.poNumber || "";
+      } else if (this.receivingSortBy === "status") {
+        aVal = a.receiveStatusClass || "";
+        bVal = b.receiveStatusClass || "";
+      } else {
+        aVal = a[this.receivingSortBy] || "";
+        bVal = b[this.receivingSortBy] || "";
+      }
+      
+      if (typeof aVal === "string") {
+        aVal = aVal.toLowerCase();
+        bVal = bVal.toLowerCase();
+      }
+      
+      if (aVal < bVal) return this.receivingSortDirection === "asc" ? -1 : 1;
+      if (aVal > bVal) return this.receivingSortDirection === "asc" ? 1 : -1;
+      return 0;
+    });
+    
+    // Apply pagination
+    const startIndex = (this.receivingPageNumber - 1) * this.receivingPageSize;
+    const endIndex = startIndex + this.receivingPageSize;
+    return sorted.slice(startIndex, endIndex);
+  }
+
+  get sortedReceivingWorklist() {
     return buildReceivingWorklist(this.sortedPoLines);
   }
 
   get hasReceivingWorklist() {
-    return this.receivingWorklist.length > 0;
+    return this.sortedReceivingWorklist.length > 0;
+  }
+
+  get receivingTotalRecords() {
+    return this.sortedReceivingWorklist.length;
+  }
+
+  get receivingTotalPages() {
+    return Math.ceil(this.receivingTotalRecords / this.receivingPageSize);
+  }
+
+  get canPreviousReceivingPage() {
+    return this.receivingPageNumber > 1;
+  }
+
+  get canNextReceivingPage() {
+    return this.receivingPageNumber < this.receivingTotalPages;
+  }
+
+  get canPreviousReceivingPaginationDisabled() {
+    return !this.canPreviousReceivingPage;
+  }
+
+  get canNextReceivingPaginationDisabled() {
+    return !this.canNextReceivingPage;
+  }
+
+  get receivingStartRecord() {
+    return this.receivingTotalRecords === 0 ? 0 : (this.receivingPageNumber - 1) * this.receivingPageSize + 1;
+  }
+
+  get receivingEndRecord() {
+    return Math.min(this.receivingPageNumber * this.receivingPageSize, this.receivingTotalRecords);
   }
 
   get urgentDraftCount() {
@@ -289,6 +381,34 @@ export default class ImsProcurementHub extends NavigationMixin(
     return this.urgentPurchaseOrders.length > 0;
   }
 
+  get urgentPoTotalPages() {
+    return Math.ceil(this.urgentPurchaseOrders.length / this.urgentPageSize);
+  }
+
+  get urgentPoStartRecord() {
+    return (this.urgentPageNumber - 1) * this.urgentPageSize + 1;
+  }
+
+  get urgentPoEndRecord() {
+    return Math.min(this.urgentPageNumber * this.urgentPageSize, this.urgentPurchaseOrders.length);
+  }
+
+  get canPreviousUrgentPage() {
+    return this.urgentPageNumber > 1;
+  }
+
+  get canNextUrgentPage() {
+    return this.urgentPageNumber < this.urgentPoTotalPages;
+  }
+
+  get canPreviousPaginationDisabled() {
+    return !this.canPreviousUrgentPage;
+  }
+
+  get canNextPaginationDisabled() {
+    return !this.canNextUrgentPage;
+  }
+
   get hasCriticalInventory() {
     return this.criticalInventory.length > 0;
   }
@@ -460,6 +580,29 @@ export default class ImsProcurementHub extends NavigationMixin(
     this.navigateToRecord(recordId, "view");
   }
 
+  async handleIncrementReceivedQty(event) {
+    const poLineId = event.currentTarget.dataset.id;
+    const currentQty = Number(event.currentTarget.dataset.current || 0);
+    const maxQty = Number(event.currentTarget.dataset.max || 0);
+
+    // Check if we can increment
+    if (currentQty >= maxQty) {
+      this.actionError = "Received quantity cannot exceed ordered quantity";
+      return;
+    }
+
+    const newQty = currentQty + 1;
+    this.actionError = undefined;
+
+    try {
+      await this.updateReceivedQtyAndRefresh(poLineId, newQty);
+    } catch (error) {
+      this.actionError =
+        error?.body?.message ||
+        "Unable to update received quantity. " + error.message;
+    }
+  }
+
   handleEditPoLine(event) {
     const recordId = event.currentTarget.dataset.id;
     this.navigateToRecord(recordId, "edit");
@@ -550,6 +693,114 @@ export default class ImsProcurementHub extends NavigationMixin(
   handleEditLanePo(event) {
     const recordId = event.currentTarget.dataset.id;
     this.navigateToRecord(recordId, "edit");
+  }
+
+  async handleTogglePoLines(event) {
+    const poId = event.currentTarget.dataset.id;
+    if (!poId) {
+      return;
+    }
+
+    if (this.expandedPoIds.has(poId)) {
+      this.expandedPoIds.delete(poId);
+    } else {
+      this.expandedPoIds.add(poId);
+      if (!this.poLineItems[poId]) {
+        await this.loadPoLineItems(poId);
+      }
+    }
+
+    this.expandedPoIds = new Set(this.expandedPoIds);
+  }
+
+  async loadPoLineItems(poId) {
+    try {
+      const result = await getPOLineItems({ purchaseOrderId: poId });
+      if (result) {
+        this.poLineItems[poId] = result.map((item) => ({
+          id: item.Id,
+          name: item.Name,
+          productName: item.Product__r?.Name || '',
+          quantity: item.Quantity__c || 0,
+          unitPrice: item.Unit_Price__c || 0,
+          totalPrice: item.Line_Total__c || 0,
+          receivedQty: item.Received_Qty__c || 0,
+          lineStatus: item.Is_Fully_Received__c ? 'Fully Received' : 'Pending'
+        }));
+        this.poLineItems = { ...this.poLineItems };
+      }
+    } catch (error) {
+      console.error("Error loading PO line items:", error);
+    }
+  }
+
+  getPoLineItemsForPo(poId) {
+    return this.poLineItems[poId] || [];
+  }
+
+  isPoExpanded(poId) {
+    return this.expandedPoIds.has(poId);
+  }
+
+  handleAddPoLineToOrder(event) {
+    const poId = event.currentTarget.dataset.id;
+    if (!poId) {
+      return;
+    }
+
+    const defaultFieldValues = encodeDefaultFieldValues({
+      Purchase_Order__c: poId
+    });
+    this.navigateToStandardNewForm("PO_Line__c", defaultFieldValues);
+  }
+
+  handlePreviousUrgentPage() {
+    if (this.canPreviousUrgentPage) {
+      this.urgentPageNumber--;
+    }
+  }
+
+  handleNextUrgentPage() {
+    if (this.canNextUrgentPage) {
+      this.urgentPageNumber++;
+    }
+  }
+
+  handlePreviousReceivingPage() {
+    if (this.canPreviousReceivingPage) {
+      this.receivingPageNumber--;
+    }
+  }
+
+  handleNextReceivingPage() {
+    if (this.canNextReceivingPage) {
+      this.receivingPageNumber++;
+    }
+  }
+
+  handleSortReceivingWorklist(event) {
+    const sortField = event.currentTarget.dataset.sort;
+    if (this.receivingSortBy === sortField) {
+      this.receivingSortDirection = this.receivingSortDirection === "asc" ? "desc" : "asc";
+    } else {
+      this.receivingSortBy = sortField;
+      this.receivingSortDirection = "asc";
+    }
+    this.receivingPageNumber = 1;
+  }
+
+  navigateToStandardNewForm(objectApiName, defaultFieldValues) {
+    this[NavigationMixin.Navigate]({
+      type: "standard__objectPage",
+      attributes: {
+        objectApiName,
+        actionName: "new"
+      },
+      state: {
+        nooverride: "1",
+        defaultFieldValues: defaultFieldValues
+      }
+    });
   }
 
   navigateToObjectAction(objectApiName, actionName) {

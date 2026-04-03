@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<CustomField xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Dest_Warehouse__c</fullName>
+    <deleteConstraint>SetNull</deleteConstraint>
+    <label>Destination Warehouse</label>
+    <referenceTo>Warehouse__c</referenceTo>
+    <relationshipLabel>Stock Transfer Requests (Destination)</relationshipLabel>
+    <relationshipName>Stock_Transfer_Requests_Dest</relationshipName>
+    <required>false</required>
+    <trackTrending>false</trackTrending>
+    <type>Lookup</type>
+    <description>The destination warehouse for transfer type requests. Required for Transfer transaction types.</description>
+</CustomField>

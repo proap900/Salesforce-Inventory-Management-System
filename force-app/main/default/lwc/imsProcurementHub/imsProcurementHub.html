@@ -251,6 +251,7 @@
               <table>
                 <thead>
                   <tr>
+                    <th></th>
                     <th>
                       <button
                         class="header-btn"
@@ -280,6 +281,20 @@
                 <tbody>
                   <template for:each={sortedUrgentPurchaseOrders} for:item="po">
                     <tr key={po.id} class={po.rowClass}>
+                      <td class="expand-cell">
+                        <button
+                          class="expand-btn"
+                          title="Show purchase order lines"
+                          data-id={po.id}
+                          onclick={handleTogglePoLines}
+                        >
+                          <lightning-icon
+                            icon-name={po.expandIconName}
+                            size="x-small"
+                            alternative-text="Toggle"
+                          ></lightning-icon>
+                        </button>
+                      </td>
                       <td>{po.poNumber}</td>
                       <td>{po.supplierName}</td>
                       <td>
@@ -335,6 +350,163 @@
                         </template>
                       </td>
                     </tr>
+                    <template if:true={po.isExpanded}>
+                      <tr key={po.expandedRowKey} class="line-items-row">
+                        <td colspan="9">
+                          <div class="line-items-container">
+                            <div class="line-items-header-section">
+                              <div class="line-items-header-left">
+                                <h4 class="line-items-title">PO Line Items</h4>
+                                <span class="line-items-count"
+                                  >{po.poLineItemsCount} item(s)</span
+                                >
+                              </div>
+                              <template if:true={canCreatePurchaseOrderLines}>
+                                <button
+                                  class="line-items-btn-add"
+                                  data-id={po.id}
+                                  onclick={handleAddLineFromPo}
+                                  title="Add new line item"
+                                >
+                                  <lightning-icon
+                                    icon-name="utility:add"
+                                    size="x-small"
+                                    alternative-text="Add"
+                                  ></lightning-icon>
+                                  <span>Add Line Item</span>
+                                </button>
+                              </template>
+                            </div>
+                            <template if:true={po.hasLineItems}>
+                              <div class="line-items-table-wrapper">
+                                <div class="line-items-table">
+                                  <div class="line-items-table-header">
+                                    <div class="line-col line-col-name">
+                                      <span class="col-header">Product</span>
+                                    </div>
+                                    <div class="line-col line-col-qty">
+                                      <span class="col-header">Ordered</span>
+                                    </div>
+                                    <div class="line-col line-col-price">
+                                      <span class="col-header">Unit Price</span>
+                                    </div>
+                                    <div class="line-col line-col-total">
+                                      <span class="col-header">Line Total</span>
+                                    </div>
+                                    <div class="line-col line-col-received">
+                                      <span class="col-header">Received</span>
+                                    </div>
+                                    <div class="line-col line-col-remaining">
+                                      <span class="col-header">Remaining</span>
+                                    </div>
+                                    <div class="line-col line-col-status">
+                                      <span class="col-header">Status</span>
+                                    </div>
+                                    <div class="line-col line-col-action">
+                                      <span class="col-header">Actions</span>
+                                    </div>
+                                  </div>
+                                  <template
+                                    for:each={po.lineItems}
+                                    for:item="lineItem"
+                                  >
+                                    <div
+                                      key={lineItem.id}
+                                      class="line-items-table-row"
+                                    >
+                                      <div class="line-col line-col-name">
+                                        <span class="col-value"
+                                          >{lineItem.productName}</span
+                                        >
+                                      </div>
+                                      <div class="line-col line-col-qty">
+                                        <span
+                                          class="col-value col-value-numeric"
+                                          >{lineItem.quantity}</span
+                                        >
+                                      </div>
+                                      <div class="line-col line-col-price">
+                                        <span
+                                          class="col-value col-value-numeric"
+                                        >
+                                          <lightning-formatted-number
+                                            value={lineItem.unitPrice}
+                                            format-style="currency"
+                                            currency-code="USD"
+                                          ></lightning-formatted-number>
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-total">
+                                        <span
+                                          class="col-value col-value-numeric"
+                                        >
+                                          <lightning-formatted-number
+                                            value={lineItem.totalPrice}
+                                            format-style="currency"
+                                            currency-code="USD"
+                                          ></lightning-formatted-number>
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-received">
+                                        <div class="received-qty-control">
+                                          <span
+                                            class="col-value col-value-numeric received-value"
+                                          >
+                                            {lineItem.receivedQty}
+                                          </span>
+                                          <template if:true={canEditPoLines}>
+                                            <button
+                                              class="quick-action-btn increment-received"
+                                              data-id={lineItem.id}
+                                              data-current={lineItem.receivedQty}
+                                              data-max={lineItem.quantity}
+                                              onclick={handleIncrementReceivedQty}
+                                              title="Increase received quantity"
+                                              aria-label="Increment received quantity"
+                                            >
+                                              <lightning-icon
+                                                icon-name="utility:chevronup"
+                                                size="x-small"
+                                                alternative-text="Increment"
+                                              ></lightning-icon>
+                                            </button>
+                                          </template>
+                                        </div>
+                                      </div>
+                                      <div class="line-col line-col-remaining">
+                                        <span class="badge badge-remaining">
+                                          {lineItem.quantity -
+                                          lineItem.receivedQty}
+                                        </span>
+                                      </div>
+                                      <div class="line-col line-col-status">
+                                        <span class="col-value"
+                                          >{lineItem.lineStatus}</span
+                                        >
+                                      </div>
+                                      <div class="line-col line-col-action">
+                                        <button
+                                          class="line-action-btn"
+                                          data-id={lineItem.id}
+                                          onclick={handleViewPoLine}
+                                        >
+                                          View
+                                        </button>
+                                      </div>
+                                    </div>
+                                  </template>
+                                </div>
+                              </div>
+                            </template>
+                            <template if:false={po.hasLineItems}>
+                              <div class="empty-line-items">
+                                <p>No line items yet</p>
+                              </div>
+                            </template>
+                          </div>
+                        </td>
+                      </tr>
+                    </template>
                   </template>
                 </tbody>
               </table>
@@ -363,6 +535,48 @@
                 ></strong>
               </span>
             </footer>
+            <div class="pagination-container">
+              <div class="pagination-info-section">
+                <span class="pagination-label">Showing Results</span>
+                <span class="pagination-detail"
+                  >{urgentPoStartRecord} - {urgentPoEndRecord} of
+                  {urgentPurchaseOrders.length}</span
+                >
+              </div>
+              <div class="pagination-controls">
+                <button
+                  class="pagination-btn pagination-btn-prev"
+                  onclick={handlePreviousUrgentPage}
+                  disabled={canPreviousPaginationDisabled}
+                  title="Previous page"
+                >
+                  <lightning-icon
+                    icon-name="utility:left"
+                    size="x-small"
+                    alternative-text="Previous"
+                  ></lightning-icon>
+                  <span>Previous</span>
+                </button>
+                <div class="pagination-pages">
+                  <span class="pagination-current">{urgentPageNumber}</span>
+                  <span class="pagination-separator">/</span>
+                  <span class="pagination-total">{urgentPoTotalPages}</span>
+                </div>
+                <button
+                  class="pagination-btn pagination-btn-next"
+                  onclick={handleNextUrgentPage}
+                  disabled={canNextPaginationDisabled}
+                  title="Next page"
+                >
+                  <span>Next</span>
+                  <lightning-icon
+                    icon-name="utility:right"
+                    size="x-small"
+                    alternative-text="Next"
+                  ></lightning-icon>
+                </button>
+              </div>
+            </div>
           </template>
           <template if:false={hasUrgentPurchaseOrders}>
             <p class="empty">{urgentEmptyMessage}</p>
@@ -417,84 +631,10 @@
       </div>
 
       <template if:true={canReadPoLines}>
-        <section class="panel panel-wide">
-          <div class="panel-header">
-            <h2>Recent Purchase Order Lines</h2>
-            <span>{recentPoLines.length} items</span>
-          </div>
-          <template if:true={hasRecentPoLines}>
-            <div class="table-shell">
-              <table>
-                <thead>
-                  <tr>
-                    <th>
-                      <button
-                        class="header-btn"
-                        data-sort="name"
-                        onclick={handleSortPoLines}
-                      >
-                        {poLinesHeaderName}
-                      </button>
-                    </th>
-                    <th>PO</th>
-                    <th>Product</th>
-                    <th>Qty</th>
-                    <th>Received</th>
-                    <th>Unit Price</th>
-                    <th></th>
-                    <th></th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <template for:each={sortedPoLines} for:item="line">
-                    <tr key={line.id}>
-                      <td>{line.name}</td>
-                      <td>{line.poNumber}</td>
-                      <td>{line.productName}</td>
-                      <td>{line.quantity}</td>
-                      <td>{line.receivedQty}</td>
-                      <td>
-                        <lightning-formatted-number
-                          value={line.unitPrice}
-                          format-style="currency"
-                          currency-code="USD"
-                        ></lightning-formatted-number>
-                      </td>
-                      <td>
-                        <button
-                          class="row-btn"
-                          data-id={line.id}
-                          onclick={handleViewPoLine}
-                        >
-                          View
-                        </button>
-                      </td>
-                      <td>
-                        <template if:true={canEditPoLines}>
-                          <button
-                            class="row-btn"
-                            data-id={line.id}
-                            onclick={handleEditPoLine}
-                          >
-                            Edit
-                          </button>
-                        </template>
-                      </td>
-                    </tr>
-                  </template>
-                </tbody>
-              </table>
-            </div>
-          </template>
-          <template if:false={hasRecentPoLines}>
-            <p class="empty">{poLinesEmptyMessage}</p>
-          </template>
-        </section>
-
         <section class="panel panel-wide receiving-panel">
           <div class="panel-header">
             <h2>Receiving Desk</h2>
-            <span>{receivingWorklist.length} lines</span>
+            <span>{receivingTotalRecords} lines</span>
           </div>
           <template if:true={actionError}>
             <div class="error-banner">{actionError}</div>
@@ -505,12 +645,28 @@
                 <thead>
                   <tr>
                     <th>PO Line</th>
-                    <th>PO</th>
+                    <th>
+                      <button
+                        class="header-btn"
+                        data-sort="poNumber"
+                        onclick={handleSortReceivingWorklist}
+                      >
+                        PO
+                      </button>
+                    </th>
                     <th>Product</th>
                     <th>Ordered</th>
                     <th>Received</th>
                     <th>Remaining</th>
-                    <th>Status</th>
+                    <th>
+                      <button
+                        class="header-btn"
+                        data-sort="status"
+                        onclick={handleSortReceivingWorklist}
+                      >
+                        Status
+                      </button>
+                    </th>
                     <th>Actions</th>
                   </tr>
                 </thead>
@@ -565,6 +721,48 @@
                   </template>
                 </tbody>
               </table>
+            </div>
+            <div class="pagination-container">
+              <div class="pagination-info-section">
+                <span class="pagination-label">Showing Results</span>
+                <span class="pagination-detail"
+                  >{receivingStartRecord} - {receivingEndRecord} of
+                  {receivingTotalRecords}</span
+                >
+              </div>
+              <div class="pagination-controls">
+                <button
+                  class="pagination-btn pagination-btn-prev"
+                  onclick={handlePreviousReceivingPage}
+                  disabled={canPreviousReceivingPaginationDisabled}
+                  title="Previous page"
+                >
+                  <lightning-icon
+                    icon-name="utility:left"
+                    size="x-small"
+                    alternative-text="Previous"
+                  ></lightning-icon>
+                  <span>Previous</span>
+                </button>
+                <div class="pagination-pages">
+                  <span class="pagination-current">{receivingPageNumber}</span>
+                  <span class="pagination-separator">/</span>
+                  <span class="pagination-total">{receivingTotalPages}</span>
+                </div>
+                <button
+                  class="pagination-btn pagination-btn-next"
+                  onclick={handleNextReceivingPage}
+                  disabled={canNextReceivingPaginationDisabled}
+                  title="Next page"
+                >
+                  <span>Next</span>
+                  <lightning-icon
+                    icon-name="utility:right"
+                    size="x-small"
+                    alternative-text="Next"
+                  ></lightning-icon>
+                </button>
+              </div>
             </div>
           </template>
           <template if:false={hasReceivingWorklist}>

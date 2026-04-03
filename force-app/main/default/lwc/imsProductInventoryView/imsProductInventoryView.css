@@ -1,0 +1,150 @@
+.header-section {
+  border-bottom: 1px solid #e5e5e5;
+  padding-bottom: 1rem;
+  margin-bottom: 1.5rem;
+}
+
+.slds-box {
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  border-radius: 4px;
+}
+
+.stat-card {
+  text-align: center;
+  padding: 1rem !important;
+  background: linear-gradient(135deg, #f3f3f3, #ffffff);
+  border: 1px solid #e5e5e5;
+}
+
+.stat-label {
+  font-size: 0.875rem;
+  color: #6e6e6e;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  margin-bottom: 0.5rem;
+}
+
+.stat-value {
+  font-size: 2rem;
+  font-weight: 700;
+  color: #005fb2;
+}
+
+.stat-value.reserved {
+  color: #ffa500;
+}
+
+.stat-value.available {
+  color: #3fb700;
+}
+
+.table-container {
+  overflow-x: auto;
+  border: 1px solid #e5e5e5;
+  border-radius: 4px;
+}
+
+.slds-table {
+  margin-bottom: 0;
+}
+
+.slds-table thead {
+  background-color: #f3f3f3;
+  font-weight: 600;
+  text-transform: uppercase;
+  font-size: 0.75rem;
+  letter-spacing: 0.5px;
+}
+
+.slds-table tbody tr:hover {
+  background-color: #f9f9f9;
+}
+
+.inventory-row td {
+  padding: 0.75rem;
+  vertical-align: middle;
+}
+
+.status-critical {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #ffe6e6;
+  color: #c00;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-warning {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #fff4e6;
+  color: #ff6600;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-normal {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e6f2ff;
+  color: #005fb2;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.status-optimal {
+  display: inline-block;
+  padding: 0.25rem 0.75rem;
+  background-color: #e6ffe6;
+  color: #2d5016;
+  border-radius: 12px;
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+}
+
+.slds-notify_alert {
+  border-left: 4px solid #c00;
+}
+
+.out-of-stock-alert {
+  background-color: #fff4e6;
+  border-left-color: #ff6600;
+  padding: 1rem;
+  border-radius: 4px;
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.out-of-stock-alert strong {
+  color: #ff6600;
+  font-size: 1rem;
+}
+
+.out-of-stock-alert p {
+  color: #884d00;
+  margin: 0;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .slds-col_1-of-3 {
+    width: 100%;
+  }
+
+  .slds-table {
+    font-size: 0.875rem;
+  }
+
+  .stat-value {
+    font-size: 1.5rem;
+  }
+}

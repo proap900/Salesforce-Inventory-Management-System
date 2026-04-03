@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Product Details Card</masterLabel>
+    <description>Dynamic component to display product details for Purchase Order Line Items and Order Line Items</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="recordId" type="String" description="Record ID of the PO Line or Order Line Item" />
+            <property name="objectApiName" type="String" description="Object API Name (PO_Line__c or Order_Line_Item__c)" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

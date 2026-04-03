@@ -94,22 +94,32 @@ public with sharing class StockTransactionRequestTriggerHandler {
           ? 'N/A'
           : requestRecord.Manager_Remarks__c);
 
-      transactionsToCreate.add(
-        new Stock_Transaction__c(
-          Name = 'TXN-' +
-            requestRecord.Type__c +
-            '-' +
-            String.valueOf(System.now().getTime()),
-          Inventory__c = requestRecord.Inventory__c,
-          Quantity__c = requestRecord.Quantity__c,
-          Type__c = requestRecord.Type__c,
-          Notes__c = referenceNote +
-            '\n' +
-            staffReasonNote +
-            '\n' +
-            managerRemarkNote
-        )
+      Stock_Transaction__c newTxn = new Stock_Transaction__c(
+        Name = 'TXN-' +
+          requestRecord.Type__c +
+          '-' +
+          String.valueOf(System.now().getTime()),
+        Inventory__c = requestRecord.Inventory__c,
+        Quantity__c = requestRecord.Quantity__c,
+        Type__c = requestRecord.Type__c,
+        Performed_By__c = requestRecord.Approved_By__c,
+        Notes__c = referenceNote +
+          '\n' +
+          staffReasonNote +
+          '\n' +
+          managerRemarkNote
       );
+
+      // For Transfer type transactions, populate destination fields
+      if (requestRecord.Type__c == 'Transfer') {
+        newTxn.Dest_Warehouse__c = requestRecord.Dest_Warehouse__c;
+        newTxn.To_Inventory__c = requestRecord.To_Inventory__c;
+        newTxn.Transaction_Date__c = System.now();
+      } else if (requestRecord.Type__c == 'In' || requestRecord.Type__c == 'Out') {
+        newTxn.Transaction_Date__c = System.now();
+      }
+
+      transactionsToCreate.add(newTxn);
     }
 
     insert transactionsToCreate;

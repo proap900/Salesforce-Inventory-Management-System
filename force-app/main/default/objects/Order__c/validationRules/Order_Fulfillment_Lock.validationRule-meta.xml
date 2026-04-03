@@ -2,12 +2,14 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Order_Fulfillment_Lock</fullName>
     <active>true</active>
-    <description>Prevents editing of Order Status once it has been set to Fulfilled</description>
+    <description>Prevents editing of Orders once they have been Fulfilled or Cancelled</description>
     <errorConditionFormula>AND(
         NOT(ISNEW()),
-        ISCHANGED(Status__c),
-        PRIORVALUE(Status__c) = &quot;Fulfilled&quot;
+        OR(
+            ISPICKVAL(Status__c, &quot;Fulfilled&quot;),
+            ISPICKVAL(Status__c, &quot;Partially Fulfilled&quot;),
+            ISPICKVAL(Status__c, &quot;Cancelled&quot;)
+        )
     )</errorConditionFormula>
-    <errorDisplayField>Status__c</errorDisplayField>
-    <errorMessage>Cannot modify order status once it has been marked as Fulfilled. All order line items are complete.</errorMessage>
+    <errorMessage>This Order cannot be edited because it has been Fulfilled, Partially Fulfilled, or Cancelled. To make changes, please create a new order or contact your administrator.</errorMessage>
 </ValidationRule>

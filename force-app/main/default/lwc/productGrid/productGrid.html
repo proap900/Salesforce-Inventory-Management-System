@@ -1,0 +1,72 @@
+<template>
+  <div class="product-grid-container">
+    <!-- Loading State -->
+    <template if:true={isLoading}>
+      <div class="loading-state">
+        <lightning-spinner
+          alternative-text="Loading products..."
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <!-- Error State -->
+    <template if:true={error}>
+      <div class="error-state">
+        <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+        <p class="error-text">{error}</p>
+      </div>
+    </template>
+
+    <!-- Products Grid -->
+    <template if:true={hasProducts}>
+      <div class="grid-header">
+        <h3 class="grid-title">Products ({productCount})</h3>
+      </div>
+      <div class="products-grid">
+        <template for:each={products} for:item="product">
+          <div
+            key={product.productId}
+            class="product-card"
+            title={product.name}
+            data-product-id={product.productId}
+            onclick={navigateToProduct}
+          >
+            <!-- Product Image -->
+            <div class="product-image-wrapper">
+              <template if:true={product.imageUrl}>
+                <img
+                  src={product.imageUrl}
+                  alt={product.name}
+                  class="product-image"
+                />
+              </template>
+              <template if:false={product.imageUrl}>
+                <div class="image-placeholder">
+                  <lightning-icon
+                    icon-name="utility:product"
+                    size="small"
+                  ></lightning-icon>
+                </div>
+              </template>
+            </div>
+
+            <!-- Quick Info Overlay -->
+            <div class="product-overlay">
+              <div class="overlay-content">
+                <div class="product-name-overlay">{product.name}</div>
+                <template if:true={product.sku}>
+                  <div class="sku-text">{product.sku}</div>
+                </template>
+                <template if:true={product.quantity}>
+                  <div class="qty-text">
+                    {quantityLabel}: {product.quantity}
+                  </div>
+                </template>
+              </div>
+            </div>
+          </div>
+        </template>
+      </div>
+    </template>
+  </div>
+</template>

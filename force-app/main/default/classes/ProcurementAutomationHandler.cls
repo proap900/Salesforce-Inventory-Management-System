@@ -111,6 +111,72 @@ public with sharing class ProcurementAutomationHandler {
       return;
     }
 
+    // Check if any non-Received_Qty fields are being changed when parent PO is approved/received
+    Set<Id> poIds = new Set<Id>();
+    for (PO_Line__c line : newRecords) {
+      if (line.Purchase_Order__c != null) {
+        poIds.add(line.Purchase_Order__c);
+      }
+    }
+
+    Map<Id, Purchase_Order__c> poById = new Map<Id, Purchase_Order__c>();
+    if (!poIds.isEmpty()) {
+      poById = new Map<Id, Purchase_Order__c>(
+        [SELECT Id, Status__c FROM Purchase_Order__c WHERE Id IN :poIds]
+      );
+    }
+
+    for (PO_Line__c line : newRecords) {
+      PO_Line__c oldLine = oldMap.get(line.Id);
+      if (oldLine == null) {
+        continue;
+      }
+
+      Purchase_Order__c parentPo = poById.get(line.Purchase_Order__c);
+      if (parentPo == null && line.Purchase_Order__c != null) {
+        List<Purchase_Order__c> poRows = [
+          SELECT Id, Status__c
+          FROM Purchase_Order__c
+          WHERE Id = :line.Purchase_Order__c
+          LIMIT 1
+        ];
+        if (!poRows.isEmpty()) {
+          parentPo = poRows[0];
+        }
+      }
+
+      if (parentPo != null) {
+        if (
+          parentPo.Status__c == 'Approved' ||
+          parentPo.Status__c == 'Received' ||
+          parentPo.Status__c == 'Closed'
+        ) {
+          // Allow changes only to Received_Qty for stock receipt
+          if (
+            line.Quantity__c != oldLine.Quantity__c ||
+            line.Product__c != oldLine.Product__c ||
+            line.Unit_Price__c != oldLine.Unit_Price__c ||
+            (line.Received_Qty__c == null && oldLine.Received_Qty__c == null
+              ? false
+              : (line.Received_Qty__c == null ||
+                oldLine.Received_Qty__c == null ||
+                line.Received_Qty__c < oldLine.Received_Qty__c))
+          ) {
+            // Only allow Received_Qty to increase
+            if (!(line.Received_Qty__c != oldLine.Received_Qty__c &&
+            (oldLine.Received_Qty__c == null || line.Received_Qty__c > oldLine.Received_Qty__c) &&
+            line.Quantity__c == oldLine.Quantity__c &&
+            line.Product__c == oldLine.Product__c &&
+            line.Unit_Price__c == oldLine.Unit_Price__c)) {
+              line.addError(
+                'Cannot edit PO Line Items when the parent Purchase Order is Approved or Received. Only Received Quantity can be updated for stock receipts.'
+              );
+            }
+          }
+        }
+      }
+    }
+
     Map<Id, PO_Line__c> dbLineById = new Map<Id, PO_Line__c>(
       [
         SELECT Id, Purchase_Order__c, Product__c, Quantity__c
@@ -119,8 +185,8 @@ public with sharing class ProcurementAutomationHandler {
       ]
     );
 
-    Set<Id> parentPoIds = new Set<Id>();
-    Set<Id> productIds = new Set<Id>();
+    Set<Id> parentPoIds2 = new Set<Id>();
+    Set<Id> productIds2 = new Set<Id>();
     for (PO_Line__c line : newRecords) {
       PO_Line__c oldLine = oldMap.get(line.Id);
       if (oldLine == null) {
@@ -152,21 +218,21 @@ public with sharing class ProcurementAutomationHandler {
         : line.Received_Qty__c;
       if (newReceived > oldReceived) {
         if (effectivePoId != null) {
-          parentPoIds.add(effectivePoId);
+          parentPoIds2.add(effectivePoId);
         }
         if (effectiveProductId != null) {
-          productIds.add(effectiveProductId);
+          productIds2.add(effectiveProductId);
         }
       }
     }
 
-    Map<Id, Purchase_Order__c> poById = new Map<Id, Purchase_Order__c>();
-    if (!parentPoIds.isEmpty()) {
-      poById = new Map<Id, Purchase_Order__c>(
+    Map<Id, Purchase_Order__c> poById2 = new Map<Id, Purchase_Order__c>();
+    if (!parentPoIds2.isEmpty()) {
+      poById2 = new Map<Id, Purchase_Order__c>(
         [
           SELECT Id, Status__c, Warehouse__c
           FROM Purchase_Order__c
-          WHERE Id IN :parentPoIds
+          WHERE Id IN :parentPoIds2
         ]
       );
     }
@@ -230,14 +296,14 @@ public with sharing class ProcurementAutomationHandler {
         continue;
       }
 
-      Purchase_Order__c parentPo = poById.get(effectivePoId);
+      Purchase_Order__c parentPo = poById2.get(effectivePoId);
       if (
         parentPo == null &&
         dbLine != null &&
         dbLine.Purchase_Order__c != null
       ) {
         effectivePoId = dbLine.Purchase_Order__c;
-        parentPo = poById.get(effectivePoId);
+        parentPo = poById2.get(effectivePoId);
       }
       if (parentPo == null && effectivePoId != null) {
         List<Purchase_Order__c> parentRows = [
@@ -248,7 +314,7 @@ public with sharing class ProcurementAutomationHandler {
         ];
         if (!parentRows.isEmpty()) {
           parentPo = parentRows[0];
-          poById.put(parentPo.Id, parentPo);
+          poById2.put(parentPo.Id, parentPo);
         }
       }
       if (parentPo == null) {
@@ -708,6 +774,63 @@ public with sharing class ProcurementAutomationHandler {
     }
 
     return false;
+  }
+
+  public static void beforeDeletePurchaseOrders(List<Purchase_Order__c> oldRecords) {
+    if (oldRecords == null || oldRecords.isEmpty()) {
+      return;
+    }
+
+    for (Purchase_Order__c po : oldRecords) {
+      if (
+        po.Status__c == 'Approved' ||
+        po.Status__c == 'Received' ||
+        po.Status__c == 'Closed'
+      ) {
+        po.addError(
+          'Cannot delete Purchase Order with status: ' +
+            po.Status__c +
+            '. Only Draft or Submitted POs can be deleted.'
+        );
+      }
+    }
+  }
+
+  public static void beforeDeletePoLines(List<PO_Line__c> oldRecords) {
+    if (oldRecords == null || oldRecords.isEmpty()) {
+      return;
+    }
+
+    Set<Id> poIds = new Set<Id>();
+    for (PO_Line__c line : oldRecords) {
+      if (line.Purchase_Order__c != null) {
+        poIds.add(line.Purchase_Order__c);
+      }
+    }
+
+    Map<Id, Purchase_Order__c> poById = new Map<Id, Purchase_Order__c>();
+    if (!poIds.isEmpty()) {
+      poById = new Map<Id, Purchase_Order__c>(
+        [SELECT Id, Status__c FROM Purchase_Order__c WHERE Id IN :poIds]
+      );
+    }
+
+    for (PO_Line__c line : oldRecords) {
+      Purchase_Order__c parentPo = poById.get(line.Purchase_Order__c);
+      if (parentPo != null) {
+        if (
+          parentPo.Status__c == 'Approved' ||
+          parentPo.Status__c == 'Received' ||
+          parentPo.Status__c == 'Closed'
+        ) {
+          line.addError(
+            'Cannot delete PO Line Item when the parent Purchase Order has status: ' +
+              parentPo.Status__c +
+              '. Line items cannot be deleted from approved or received POs.'
+          );
+        }
+      }
+    }
   }
 
   private static String buildInventoryKey(Id productId, Id warehouseId) {

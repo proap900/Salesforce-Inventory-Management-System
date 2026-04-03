@@ -123,10 +123,6 @@
         </article>
       </section>
 
-      <c-ims-daily-stock-report
-        dashboard-data={dashboard}
-      ></c-ims-daily-stock-report>
-
       <section class="content-grid">
         <article class="panel">
           <div class="panel-header">
@@ -302,30 +298,50 @@
 
       <section class="panel panel-wide">
         <div class="panel-header">
-          <h2>Critical Inventory to Watch</h2>
-          <span>{criticalInventory.length} items</span>
+          <h2>Critical Stock Alert</h2>
+          <span class="alert-badge">{totalCriticalStockRecords} items</span>
         </div>
         <template if:true={hasCriticalInventory}>
           <div class="table-shell">
             <table>
               <thead>
                 <tr>
-                  <th>Product</th>
+                  <th>
+                    <button
+                      class="header-btn"
+                      data-sort="productName"
+                      onclick={handleSortCriticalStock}
+                    >
+                      Product
+                    </button>
+                  </th>
                   <th>Warehouse</th>
                   <th>Available</th>
-                  <th>Reorder</th>
-                  <th>Status</th>
+                  <th>Reorder Level</th>
+                  <th>Max Level</th>
+                  <th>
+                    <button
+                      class="header-btn"
+                      data-sort="stockStatus"
+                      onclick={handleSortCriticalStock}
+                    >
+                      Status
+                    </button>
+                  </th>
                   <th></th>
                   <th></th>
                 </tr>
               </thead>
               <tbody>
-                <template for:each={criticalInventory} for:item="row">
-                  <tr key={row.id}>
-                    <td>{row.productName}</td>
+                <template for:each={sortedCriticalStock} for:item="row">
+                  <tr key={row.id} class="critical-row">
+                    <td><strong>{row.productName}</strong></td>
                     <td>{row.warehouseName}</td>
-                    <td>{row.availableQty}</td>
+                    <td>
+                      <span class="critical-value">{row.availableQty}</span>
+                    </td>
                     <td>{row.reorderLevel}</td>
+                    <td>{row.maxLevel}</td>
                     <td>
                       <span class="status-chip tone-rejected"
                         >{row.stockStatus}</span
@@ -356,53 +372,102 @@
               </tbody>
             </table>
           </div>
+          <div class="pagination-container">
+            <div class="pagination-info">
+              <span class="info-label">Results</span>
+              <span class="info-value"
+                >{criticalStockStartRecord}–{criticalStockEndRecord} of
+                {totalCriticalStockRecords}</span
+              >
+            </div>
+            <div class="pagination-nav">
+              <button
+                class="pagination-btn"
+                disabled={canPreviousCriticalStockPaginationDisabled}
+                onclick={handlePreviousCriticalStockPage}
+                title="Previous page"
+              >
+                <lightning-icon
+                  icon-name="utility:left"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
+              <div class="page-display">
+                <span class="page-number">{criticalStockPageNumber}</span>
+                <span class="page-divider">/</span>
+                <span class="page-total">{totalCriticalStockPages}</span>
+              </div>
+              <button
+                class="pagination-btn"
+                disabled={canNextCriticalStockPaginationDisabled}
+                onclick={handleNextCriticalStockPage}
+                title="Next page"
+              >
+                <lightning-icon
+                  icon-name="utility:right"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
+            </div>
+          </div>
         </template>
         <template if:false={hasCriticalInventory}>
-          <p class="empty">No critical low-stock items currently.</p>
+          <p class="empty-success">
+            No critical stock alerts. All inventory levels optimal.
+          </p>
         </template>
       </section>
 
       <section class="panel panel-wide">
         <div class="panel-header">
           <h2>Inventory Monitor</h2>
-          <span>{inventoryMonitor.length} items</span>
+          <span>{totalInventoryRecords} items</span>
         </div>
-        <template if:true={hasInventoryMonitor}>
+        <template if:true={hasAllInventory}>
           <div class="table-shell">
             <table>
               <thead>
                 <tr>
-                  <th>Inventory</th>
-                  <th>Product</th>
-                  <th>Warehouse</th>
-                  <th>On Hand</th>
+                  <th>
+                    <button
+                      class="header-btn"
+                      data-sort="productName"
+                      onclick={handleSortAllInventory}
+                    >
+                      Product
+                    </button>
+                  </th>
+                  <th>
+                    <button
+                      class="header-btn"
+                      data-sort="warehouseName"
+                      onclick={handleSortAllInventory}
+                    >
+                      Warehouse
+                    </button>
+                  </th>
                   <th>Available</th>
                   <th>Reorder</th>
-                  <th>Max</th>
-                  <th>Last Count</th>
-                  <th>Status</th>
+                  <th>
+                    <button
+                      class="header-btn"
+                      data-sort="stockStatus"
+                      onclick={handleSortAllInventory}
+                    >
+                      Status
+                    </button>
+                  </th>
                   <th></th>
                   <th></th>
                 </tr>
               </thead>
               <tbody>
-                <template for:each={inventoryMonitor} for:item="row">
+                <template for:each={sortedAllInventory} for:item="row">
                   <tr key={row.id}>
-                    <td>{row.name}</td>
                     <td>{row.productName}</td>
                     <td>{row.warehouseName}</td>
-                    <td>{row.quantity}</td>
                     <td>{row.availableQty}</td>
                     <td>{row.reorderLevel}</td>
-                    <td>{row.maxLevel}</td>
-                    <td>
-                      <lightning-formatted-date-time
-                        value={row.lastCountDate}
-                        year="numeric"
-                        month="short"
-                        day="2-digit"
-                      ></lightning-formatted-date-time>
-                    </td>
                     <td>
                       <span class="status-chip tone-neutral"
                         >{row.stockStatus}</span
@@ -433,8 +498,46 @@
               </tbody>
             </table>
           </div>
+          <div class="pagination-container">
+            <div class="pagination-info">
+              <span class="info-label">Results</span>
+              <span class="info-value"
+                >{inventoryStartRecord}–{inventoryEndRecord} of
+                {totalInventoryRecords}</span
+              >
+            </div>
+            <div class="pagination-nav">
+              <button
+                class="pagination-btn"
+                disabled={canPreviousInventoryPaginationDisabled}
+                onclick={handlePreviousInventoryPage}
+                title="Previous page"
+              >
+                <lightning-icon
+                  icon-name="utility:left"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
+              <div class="page-display">
+                <span class="page-number">{inventoryPageNumber}</span>
+                <span class="page-divider">/</span>
+                <span class="page-total">{totalInventoryPages}</span>
+              </div>
+              <button
+                class="pagination-btn"
+                disabled={canNextInventoryPaginationDisabled}
+                onclick={handleNextInventoryPage}
+                title="Next page"
+              >
+                <lightning-icon
+                  icon-name="utility:right"
+                  size="x-small"
+                ></lightning-icon>
+              </button>
+            </div>
+          </div>
         </template>
-        <template if:false={hasInventoryMonitor}>
+        <template if:false={hasAllInventory}>
           <p class="empty">No inventory records available for monitoring.</p>
         </template>
       </section>
