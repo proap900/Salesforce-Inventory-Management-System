@@ -1,0 +1,139 @@
+.status-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  background: #ffffff;
+  padding: 1rem;
+  margin: 0.5rem 0;
+}
+
+.status-header {
+  margin-bottom: 0.75rem;
+}
+
+.status-label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: #6b7280;
+}
+
+.status-display {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 1rem;
+}
+
+.status-indicator {
+  width: 48px;
+  height: 48px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: white;
+  flex-shrink: 0;
+  font-weight: 600;
+  background-color: #999999;
+}
+
+/* Status-specific colors */
+.status-indicator.status-draft {
+  background-color: #0b5394;
+}
+
+.status-indicator.status-confirmed,
+.status-indicator.status-submitted,
+.status-indicator.status-sent {
+  background-color: #ffc629;
+  color: #111827;
+}
+
+.status-indicator.status-partially-fulfilled {
+  background-color: #FF9999;
+}
+
+.status-indicator.status-fulfilled,
+.status-indicator.status-paid,
+.status-indicator.status-approved,
+.status-indicator.status-received,
+.status-indicator.status-closed {
+  background-color: #1db346;
+}
+
+.status-indicator.status-cancelled,
+.status-indicator.status-void,
+.status-indicator.status-rejected {
+  background-color: #c23030;
+}
+
+.status-text {
+  flex: 1;
+}
+
+.status-value {
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: #111827;
+  margin-bottom: 0.25rem;
+}
+
+.status-object {
+  font-size: 0.875rem;
+  color: #6b7280;
+}
+
+.status-info {
+  border-top: 1px solid #f3f4f6;
+  padding-top: 0.75rem;
+}
+
+.info-row {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.875rem;
+  margin-bottom: 0.5rem;
+}
+
+.info-row:last-child {
+  margin-bottom: 0;
+}
+
+.info-label {
+  color: #6b7280;
+  font-weight: 500;
+}
+
+.info-value {
+  color: #111827;
+  font-weight: 600;
+}
+
+.loading-state,
+.error-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  padding: 2rem 1rem;
+  text-align: center;
+  background: #f9fafb;
+  border: 1px solid #e5e7eb;
+  border-radius: 8px;
+  color: #6b7280;
+  min-height: 120px;
+}
+
+.loading-state p,
+.error-state p {
+  margin: 0;
+  font-size: 0.875rem;
+}
+
+.error-state {
+  background: #fef2f2;
+  border-color: #fecaca;
+  color: #c23030;
+}

@@ -1,0 +1,42 @@
+<template>
+  <template if:true={hasError}>
+    <div class="error-state">
+      <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+      <p>{loadError}</p>
+    </div>
+  </template>
+
+  <template if:false={hasError}>
+    <template if:true={statusValue}>
+      <div class="status-card">
+        <div class="status-header">
+          <span class="status-label">Current Status</span>
+        </div>
+        
+        <div class="status-display">
+          <div class={statusIndicatorClass}>
+            <lightning-icon icon-name="utility:check" size="small"></lightning-icon>
+          </div>
+          <div class="status-text">
+            <div class="status-value">{statusLabel}</div>
+            <div class="status-object">{objectLabel}</div>
+          </div>
+        </div>
+
+        <div class="status-info">
+          <div class="info-row">
+            <span class="info-label">Field Name:</span>
+            <span class="info-value">{statusFieldApiName}</span>
+          </div>
+        </div>
+      </div>
+    </template>
+
+    <template if:false={statusValue}>
+      <div class="loading-state">
+        <lightning-spinner size="small" alternative-text="Loading status"></lightning-spinner>
+        <p>Loading status information...</p>
+      </div>
+    </template>
+  </template>
+</template>
