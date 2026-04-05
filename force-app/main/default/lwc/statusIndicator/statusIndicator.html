@@ -1,47 +1,87 @@
 <template>
   <template if:true={hasError}>
-    <div class="error-state">
-      <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
-      <p>{loadError}</p>
+    <div class="status-container">
+      <div class="error-banner">
+        <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+        <span class="error-text">{displayError}</span>
+      </div>
     </div>
   </template>
 
   <template if:false={hasError}>
     <template if:true={statusValue}>
-      <div class="status-card">
-        <div class="status-header">
-          <span class="status-label">Current Status</span>
-        </div>
+      <div class="status-container">
+        <template if:false={isEditing}>
+          <div class="status-display">
+            <div class="status-info-section">
+              <label class="status-label">Status</label>
+              <div class="status-value-container">
+                <div class={statusIndicatorClass}>{statusLabel}</div>
+              </div>
+            </div>
+            <button
+              type="button"
+              class="edit-button"
+              onclick={handleEditClick}
+              title="Edit Status"
+            >
+              <lightning-icon icon-name="utility:edit" size="x-small"></lightning-icon>
+              <span>Change</span>
+            </button>
+          </div>
+        </template>
 
-        <div class="status-display">
-          <div class={statusIndicatorClass}>
-            <lightning-icon
-              icon-name="utility:check"
-              size="small"
-            ></lightning-icon>
-          </div>
-          <div class="status-text">
-            <div class="status-value">{statusLabel}</div>
-            <div class="status-object">{objectLabel}</div>
-          </div>
-        </div>
+        <template if:true={isEditing}>
+          <div class="edit-mode">
+            <div class="edit-header">
+              <span class="edit-title">Change Status</span>
+              <button
+                type="button"
+                class="close-button"
+                onclick={handleCancel}
+                title="Cancel"
+              >
+                <lightning-icon icon-name="utility:close" size="small"></lightning-icon>
+              </button>
+            </div>
 
-        <div class="status-info">
-          <div class="info-row">
-            <span class="info-label">Field Name:</span>
-            <span class="info-value">{statusFieldApiName}</span>
+            <div class="edit-body">
+              <lightning-combobox
+                name="status-select"
+                label="New Status"
+                value={statusValue}
+                options={statusOptions}
+                onchange={handleStatusChange}
+              ></lightning-combobox>
+            </div>
+
+            <div class="edit-footer">
+              <button
+                type="button"
+                class="cancel-btn"
+                onclick={handleCancel}
+                disabled={isSaving}
+              >
+                Cancel
+              </button>
+            </div>
+
+            <template if:true={isSaving}>
+              <div class="saving-overlay">
+                <lightning-spinner alternative-text="Saving"></lightning-spinner>
+              </div>
+            </template>
           </div>
-        </div>
+        </template>
       </div>
     </template>
 
     <template if:false={statusValue}>
-      <div class="loading-state">
-        <lightning-spinner
-          size="small"
-          alternative-text="Loading status"
-        ></lightning-spinner>
-        <p>Loading status information...</p>
+      <div class="status-container">
+        <div class="loading-state">
+          <lightning-spinner size="small" alternative-text="Loading status"></lightning-spinner>
+          <p>Loading status...</p>
+        </div>
       </div>
     </template>
   </template>

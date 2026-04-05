@@ -1,6 +1,7 @@
 import { LightningElement, api, wire } from 'lwc';
 import { getObjectInfo } from 'lightning/uiObjectInfoApi';
-import { getRecord, getFieldValue } from 'lightning/uiRecordApi';
+import { getRecord, getFieldValue, updateRecord } from 'lightning/uiRecordApi';
+import { ShowToastEvent } from 'lightning/platformShowToastEvent';
 
 export default class StatusIndicator extends LightningElement {
   @api recordId;
@@ -10,12 +11,17 @@ export default class StatusIndicator extends LightningElement {
   record;
   objectInfo;
   statusValue;
+  statusOptions = [];
   loadError;
+  isEditing = false;
+  isSaving = false;
+  errorMessage = '';
 
   @wire(getObjectInfo, { objectApiName: '$objectApiName' })
   wiredObjectInfo({ data, error }) {
     if (data) {
       this.objectInfo = data;
+      this.extractStatusOptions();
       this.loadError = null;
     } else if (error) {
       this.loadError = 'Failed to load object information';
@@ -34,21 +40,36 @@ export default class StatusIndicator extends LightningElement {
   }
 
   get recordFields() {
-    return [`${this.objectApiName}.${this.statusFieldApiName}`];
+    return [`${this.objectApiName}.${this.statusFieldApiName}`, `${this.objectApiName}.Id`];
+  }
+
+  extractStatusOptions() {
+    if (!this.objectInfo || !this.objectInfo.fields) return;
+    
+    const field = this.objectInfo.fields[this.statusFieldApiName];
+    if (field && field.picklistValues) {
+      this.statusOptions = field.picklistValues
+        .filter(val => val.valid)
+        .map(val => ({
+          label: val.label,
+          value: val.value
+        }));
+    }
   }
 
   updateStatus() {
     if (!this.record) return;
-    
     this.statusValue = getFieldValue(this.record, `${this.objectApiName}.${this.statusFieldApiName}`);
   }
 
   get statusLabel() {
-    return this.statusValue || 'Unknown';
+    if (!this.statusValue) return 'Unknown';
+    const option = this.statusOptions.find(opt => opt.value === this.statusValue);
+    return option ? option.label : this.statusValue;
   }
 
   get statusIndicatorClass() {
-    const baseClass = 'status-indicator';
+    const baseClass = 'status-badge';
     if (!this.statusValue) return baseClass;
     const statusClass = `status-${this.statusValue.toLowerCase().replace(/\s+/g, '-')}`;
     return `${baseClass} ${statusClass}`;
@@ -59,6 +80,82 @@ export default class StatusIndicator extends LightningElement {
   }
 
   get hasError() {
-    return !!this.loadError;
+    return !!this.loadError || !!this.errorMessage;
+  }
+
+  get displayError() {
+    return this.errorMessage || this.loadError;
+  }
+
+  handleEditClick() {
+    this.isEditing = true;
+    this.errorMessage = '';
+  }
+
+  handleCancel() {
+    this.isEditing = false;
+    this.errorMessage = '';
+  }
+
+  handleStatusChange(event) {
+    const newStatus = event.detail.value;
+    this.updateStatusValue(newStatus);
+  }
+
+  updateStatusValue(newStatus) {
+    if (!newStatus || newStatus === this.statusValue) {
+      this.isEditing = false;
+      return;
+    }
+
+    this.isSaving = true;
+    this.errorMessage = '';
+
+    const fields = {
+      Id: this.recordId,
+      [this.statusFieldApiName]: newStatus
+    };
+
+    updateRecord({ fields })
+      .then(() => {
+        this.isSaving = false;
+        this.isEditing = false;
+        this.showToast('Success', 'Status updated successfully', 'success');
+      })
+      .catch(error => {
+        this.isSaving = false;
+        this.errorMessage = this.formatErrorMessage(error);
+        this.showToast('Error', this.errorMessage, 'error');
+      });
+  }
+
+  formatErrorMessage(error) {
+    if (!error) return 'An unknown error occurred';
+
+    if (error.body) {
+      if (error.body.message) {
+        return error.body.message;
+      }
+      if (error.body.pageErrors && error.body.pageErrors.length > 0) {
+        return error.body.pageErrors[0].message;
+      }
+      if (error.body.fieldErrors) {
+        const fieldErrors = Object.values(error.body.fieldErrors).flat();
+        if (fieldErrors.length > 0) {
+          return fieldErrors.map(e => e.message).join(', ');
+        }
+      }
+    }
+    return error.message || 'Failed to update status';
+  }
+
+  showToast(title, message, variant) {
+    this.dispatchEvent(
+      new ShowToastEvent({
+        title,
+        message,
+        variant
+      })
+    );
   }
 }
