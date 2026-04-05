@@ -4,12 +4,15 @@
     <active>true</active>
     <description>Enforces forward-only status transitions: Draft→{Sent,Void}, Sent→{Paid,Void}, Paid→Void, Void→Void</description>
     <errorConditionFormula>AND(
+        NOT(ISNEW()),
         ISCHANGED(Status__c),
-        OR(
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Draft&quot;), NOT(OR(ISPICKVAL(Status__c, &quot;Sent&quot;), ISPICKVAL(Status__c, &quot;Void&quot;)))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Sent&quot;), NOT(OR(ISPICKVAL(Status__c, &quot;Paid&quot;), ISPICKVAL(Status__c, &quot;Void&quot;)))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Paid&quot;), NOT(ISPICKVAL(Status__c, &quot;Void&quot;))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Void&quot;), NOT(ISPICKVAL(Status__c, &quot;Void&quot;)))
+        NOT(
+            OR(
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Draft&quot;, OR(TEXT(Status__c) = &quot;Sent&quot;, TEXT(Status__c) = &quot;Void&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Sent&quot;, OR(TEXT(Status__c) = &quot;Paid&quot;, TEXT(Status__c) = &quot;Void&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Paid&quot;, TEXT(Status__c) = &quot;Void&quot;),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Void&quot;, TEXT(Status__c) = &quot;Void&quot;)
+            )
         )
     )</errorConditionFormula>
     <errorMessage>Invalid Invoice status transition. Allowed transitions: Draft→{Sent,Void}, Sent→{Paid,Void}, Paid→Void</errorMessage>

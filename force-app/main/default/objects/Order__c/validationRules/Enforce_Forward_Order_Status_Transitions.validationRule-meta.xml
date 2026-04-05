@@ -2,15 +2,16 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Enforce_Forward_Order_Status_Transitions</fullName>
     <active>true</active>
-    <description>Enforces forward-only status transitions: Draft→{Confirmed,Cancelled}, Confirmed→{Partially Fulfilled,Fulfilled,Cancelled}, Partially Fulfilled→{Fulfilled,Cancelled}, Fulfilled→Cancelled</description>
+    <description>Enforces forward-only status transitions: Draft→{Confirmed,Cancelled}, Confirmed→{Partially Fulfilled,Fulfilled,Cancelled}, Partially Fulfilled→{Fulfilled,Cancelled}, Fulfilled/Cancelled are terminal</description>
     <errorConditionFormula>AND(
+        NOT(ISNEW()),
         ISCHANGED(Status__c),
-        OR(
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Draft&quot;), NOT(OR(ISPICKVAL(Status__c, &quot;Confirmed&quot;), ISPICKVAL(Status__c, &quot;Cancelled&quot;)))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Confirmed&quot;), NOT(OR(ISPICKVAL(Status__c, &quot;Partially Fulfilled&quot;), ISPICKVAL(Status__c, &quot;Fulfilled&quot;), ISPICKVAL(Status__c, &quot;Cancelled&quot;)))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Partially Fulfilled&quot;), NOT(OR(ISPICKVAL(Status__c, &quot;Fulfilled&quot;), ISPICKVAL(Status__c, &quot;Cancelled&quot;)))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Fulfilled&quot;), NOT(OR(ISPICKVAL(Status__c, &quot;Cancelled&quot;)))),
-            AND(ISPICKVAL(PRIORVALUE(Status__c), &quot;Cancelled&quot;), NOT(ISPICKVAL(Status__c, &quot;Cancelled&quot;)))
+        NOT(
+            OR(
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Draft&quot;, OR(TEXT(Status__c) = &quot;Confirmed&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Confirmed&quot;, OR(TEXT(Status__c) = &quot;Partially Fulfilled&quot;, TEXT(Status__c) = &quot;Fulfilled&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Partially Fulfilled&quot;, OR(TEXT(Status__c) = &quot;Fulfilled&quot;, TEXT(Status__c) = &quot;Cancelled&quot;))
+            )
         )
     )</errorConditionFormula>
     <errorMessage>Invalid Order status transition. Allowed transitions: Draft→{Confirmed, Cancelled}, Confirmed→{Partially Fulfilled, Fulfilled, Cancelled}, Partially Fulfilled→{Fulfilled, Cancelled}, Fulfilled→Cancelled</errorMessage>

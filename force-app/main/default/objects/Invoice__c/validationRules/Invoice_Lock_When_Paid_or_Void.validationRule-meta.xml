@@ -7,8 +7,8 @@
         NOT(ISNEW()),
         NOT(ISCHANGED(Status__c)),
         OR(
-            ISPICKVAL(PRIORVALUE(Status__c), &quot;Paid&quot;),
-            ISPICKVAL(PRIORVALUE(Status__c), &quot;Void&quot;)
+            TEXT(PRIORVALUE(Status__c)) = &quot;Paid&quot;,
+            TEXT(PRIORVALUE(Status__c)) = &quot;Void&quot;
         )
     )</errorConditionFormula>
     <errorMessage>This Invoice cannot be edited because it has been Paid or Voided. To make changes, please create a new invoice or contact your administrator.</errorMessage>

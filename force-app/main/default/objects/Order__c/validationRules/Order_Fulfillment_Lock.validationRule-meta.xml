@@ -7,9 +7,9 @@
         NOT(ISNEW()),
         NOT(ISCHANGED(Status__c)),
         OR(
-            ISPICKVAL(PRIORVALUE(Status__c), &quot;Fulfilled&quot;),
-            ISPICKVAL(PRIORVALUE(Status__c), &quot;Partially Fulfilled&quot;),
-            ISPICKVAL(PRIORVALUE(Status__c), &quot;Cancelled&quot;)
+            TEXT(PRIORVALUE(Status__c)) = &quot;Fulfilled&quot;,
+            TEXT(PRIORVALUE(Status__c)) = &quot;Partially Fulfilled&quot;,
+            TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;
         )
     )</errorConditionFormula>
     <errorMessage>This Order cannot be edited because it has been Fulfilled, Partially Fulfilled, or Cancelled. To make changes, please create a new order or contact your administrator.</errorMessage>

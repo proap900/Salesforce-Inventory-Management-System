@@ -5,7 +5,7 @@
     <errorConditionFormula>AND(
     NOT(ISNEW()),
     NOT(ISCHANGED(Approval_Status__c)),
-    ISPICKVAL(PRIORVALUE(Approval_Status__c), "Approved"),
+    TEXT(PRIORVALUE(Approval_Status__c)) = &quot;Approved&quot;,
     NOT(ISBLANK(Stock_Transaction__c))
 )</errorConditionFormula>
     <errorMessage>This request has been approved and a stock transaction has been created. It cannot be edited.</errorMessage>
