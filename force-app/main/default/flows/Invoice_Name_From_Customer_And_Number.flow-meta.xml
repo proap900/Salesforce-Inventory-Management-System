@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Flow xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>66.0</apiVersion>
+    <areMetricsLoggedToDataCloud>false</areMetricsLoggedToDataCloud>
+    <formulas>
+        <name>Composed_Invoice_Name</name>
+        <dataType>String</dataType>
+        <expression>IF(ISBLANK({!$Record.Customer_Name__c}), &quot;Customer&quot;, {!$Record.Customer_Name__c}) &amp; &quot; - &quot; &amp; {!$Record.Invoice_Number__c}</expression>
+    </formulas>
+    <label>Invoice Name From Customer And Number</label>
+    <processType>AutoLaunchedFlow</processType>
+    <recordUpdates>
+        <name>Update_Invoice_Name</name>
+        <label>Update Invoice Name</label>
+        <locationX>176</locationX>
+        <locationY>188</locationY>
+        <inputAssignments>
+            <field>Name</field>
+            <value>
+                <elementReference>Composed_Invoice_Name</elementReference>
+            </value>
+        </inputAssignments>
+        <inputReference>$Record</inputReference>
+    </recordUpdates>
+    <start>
+        <locationX>50</locationX>
+        <locationY>0</locationY>
+        <connector>
+            <targetReference>Update_Invoice_Name</targetReference>
+        </connector>
+        <object>Invoice__c</object>
+        <recordTriggerType>Create</recordTriggerType>
+        <triggerType>RecordAfterSave</triggerType>
+    </start>
+    <status>Active</status>
+</Flow>

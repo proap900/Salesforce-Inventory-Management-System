@@ -1,0 +1,495 @@
+<apex:page controller="InvoiceBillPrintController" showHeader="false" sidebar="false" standardStylesheets="false" applyBodyTag="false" docType="html-5.0">
+<html>
+  <head>
+    <title>Invoice Print</title>
+    <style>
+      :root {
+        --ink: #182b3b;
+        --muted: #4f6173;
+        --line: #d6dee8;
+        --surface: #ffffff;
+        --canvas: #eef3f8;
+        --navy: #13324a;
+        --navy-soft: #244d6d;
+        --accent: #f3b23f;
+      }
+
+      body {
+        background: var(--canvas);
+        color: var(--ink);
+        font-family: Arial, sans-serif;
+        margin: 0;
+        padding: 24px;
+      }
+
+      .document {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        box-shadow: 0 16px 34px rgba(18, 45, 68, 0.12);
+        margin: 0 auto;
+        max-width: 960px;
+        overflow: hidden;
+      }
+
+      .letterhead {
+        background: linear-gradient(130deg, var(--navy) 0%, var(--navy-soft) 100%);
+        color: #ffffff;
+        display: flex;
+        gap: 16px;
+        justify-content: space-between;
+        padding: 16px 20px;
+      }
+
+      .identity {
+        align-items: flex-start;
+        display: flex;
+        gap: 12px;
+      }
+
+      .logo-block {
+        align-items: center;
+        background: rgba(255, 255, 255, 0.15);
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        border-radius: 8px;
+        display: flex;
+        height: 48px;
+        justify-content: center;
+        min-width: 48px;
+      }
+
+      .logo-text {
+        font-size: 15px;
+        font-weight: 700;
+        letter-spacing: 0.08em;
+      }
+
+      .org {
+        font-size: 12px;
+        letter-spacing: 0.08em;
+        margin: 0 0 4px;
+        text-transform: uppercase;
+      }
+
+      .title {
+        font-size: 30px;
+        letter-spacing: 0.04em;
+        margin: 2px 0;
+        text-transform: uppercase;
+      }
+
+      .number {
+        margin: 0;
+        font-size: 16px;
+      }
+
+      .company-panel {
+        text-align: right;
+      }
+
+      .dept {
+        font-size: 11px;
+        letter-spacing: 0.06em;
+        margin: 0 0 6px;
+        opacity: 0.9;
+        text-transform: uppercase;
+      }
+
+      .company-line {
+        font-size: 12px;
+        margin: 2px 0;
+        opacity: 0.94;
+      }
+
+      .status {
+        border-radius: 18px;
+        border: 1px solid rgba(255, 255, 255, 0.35);
+        display: inline-block;
+        font-size: 11px;
+        font-weight: 700;
+        letter-spacing: 0.04em;
+        margin-top: 8px;
+        padding: 4px 11px;
+        text-transform: uppercase;
+      }
+
+      .content {
+        padding: 16px 20px 18px;
+      }
+
+      .meta-grid {
+        display: grid;
+        gap: 11px;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        margin-bottom: 14px;
+      }
+
+      .card {
+        background: #f7fbff;
+        border: 1px solid #dfe8f2;
+        border-radius: 8px;
+        padding: 10px;
+      }
+
+      .card h3 {
+        color: #17314a;
+        font-size: 13px;
+        margin: 0 0 8px;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+      }
+
+      .card p {
+        color: #34495e;
+        font-size: 12px;
+        line-height: 1.45;
+        margin: 4px 0;
+      }
+
+      .pair {
+        border-bottom: 1px dashed #d4e0ec;
+        display: flex;
+        font-size: 12px;
+        justify-content: space-between;
+        padding: 5px 0;
+      }
+
+      .table {
+        border-collapse: collapse;
+        border: 1px solid #dde6f1;
+        border-radius: 8px;
+        width: 100%;
+      }
+
+      .table th,
+      .table td {
+        border-bottom: 1px solid #e4ecf5;
+        font-size: 12px;
+        padding: 8px;
+      }
+
+      .table th {
+        background: #eef4fb;
+        color: #2f465d;
+        text-align: left;
+        text-transform: uppercase;
+        letter-spacing: 0.03em;
+        font-size: 11px;
+      }
+
+      .table tbody tr:nth-child(even) {
+        background: #fbfdff;
+      }
+
+      .num {
+        text-align: right;
+      }
+
+      .totals {
+        border: 1px solid #dce6f1;
+        border-radius: 8px;
+        margin: 14px 0 0 auto;
+        max-width: 340px;
+        padding: 10px 12px;
+        width: 100%;
+      }
+
+      .total-row {
+        display: flex;
+        font-size: 13px;
+        justify-content: space-between;
+        padding: 5px 0;
+      }
+
+      .grand {
+        border-top: 1px solid #d4deea;
+        font-size: 15px;
+        font-weight: 700;
+        margin-top: 4px;
+        padding-top: 8px;
+      }
+
+      .terms-signature {
+        display: grid;
+        gap: 12px;
+        grid-template-columns: 1.2fr 1fr;
+        margin-top: 16px;
+      }
+
+      .terms-box,
+      .signature-box {
+        background: #f9fcff;
+        border: 1px solid #dce6f2;
+        border-radius: 8px;
+        padding: 12px;
+      }
+
+      .terms-box h4,
+      .signature-box h4 {
+        color: #17324a;
+        font-size: 12px;
+        letter-spacing: 0.05em;
+        margin: 0 0 8px;
+        text-transform: uppercase;
+      }
+
+      .terms-line {
+        color: #30495f;
+        font-size: 12px;
+        line-height: 1.5;
+        margin: 4px 0;
+      }
+
+      .signature-area {
+        border-bottom: 1px solid #94a8bc;
+        height: 34px;
+        margin: 12px 0 6px;
+      }
+
+      .signature-name {
+        color: #1f3449;
+        font-size: 12px;
+        font-weight: 700;
+        margin: 0;
+      }
+
+      .signature-title {
+        color: #50667c;
+        font-size: 11px;
+        margin: 3px 0 0;
+      }
+
+      .doc-footer {
+        border-top: 1px solid #dce6f2;
+        color: #5a6f84;
+        font-size: 11px;
+        margin-top: 14px;
+        padding-top: 10px;
+      }
+
+      .accent {
+        color: #8e5e09;
+        font-weight: 700;
+      }
+
+      .error-box {
+        background: #fff3f3;
+        border: 1px solid #f0c6c6;
+        border-radius: 8px;
+        color: #7d1f1f;
+        margin: 24px auto;
+        max-width: 720px;
+        padding: 14px;
+      }
+
+      .toolbar {
+        margin: 0 auto 14px;
+        max-width: 960px;
+        text-align: right;
+      }
+
+      .toolbar button {
+        background: #1d4d6a;
+        border: none;
+        border-radius: 6px;
+        color: #ffffff;
+        cursor: pointer;
+        font-size: 12px;
+        font-weight: 700;
+        padding: 8px 12px;
+      }
+
+      @media (max-width: 860px) {
+        body {
+          padding: 14px;
+        }
+
+        .letterhead {
+          flex-direction: column;
+        }
+
+        .company-panel {
+          text-align: left;
+        }
+
+        .meta-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .terms-signature {
+          grid-template-columns: 1fr;
+        }
+
+        .totals {
+          max-width: 100%;
+        }
+
+        .table {
+          display: block;
+          overflow-x: auto;
+          white-space: nowrap;
+        }
+      }
+
+      @media print {
+        body {
+          background: #ffffff;
+          padding: 0;
+        }
+
+        .toolbar {
+          display: none;
+        }
+
+        .document {
+          border: none;
+          border-radius: 0;
+          box-shadow: none;
+          max-width: 100%;
+        }
+
+        .table {
+          display: table;
+          white-space: normal;
+        }
+      }
+    </style>
+    <script>
+      window.addEventListener('load', function () {
+        var params = new URLSearchParams(window.location.search);
+        if (params.get('autoprint') === '1') {
+          window.setTimeout(function () {
+            window.print();
+          }, 250);
+        }
+      });
+
+      function printNow() {
+        window.print();
+      }
+    </script>
+  </head>
+  <body>
+    <apex:outputPanel rendered="{!hasInvoiceData}">
+      <div class="toolbar">
+        <button type="button" onclick="printNow()">Print / Save PDF</button>
+      </div>
+
+      <article class="document">
+        <section class="letterhead">
+          <div class="identity">
+            <div class="logo-block"><span class="logo-text">{!organizationInitials}</span></div>
+            <div>
+              <p class="org">{!organizationNameDisplay}</p>
+              <h1 class="title">Invoice</h1>
+              <p class="number">{!invoiceNumberDisplay}</p>
+            </div>
+          </div>
+
+          <div class="company-panel">
+            <p class="dept">Accounts Receivable</p>
+            <p class="company-line">Billing Desk</p>
+            <p class="company-line">business@company.example</p>
+            <p class="company-line">+1 (555) 010-1000</p>
+            <span class="status">{!invoiceData.status}</span>
+          </div>
+        </section>
+
+        <section class="content">
+          <div class="meta-grid">
+            <div class="card">
+              <h3>Bill To</h3>
+              <p><strong>{!customerNameDisplay}</strong></p>
+              <p>{!customerEmailDisplay}</p>
+              <p>{!shippingAddressDisplay}</p>
+            </div>
+
+            <div class="card">
+              <h3>Invoice Details</h3>
+              <div class="pair"><span>Invoice Date</span><span><apex:outputText value="{0,date,MMM dd, yyyy}"><apex:param value="{!invoiceData.invoiceDate}" /></apex:outputText></span></div>
+              <div class="pair"><span>Due Date</span><span><apex:outputText value="{0,date,MMM dd, yyyy}"><apex:param value="{!invoiceData.dueDate}" /></apex:outputText></span></div>
+              <div class="pair"><span>Paid Date</span><span><apex:outputText value="{0,date,MMM dd, yyyy}"><apex:param value="{!invoiceData.paidDate}" /></apex:outputText></span></div>
+            </div>
+
+            <div class="card">
+              <h3>Order Reference</h3>
+              <div class="pair"><span>Order No.</span><span>{!orderNumberDisplay}</span></div>
+              <div class="pair"><span>Order Date</span><span><apex:outputText value="{0,date,MMM dd, yyyy}"><apex:param value="{!invoiceData.orderDate}" /></apex:outputText></span></div>
+              <div class="pair"><span>Total Qty</span><span><apex:outputText value="{0,number,#,##0.##}"><apex:param value="{!safeTotalQuantity}" /></apex:outputText></span></div>
+            </div>
+          </div>
+
+          <table class="table">
+            <thead>
+              <tr>
+                <th>#</th>
+                <th>Product</th>
+                <th>SKU</th>
+                <th class="num">Qty</th>
+                <th class="num">Unit Price</th>
+                <th class="num">Line Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <apex:repeat value="{!invoiceData.items}" var="item" rendered="{!hasItems}">
+                <tr>
+                  <td>{!item.lineNumber}</td>
+                  <td>{!item.productName}</td>
+                  <td>{!item.productSku}</td>
+                  <td class="num"><apex:outputText value="{0,number,#,##0.##}"><apex:param value="{!item.quantity}" /></apex:outputText></td>
+                  <td class="num">{!invoiceData.currencyCode} <apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!item.unitPrice}" /></apex:outputText></td>
+                  <td class="num">{!invoiceData.currencyCode} <apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!item.lineTotal}" /></apex:outputText></td>
+                </tr>
+              </apex:repeat>
+              <apex:outputPanel rendered="{!NOT(hasItems)}" layout="none">
+                <tr>
+                  <td colspan="6">No products found for this invoice.</td>
+                </tr>
+              </apex:outputPanel>
+            </tbody>
+          </table>
+
+          <section class="totals">
+            <div class="total-row">
+              <span>Subtotal</span>
+              <span>{!invoiceData.currencyCode} <apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!safeSubtotal}" /></apex:outputText></span>
+            </div>
+            <div class="total-row">
+              <span>Tax</span>
+              <span>{!invoiceData.currencyCode} <apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!safeTaxAmount}" /></apex:outputText></span>
+            </div>
+            <div class="total-row grand">
+              <span>Total Due</span>
+              <span>{!invoiceData.currencyCode} <apex:outputText value="{0,number,#,##0.00}"><apex:param value="{!safeTotalAmount}" /></apex:outputText></span>
+            </div>
+          </section>
+
+          <section class="terms-signature">
+            <article class="terms-box">
+              <h4>Payment Terms</h4>
+              <p class="terms-line"><span class="accent">Terms:</span> {!paymentTermsDisplay}</p>
+              <p class="terms-line"><span class="accent">Instructions:</span> {!paymentInstructions}</p>
+              <p class="terms-line"><span class="accent">Reference:</span> Use invoice number {!invoiceNumberDisplay} in remittance details.</p>
+            </article>
+
+            <article class="signature-box">
+              <h4>Authorized By</h4>
+              <div class="signature-area"></div>
+              <p class="signature-name">{!signatureName}</p>
+              <p class="signature-title">{!signatureTitle}</p>
+            </article>
+          </section>
+
+          <footer class="doc-footer">
+            {!footerLegalNote}
+          </footer>
+        </section>
+      </article>
+    </apex:outputPanel>
+
+    <apex:outputPanel rendered="{!NOT(hasInvoiceData)}">
+      <div class="error-box">{!errorMessage}</div>
+    </apex:outputPanel>
+  </body>
+</html>
+</apex:page>

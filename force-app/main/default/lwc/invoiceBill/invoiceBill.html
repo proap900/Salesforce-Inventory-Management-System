@@ -1,0 +1,192 @@
+<template>
+  <section class="invoice-shell">
+    <header class="toolbar">
+      <div class="toolbar-copy">
+        <p class="eyebrow">Finance Document</p>
+        <h1 class="title">Professional Invoice</h1>
+        <p class="subtitle">
+          Structured bill view with product-level pricing and print-ready
+          output.
+        </p>
+      </div>
+
+      <lightning-button
+        class="print-button"
+        label="Print Invoice PDF"
+        title="Print Invoice PDF"
+        variant="brand"
+        icon-name="utility:print"
+        onclick={handlePrintPdf}
+      ></lightning-button>
+    </header>
+
+    <template if:true={isLoading}>
+      <div class="state-box">
+        <lightning-spinner
+          alternative-text="Loading invoice"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:true={error}>
+      <div class="state-box error-box">
+        <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+        <p>{error}</p>
+      </div>
+    </template>
+
+    <template if:true={hasInvoiceData}>
+      <article class="invoice-document">
+        <section class="doc-header">
+          <div class="doc-brand">
+            <p class="org-name">{invoiceData.organizationName}</p>
+            <h2 class="doc-title">Invoice</h2>
+            <p class="doc-number">{invoiceData.invoiceNumberDisplay}</p>
+          </div>
+
+          <div class="doc-status">
+            <span class={statusClass}>{invoiceData.statusDisplay}</span>
+            <p class="status-copy">Generated from selected invoice record.</p>
+          </div>
+        </section>
+
+        <section class="meta-grid">
+          <article class="meta-card">
+            <h3>Bill To</h3>
+            <p class="name-strong">{invoiceData.customerNameDisplay}</p>
+            <p>{invoiceData.customerEmailDisplay}</p>
+            <p>{invoiceData.shippingAddressDisplay}</p>
+          </article>
+
+          <article class="meta-card">
+            <h3>Invoice Details</h3>
+            <div class="meta-line">
+              <span>Invoice Date</span>
+              <span>{invoiceData.invoiceDateDisplay}</span>
+            </div>
+            <div class="meta-line">
+              <span>Due Date</span>
+              <span>{invoiceData.dueDateDisplay}</span>
+            </div>
+            <div class="meta-line">
+              <span>Paid Date</span>
+              <span>{invoiceData.paidDateDisplay}</span>
+            </div>
+          </article>
+
+          <article class="meta-card">
+            <h3>Order Reference</h3>
+            <div class="meta-line">
+              <span>Order No.</span>
+              <span>{invoiceData.orderNumberDisplay}</span>
+            </div>
+            <div class="meta-line">
+              <span>Order Date</span>
+              <span>{invoiceData.orderDateDisplay}</span>
+            </div>
+            <div class="meta-line">
+              <span>Items</span>
+              <span>{invoiceData.lineCountDisplay}</span>
+            </div>
+          </article>
+        </section>
+
+        <section class="items-section">
+          <header class="items-header">
+            <h3>Products Sold</h3>
+            <div class="items-metrics">
+              <span>Total Qty: {invoiceData.totalQuantityDisplay}</span>
+            </div>
+          </header>
+
+          <template if:true={hasItems}>
+            <div class="table-wrap">
+              <table class="items-table">
+                <thead>
+                  <tr>
+                    <th>#</th>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th class="num">Qty</th>
+                    <th class="num">Unit Price</th>
+                    <th class="num">Line Total</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <template for:each={invoiceData.items} for:item="item">
+                    <tr key={item.lineItemId}>
+                      <td>{item.lineIndex}</td>
+                      <td>{item.productNameDisplay}</td>
+                      <td>{item.productSkuDisplay}</td>
+                      <td class="num">{item.quantityDisplay}</td>
+                      <td class="num">{item.unitPriceDisplay}</td>
+                      <td class="num">{item.lineTotalDisplay}</td>
+                    </tr>
+                  </template>
+                </tbody>
+              </table>
+            </div>
+
+            <div class="mobile-items">
+              <template for:each={invoiceData.items} for:item="item">
+                <article class="mobile-item" key={item.lineItemId}>
+                  <div class="mobile-item-head">
+                    <p class="mobile-item-name">
+                      {item.lineIndex}. {item.productNameDisplay}
+                    </p>
+                    <span class="mobile-item-sku"
+                      >{item.productSkuDisplay}</span
+                    >
+                  </div>
+
+                  <div class="mobile-item-grid">
+                    <div class="mobile-pair">
+                      <span>Qty</span>
+                      <span>{item.quantityDisplay}</span>
+                    </div>
+                    <div class="mobile-pair">
+                      <span>Unit</span>
+                      <span>{item.unitPriceDisplay}</span>
+                    </div>
+                    <div class="mobile-pair mobile-total">
+                      <span>Line Total</span>
+                      <span>{item.lineTotalDisplay}</span>
+                    </div>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </template>
+
+          <template if:false={hasItems}>
+            <div class="empty-state">
+              No products found for this invoice's order.
+            </div>
+          </template>
+        </section>
+
+        <section class="totals-panel">
+          <div class="total-row">
+            <span>Subtotal</span>
+            <span>{invoiceData.subtotalDisplay}</span>
+          </div>
+          <div class="total-row">
+            <span>Tax</span>
+            <span>{invoiceData.taxDisplay}</span>
+          </div>
+          <div class="total-row grand-total">
+            <span>Total Due</span>
+            <span>{invoiceData.totalDisplay}</span>
+          </div>
+        </section>
+
+        <footer class="doc-footer">
+          <p>
+            This invoice is system-generated by {invoiceData.organizationName}.
+            Use the print action to save a PDF copy for accounting.
+          </p>
+        </footer>
+      </article>
+    </template>
+  </section>
+</template>
