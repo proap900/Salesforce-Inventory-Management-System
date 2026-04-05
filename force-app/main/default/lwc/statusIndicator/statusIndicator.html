@@ -12,10 +12,13 @@
         <div class="status-header">
           <span class="status-label">Current Status</span>
         </div>
-        
+
         <div class="status-display">
           <div class={statusIndicatorClass}>
-            <lightning-icon icon-name="utility:check" size="small"></lightning-icon>
+            <lightning-icon
+              icon-name="utility:check"
+              size="small"
+            ></lightning-icon>
           </div>
           <div class="status-text">
             <div class="status-value">{statusLabel}</div>
@@ -34,7 +37,10 @@
 
     <template if:false={statusValue}>
       <div class="loading-state">
-        <lightning-spinner size="small" alternative-text="Loading status"></lightning-spinner>
+        <lightning-spinner
+          size="small"
+          alternative-text="Loading status"
+        ></lightning-spinner>
         <p>Loading status information...</p>
       </div>
     </template>

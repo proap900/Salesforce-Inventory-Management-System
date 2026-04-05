@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+    <apiVersion>58.0</apiVersion>
+    <isExposed>true</isExposed>
+    <masterLabel>Order Tracker</masterLabel>
+    <description>Visual workflow tracker showing order/PO progression through stages</description>
+    <targets>
+        <target>lightning__RecordPage</target>
+        <target>lightning__AppPage</target>
+    </targets>
+    <targetConfigs>
+        <targetConfig targets="lightning__RecordPage">
+            <property name="recordId" type="String" required="true" description="The record ID to display" />
+            <property name="objectApiName" type="String" required="true" description="The object API name (Order__c, Purchase_Order__c, Invoice__c)" />
+            <property name="statusFieldApiName" type="String" default="Status__c" description="The API name of the status field" />
+        </targetConfig>
+        <targetConfig targets="lightning__AppPage">
+            <property name="recordId" type="String" description="The record ID to display" />
+            <property name="objectApiName" type="String" description="The object API name (Order__c, Purchase_Order__c, Invoice__c)" />
+            <property name="statusFieldApiName" type="String" default="Status__c" description="The API name of the status field" />
+        </targetConfig>
+    </targetConfigs>
+</LightningComponentBundle>

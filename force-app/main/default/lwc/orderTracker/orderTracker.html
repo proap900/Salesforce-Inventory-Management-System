@@ -1,0 +1,52 @@
+<template>
+  <template if:true={hasError}>
+    <div class="error-state">
+      <lightning-icon icon-name="utility:error" size="small"></lightning-icon>
+      <p>{loadError}</p>
+    </div>
+  </template>
+
+  <template if:false={hasError}>
+    <template if:true={statusValue}>
+      <div class="tracker-card">
+        <div class="tracker-header">
+          <h2 class="tracker-title">{objectLabel} Progress</h2>
+          <div class="current-status">
+            <span class="status-badge">{currentStageName}</span>
+          </div>
+        </div>
+
+        <div class="progress-bar-container">
+          <div class="progress-bar" style={progressBarStyle}></div>
+        </div>
+
+        <div class="stages-container">
+          <template for:each={workflowStages} for:item="stage">
+            <div
+              key={stage.index}
+              class={stage.cssClass}
+            >
+              <div class="stage-circle">
+                <lightning-icon
+                  icon-name={stage.icon}
+                  size="small"
+                ></lightning-icon>
+              </div>
+              <div class="stage-label">{stage.name}</div>
+            </div>
+          </template>
+        </div>
+      </div>
+    </template>
+
+    <template if:false={statusValue}>
+      <div class="loading-state">
+        <lightning-spinner
+          size="small"
+          alternative-text="Loading status"
+        ></lightning-spinner>
+        <p>Loading workflow status...</p>
+      </div>
+    </template>
+  </template>
+</template>
