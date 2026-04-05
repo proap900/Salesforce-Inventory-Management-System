@@ -3,7 +3,9 @@
     <fullName>cannot_edit_approved_with_transaction</fullName>
     <active>true</active>
     <errorConditionFormula>AND(
-    ISPICKVAL(Approval_Status__c, "Approved"),
+    NOT(ISNEW()),
+    NOT(ISCHANGED(Approval_Status__c)),
+    ISPICKVAL(PRIORVALUE(Approval_Status__c), "Approved"),
     NOT(ISBLANK(Stock_Transaction__c))
 )</errorConditionFormula>
     <errorMessage>This request has been approved and a stock transaction has been created. It cannot be edited.</errorMessage>

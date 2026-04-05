@@ -6,11 +6,12 @@
     <errorConditionFormula>AND(
         NOT(ISNEW()),
         OR(
-            ISPICKVAL(Status__c, &quot;Approved&quot;),
-            ISPICKVAL(Status__c, &quot;Received&quot;),
-            ISPICKVAL(Status__c, &quot;Closed&quot;),
-            ISPICKVAL(Status__c, &quot;Cancelled&quot;)
-        )
+            TEXT(PRIORVALUE(Status__c)) = &quot;Approved&quot;,
+            TEXT(PRIORVALUE(Status__c)) = &quot;Received&quot;,
+            TEXT(PRIORVALUE(Status__c)) = &quot;Closed&quot;,
+            TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;
+        ),
+        NOT(ISCHANGED(Status__c))
     )</errorConditionFormula>
-    <errorMessage>This Purchase Order cannot be edited because it has been Approved, Received, Closed, or Cancelled. To make changes, please create a new PO or contact your administrator.</errorMessage>
+    <errorMessage>Only status updates are allowed once the Purchase Order reaches Approved/Received/Cancelled/Closed. Other fields are locked.</errorMessage>
 </ValidationRule>

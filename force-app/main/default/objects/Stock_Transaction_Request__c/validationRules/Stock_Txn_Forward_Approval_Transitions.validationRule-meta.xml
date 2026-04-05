@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Stock_Txn_Forward_Approval_Transitions</fullName>
+    <active>true</active>
+    <description>Enforces forward-only approval status transitions: Draft→{Submitted,Rejected}, Submitted→{Approved,Rejected}, Approved→final, Rejected→final</description>
+    <errorConditionFormula>AND(
+        ISCHANGED(Approval_Status__c),
+        OR(
+            AND(ISPICKVAL(PRIORVALUE(Approval_Status__c), &quot;Draft&quot;), NOT(OR(ISPICKVAL(Approval_Status__c, &quot;Submitted&quot;), ISPICKVAL(Approval_Status__c, &quot;Rejected&quot;)))),
+            AND(ISPICKVAL(PRIORVALUE(Approval_Status__c), &quot;Submitted&quot;), NOT(OR(ISPICKVAL(Approval_Status__c, &quot;Approved&quot;), ISPICKVAL(Approval_Status__c, &quot;Rejected&quot;))))
+        )
+    )</errorConditionFormula>
+    <errorMessage>Invalid approval status transition. Allowed transitions: Draft→{Submitted,Rejected}, Submitted→{Approved,Rejected}</errorMessage>
+</ValidationRule>

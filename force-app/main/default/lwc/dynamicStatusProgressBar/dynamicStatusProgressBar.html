@@ -1,0 +1,89 @@
+<template>
+  <lightning-card title={title} icon-name="utility:trail">
+    <template if:true={hasError}>
+      <div class="state-wrap error">
+        <lightning-icon
+          icon-name="utility:error"
+          size="x-small"
+        ></lightning-icon>
+        <p>{errorMessage}</p>
+      </div>
+    </template>
+
+    <template if:false={hasError}>
+      <template if:true={isReady}>
+        <div class="tracker-wrap">
+          <div class="meta-row">
+            <div class="meta-item">
+              <span class="meta-label">Object</span>
+              <span class="meta-value">{objectLabel}</span>
+            </div>
+            <div class="meta-item">
+              <span class="meta-label">Tracking Field</span>
+              <span class="meta-value">{trackingFieldLabel}</span>
+            </div>
+            <div class="meta-item current">
+              <span class="meta-label">Current</span>
+              <span class="meta-value">{currentLabel}</span>
+            </div>
+          </div>
+
+          <template if:true={showProgress}>
+            <div class="progress-container">
+              <lightning-progress-indicator
+                current-step={currentStep}
+                type="path"
+                variant="base"
+                class="progress-path"
+              >
+                <template for:each={steps} for:item="step">
+                  <lightning-progress-step
+                    key={step.value}
+                    label={step.label}
+                    value={step.value}
+                  ></lightning-progress-step>
+                </template>
+              </lightning-progress-indicator>
+              <div class="step-indicators">
+                <template for:each={steps} for:item="step">
+                  <div
+                    key={step.value}
+                    class={step.stepClass}
+                    title={step.label}
+                  >
+                    <template if:true={step.completed}>
+                      <lightning-icon
+                        icon-name="utility:check"
+                        size="x-small"
+                      ></lightning-icon>
+                    </template>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </template>
+
+          <template if:false={showProgress}>
+            <div class="state-wrap empty">
+              <lightning-icon
+                icon-name="utility:info"
+                size="x-small"
+              ></lightning-icon>
+              <p>{emptyMessage}</p>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <template if:false={isReady}>
+        <div class="state-wrap">
+          <lightning-spinner
+            size="small"
+            alternative-text="Loading progress"
+          ></lightning-spinner>
+          <p>Loading progress tracker...</p>
+        </div>
+      </template>
+    </template>
+  </lightning-card>
+</template>

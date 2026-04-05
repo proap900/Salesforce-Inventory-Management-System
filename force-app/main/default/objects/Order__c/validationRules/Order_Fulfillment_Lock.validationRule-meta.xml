@@ -5,10 +5,11 @@
     <description>Prevents editing of Orders once they have been Fulfilled or Cancelled</description>
     <errorConditionFormula>AND(
         NOT(ISNEW()),
+        NOT(ISCHANGED(Status__c)),
         OR(
-            ISPICKVAL(Status__c, &quot;Fulfilled&quot;),
-            ISPICKVAL(Status__c, &quot;Partially Fulfilled&quot;),
-            ISPICKVAL(Status__c, &quot;Cancelled&quot;)
+            ISPICKVAL(PRIORVALUE(Status__c), &quot;Fulfilled&quot;),
+            ISPICKVAL(PRIORVALUE(Status__c), &quot;Partially Fulfilled&quot;),
+            ISPICKVAL(PRIORVALUE(Status__c), &quot;Cancelled&quot;)
         )
     )</errorConditionFormula>
     <errorMessage>This Order cannot be edited because it has been Fulfilled, Partially Fulfilled, or Cancelled. To make changes, please create a new order or contact your administrator.</errorMessage>

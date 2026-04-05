@@ -126,7 +126,6 @@
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
     <tabSettings>
-        <tab>IMS_Manager_Home</tab>
         <visibility>Visible</visibility>
     </tabSettings>
     <tabSettings>

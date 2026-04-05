@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Invoice_Lock_When_Paid_or_Void</fullName>
+    <active>true</active>
+    <description>Prevents editing of Invoices once they have been Paid or Voided</description>
+    <errorConditionFormula>AND(
+        NOT(ISNEW()),
+        NOT(ISCHANGED(Status__c)),
+        OR(
+            ISPICKVAL(PRIORVALUE(Status__c), &quot;Paid&quot;),
+            ISPICKVAL(PRIORVALUE(Status__c), &quot;Void&quot;)
+        )
+    )</errorConditionFormula>
+    <errorMessage>This Invoice cannot be edited because it has been Paid or Voided. To make changes, please create a new invoice or contact your administrator.</errorMessage>
+</ValidationRule>

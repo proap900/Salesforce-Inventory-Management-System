@@ -21,14 +21,14 @@
                 <label>Confirmed</label>
             </value>
             <value>
-                <fullName>Fulfilled</fullName>
-                <default>false</default>
-                <label>Fulfilled</label>
-            </value>
-            <value>
                 <fullName>Partially Fulfilled</fullName>
                 <default>false</default>
                 <label>Partially Fulfilled</label>
+            </value>
+            <value>
+                <fullName>Fulfilled</fullName>
+                <default>false</default>
+                <label>Fulfilled</label>
             </value>
             <value>
                 <fullName>Cancelled</fullName>

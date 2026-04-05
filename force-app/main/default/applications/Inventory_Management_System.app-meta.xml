@@ -33,7 +33,6 @@
     <label>Inventory Management System</label>
     <navType>Standard</navType>
     <tabs>IMS_Navigation_Hub</tabs>
-    <tabs>IMS_Manager_Home</tabs>
     <tabs>IMS_Sales_Home</tabs>
     <tabs>IMS_Warehouse_Home</tabs>
     <tabs>IMS_Procurement_Hub</tabs>

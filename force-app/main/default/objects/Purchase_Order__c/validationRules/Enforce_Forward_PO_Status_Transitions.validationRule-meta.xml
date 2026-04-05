@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Enforce_Forward_PO_Status_Transitions</fullName>
+    <active>true</active>
+    <description>Allows only forward Purchase Order status transitions in enterprise workflow.</description>
+    <errorConditionFormula>AND(
+        NOT(ISNEW()),
+        ISCHANGED(Status__c),
+        NOT(
+            OR(
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Draft&quot;, OR(TEXT(Status__c) = &quot;Submitted&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Submitted&quot;, OR(TEXT(Status__c) = &quot;Approved&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Approved&quot;, OR(TEXT(Status__c) = &quot;Received&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Received&quot;, TEXT(Status__c) = &quot;Closed&quot;),
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;, TEXT(Status__c) = &quot;Closed&quot;)
+            )
+        )
+    )</errorConditionFormula>
+    <errorMessage>Invalid status transition. Allowed flow: Draft → Submitted → Approved → Received → Closed (or Cancelled, then Closed).</errorMessage>
+</ValidationRule>

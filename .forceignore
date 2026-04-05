@@ -10,3 +10,6 @@ package.xml
 
 # LWC Jest
 **/__tests__/**
+
+# Flow definitions cannot be deployed via API
+**/flowDefinitions/**
