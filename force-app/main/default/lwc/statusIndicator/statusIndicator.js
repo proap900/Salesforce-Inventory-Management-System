@@ -11,6 +11,7 @@ export default class StatusIndicator extends LightningElement {
   record;
   objectInfo;
   statusValue;
+  pendingStatusValue;
   statusOptions = [];
   loadError;
   isEditing = false;
@@ -60,6 +61,7 @@ export default class StatusIndicator extends LightningElement {
   updateStatus() {
     if (!this.record) return;
     this.statusValue = getFieldValue(this.record, `${this.objectApiName}.${this.statusFieldApiName}`);
+    this.pendingStatusValue = this.statusValue;
   }
 
   get statusLabel() {
@@ -87,23 +89,29 @@ export default class StatusIndicator extends LightningElement {
     return this.errorMessage || this.loadError;
   }
 
+  get isSaveDisabled() {
+    return this.isSaving || this.pendingStatusValue === this.statusValue;
+  }
+
   handleEditClick() {
     this.isEditing = true;
+    this.pendingStatusValue = this.statusValue;
     this.errorMessage = '';
   }
 
   handleCancel() {
     this.isEditing = false;
+    this.pendingStatusValue = this.statusValue;
     this.errorMessage = '';
   }
 
   handleStatusChange(event) {
-    const newStatus = event.detail.value;
-    this.updateStatusValue(newStatus);
+    this.pendingStatusValue = event.detail.value;
+    this.errorMessage = '';
   }
 
-  updateStatusValue(newStatus) {
-    if (!newStatus || newStatus === this.statusValue) {
+  handleSave() {
+    if (!this.pendingStatusValue || this.pendingStatusValue === this.statusValue) {
       this.isEditing = false;
       return;
     }
@@ -113,7 +121,7 @@ export default class StatusIndicator extends LightningElement {
 
     const fields = {
       Id: this.recordId,
-      [this.statusFieldApiName]: newStatus
+      [this.statusFieldApiName]: this.pendingStatusValue
     };
 
     updateRecord({ fields })
