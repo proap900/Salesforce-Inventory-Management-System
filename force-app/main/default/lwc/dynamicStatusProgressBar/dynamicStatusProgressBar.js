@@ -115,12 +115,12 @@ export default class DynamicStatusProgressBar extends LightningElement {
       value: entry.value
     }));
 
-    // Determine which steps are completed based on current step
-    const currentStepIndex = stepsArray.findIndex((step) => step.value === this.currentStep);
+    // Determine which steps are completed based on currentValue (not currentStep to avoid circular dependency)
+    const currentValueIndex = stepsArray.findIndex((step) => step.value === this.currentValue);
     
     return stepsArray.map((step, index) => {
-      const completed = index < currentStepIndex;
-      const isCurrent = index === currentStepIndex;
+      const completed = index < currentValueIndex && currentValueIndex !== -1;
+      const isCurrent = index === currentValueIndex;
       let stepClass = 'step-indicator';
       if (completed) {
         stepClass = 'step-indicator completed';
