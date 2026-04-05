@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Paid_Date_Must_Be_Blank_Unless_Paid</fullName>
+    <active>true</active>
+    <description>Prevents setting Paid Date unless invoice is in Paid status</description>
+    <errorConditionFormula>AND(
+        TEXT(Status__c) &lt;&gt; &quot;Paid&quot;,
+        NOT(ISBLANK(Paid_Date__c))
+    )</errorConditionFormula>
+    <errorMessage>Paid Date can be entered only when Invoice Status is Paid.</errorMessage>
+</ValidationRule>

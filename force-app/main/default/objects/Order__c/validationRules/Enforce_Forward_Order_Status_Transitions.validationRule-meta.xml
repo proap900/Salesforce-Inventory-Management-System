@@ -14,5 +14,5 @@
             )
         )
     )</errorConditionFormula>
-    <errorMessage>Invalid Order status transition. Allowed transitions: Draft→{Confirmed, Cancelled}, Confirmed→{Partially Fulfilled, Fulfilled, Cancelled}, Partially Fulfilled→{Fulfilled, Cancelled}, Fulfilled→Cancelled</errorMessage>
+    <errorMessage>Invalid Order status transition. Allowed transitions: Draft→{Confirmed, Cancelled}, Confirmed→{Partially Fulfilled, Fulfilled, Cancelled}, Partially Fulfilled→{Fulfilled, Cancelled}. Fulfilled and Cancelled are terminal states.</errorMessage>
 </ValidationRule>

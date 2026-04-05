@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Due_Date_Required_For_Sent_Or_Paid</fullName>
+    <active>true</active>
+    <description>Requires due date once an invoice is sent to customer or marked paid</description>
+    <errorConditionFormula>AND(
+        OR(
+            TEXT(Status__c) = &quot;Sent&quot;,
+            TEXT(Status__c) = &quot;Paid&quot;
+        ),
+        ISBLANK(Due_Date__c)
+    )</errorConditionFormula>
+    <errorMessage>Due Date is required when Invoice Status is Sent or Paid.</errorMessage>
+</ValidationRule>

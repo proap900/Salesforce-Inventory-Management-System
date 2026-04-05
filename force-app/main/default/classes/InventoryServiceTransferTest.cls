@@ -12,7 +12,13 @@ private class InventoryServiceTransferTest {
     insert new List<Warehouse__c>{ warehouseA, warehouseB };
 
     // Create test product
-    Product__c product = new Product__c(Name = 'Test Product', SKU__c = 'SKU001');
+    Product__c product = new Product__c(
+      Name = 'Test Product',
+      SKU__c = 'SKU-87654321',
+      Category__c = 'Finished',
+      Cost_Price__c = 50,
+      Selling_Price__c = 100
+    );
     insert product;
 
     // Create inventory in Warehouse A
@@ -35,6 +41,8 @@ private class InventoryServiceTransferTest {
   @isTest
   static void testTransferWithExplicitDestinationInventory() {
     // Get test data
+    Warehouse__c warehouseA = [SELECT Id FROM Warehouse__c WHERE Name = 'Warehouse A' LIMIT 1];
+    Warehouse__c warehouseB = [SELECT Id FROM Warehouse__c WHERE Name = 'Warehouse B' LIMIT 1];
     Inventory__c invA = [
       SELECT Id, Quantity__c FROM Inventory__c WHERE Quantity__c = 100
       LIMIT 1
@@ -49,6 +57,8 @@ private class InventoryServiceTransferTest {
       Type__c = 'Transfer',
       Inventory__c = invA.Id,
       To_Inventory__c = invB.Id,
+      Source_Warehouse__c = warehouseA.Id,
+      Dest_Warehouse__c = warehouseB.Id,
       Quantity__c = 20
     );
 
@@ -84,6 +94,7 @@ private class InventoryServiceTransferTest {
       Type__c = 'Transfer',
       Inventory__c = invA.Id,
       Dest_Warehouse__c = warehouseB.Id,
+      Source_Warehouse__c = warehouseA.Id,
       Quantity__c = 15
     );
 
@@ -139,14 +150,17 @@ private class InventoryServiceTransferTest {
   @isTest
   static void testNegativeQuantityPreventedInTransfer() {
     Inventory__c inv = [
-      SELECT Id, Quantity__c FROM Inventory__c WHERE Quantity__c = 100
+      SELECT Id, Quantity__c, Warehouse__c FROM Inventory__c WHERE Quantity__c = 100
       LIMIT 1
     ];
+    Warehouse__c warehouseB = [SELECT Id FROM Warehouse__c WHERE Name = 'Warehouse B' LIMIT 1];
 
     // Try to transfer more than available
     Stock_Transaction__c transfer = new Stock_Transaction__c(
       Type__c = 'Transfer',
       Inventory__c = inv.Id,
+      Source_Warehouse__c = inv.Warehouse__c,
+      Dest_Warehouse__c = warehouseB.Id,
       Quantity__c = 150
     );
 
@@ -177,12 +191,16 @@ private class InventoryServiceTransferTest {
         Type__c = 'Transfer',
         Inventory__c = invA.Id,
         To_Inventory__c = invB.Id,
+        Source_Warehouse__c = warehouseA.Id,
+        Dest_Warehouse__c = warehouseB.Id,
         Quantity__c = 10
       ),
       new Stock_Transaction__c(
         Type__c = 'Transfer',
         Inventory__c = invA.Id,
         To_Inventory__c = invB.Id,
+        Source_Warehouse__c = warehouseA.Id,
+        Dest_Warehouse__c = warehouseB.Id,
         Quantity__c = 15
       )
     };
@@ -255,6 +273,8 @@ private class InventoryServiceTransferTest {
       Type__c = 'Transfer',
       Inventory__c = invA.Id,
       To_Inventory__c = invC.Id,
+      Source_Warehouse__c = warehouseA.Id,
+      Dest_Warehouse__c = warehouseC.Id,
       Quantity__c = 10
     );
 
@@ -272,13 +292,14 @@ private class InventoryServiceTransferTest {
   @isTest
   static void testTransferFailsWithoutDestinationWarehouse() {
     Inventory__c inv = [
-      SELECT Id FROM Inventory__c WHERE Quantity__c = 100
+      SELECT Id, Warehouse__c FROM Inventory__c WHERE Quantity__c = 100
       LIMIT 1
     ];
 
     Stock_Transaction__c transfer = new Stock_Transaction__c(
       Type__c = 'Transfer',
       Inventory__c = inv.Id,
+      Source_Warehouse__c = inv.Warehouse__c,
       Quantity__c = 10
     );
 

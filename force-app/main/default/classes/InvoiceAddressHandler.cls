@@ -39,4 +39,16 @@ public with sharing class InvoiceAddressHandler {
     // Populate address from order
     OrderAddressUtility.populateInvoiceAddressFromOrder(newInvoices, orderMap);
   }
+
+  /**
+   * @description Blocks invoice deletion to preserve financial audit history.
+   * @param oldInvoices List of invoices being deleted.
+   */
+  public static void preventInvoiceDelete(List<Invoice__c> oldInvoices) {
+    for (Invoice__c invoice : oldInvoices) {
+      invoice.addError(
+        'Invoice records cannot be deleted once generated. Mark the invoice as Void instead.'
+      );
+    }
+  }
 }

@@ -2,18 +2,16 @@
 <ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
     <fullName>Invoice_Forward_Status_Transitions</fullName>
     <active>true</active>
-    <description>Enforces forward-only status transitions: Draft→{Sent,Void}, Sent→{Paid,Void}, Paid→Void, Void→Void</description>
+    <description>Enforces forward-only status transitions: Draft→{Sent,Void}, Sent→{Paid,Void}; Paid and Void are terminal</description>
     <errorConditionFormula>AND(
         NOT(ISNEW()),
         ISCHANGED(Status__c),
         NOT(
             OR(
                 AND(TEXT(PRIORVALUE(Status__c)) = &quot;Draft&quot;, OR(TEXT(Status__c) = &quot;Sent&quot;, TEXT(Status__c) = &quot;Void&quot;)),
-                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Sent&quot;, OR(TEXT(Status__c) = &quot;Paid&quot;, TEXT(Status__c) = &quot;Void&quot;)),
-                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Paid&quot;, TEXT(Status__c) = &quot;Void&quot;),
-                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Void&quot;, TEXT(Status__c) = &quot;Void&quot;)
+                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Sent&quot;, OR(TEXT(Status__c) = &quot;Paid&quot;, TEXT(Status__c) = &quot;Void&quot;))
             )
         )
     )</errorConditionFormula>
-    <errorMessage>Invalid Invoice status transition. Allowed transitions: Draft→{Sent,Void}, Sent→{Paid,Void}, Paid→Void</errorMessage>
+    <errorMessage>Invalid Invoice status transition. Allowed transitions: Draft→{Sent,Void}, Sent→{Paid,Void}. Paid and Void are final states.</errorMessage>
 </ValidationRule>

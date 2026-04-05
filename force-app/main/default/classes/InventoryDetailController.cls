@@ -32,6 +32,7 @@ public with sharing class InventoryDetailController {
           Reorder_Level__c
         FROM Inventory__c
         WHERE Id = :inventoryId
+        WITH SECURITY_ENFORCED
         LIMIT 1
       ];
 
@@ -60,7 +61,7 @@ public with sharing class InventoryDetailController {
       wrapper.warehouse.location = inventory.Warehouse__r.Location__c;
     } catch (QueryException e) {
       throw new AuraHandledException(
-        'Error retrieving inventory details: ' + e.getMessage()
+        'Unable to retrieve inventory details for this record.'
       );
     }
 

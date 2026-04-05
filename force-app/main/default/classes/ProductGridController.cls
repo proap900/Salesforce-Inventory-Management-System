@@ -10,8 +10,6 @@ public with sharing class ProductGridController {
       return products;
     }
 
-    Set<Id> productIds = new Set<Id>();
-
     try {
       if (objectApiName == 'Purchase_Order__c') {
         // Get all PO Lines and their associated Products
@@ -35,6 +33,7 @@ public with sharing class ProductGridController {
             Received_Qty__c
           FROM PO_Line__c
           WHERE Purchase_Order__c = :recordId AND Product__c != NULL
+          WITH SECURITY_ENFORCED
           ORDER BY Product__r.Name ASC
         ];
 
@@ -85,6 +84,7 @@ public with sharing class ProductGridController {
             Stock_Status__c
           FROM Inventory__c
           WHERE Warehouse__c = :recordId AND Product__c != NULL
+          WITH SECURITY_ENFORCED
           ORDER BY Product__r.Name ASC
         ];
 
@@ -135,6 +135,7 @@ public with sharing class ProductGridController {
             Shipped_Qty__c
           FROM Order_Line_Item__c
           WHERE Order__c = :recordId AND Product__c != NULL
+          WITH SECURITY_ENFORCED
           ORDER BY Product__r.Name ASC
         ];
 
@@ -164,8 +165,9 @@ public with sharing class ProductGridController {
         }
       }
     } catch (Exception e) {
-      System.debug('Error in getOrderProducts: ' + e.getMessage());
-      throw new AuraHandledException(e.getMessage());
+      throw new AuraHandledException(
+        'Unable to load product data. Please contact your administrator if the issue persists.'
+      );
     }
 
     // Handle deduplication based on context

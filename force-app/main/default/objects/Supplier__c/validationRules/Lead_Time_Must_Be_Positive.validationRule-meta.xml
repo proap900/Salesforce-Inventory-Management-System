@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ValidationRule xmlns="http://soap.sforce.com/2006/04/metadata">
+    <fullName>Lead_Time_Must_Be_Positive</fullName>
+    <active>true</active>
+    <description>Supplier lead time must be a positive number when entered</description>
+    <errorConditionFormula>AND(
+        NOT(ISBLANK(Lead_Time_Days__c)),
+        Lead_Time_Days__c &lt;= 0
+    )</errorConditionFormula>
+    <errorMessage>Lead Time Days must be greater than zero.</errorMessage>
+</ValidationRule>

@@ -117,6 +117,11 @@ public with sharing class ProcurementAutomationHandler {
       if (line.Purchase_Order__c != null) {
         poIds.add(line.Purchase_Order__c);
       }
+
+      PO_Line__c oldLine = oldMap.get(line.Id);
+      if (oldLine != null && oldLine.Purchase_Order__c != null) {
+        poIds.add(oldLine.Purchase_Order__c);
+      }
     }
 
     Map<Id, Purchase_Order__c> poById = new Map<Id, Purchase_Order__c>();
@@ -132,18 +137,11 @@ public with sharing class ProcurementAutomationHandler {
         continue;
       }
 
-      Purchase_Order__c parentPo = poById.get(line.Purchase_Order__c);
-      if (parentPo == null && line.Purchase_Order__c != null) {
-        List<Purchase_Order__c> poRows = [
-          SELECT Id, Status__c
-          FROM Purchase_Order__c
-          WHERE Id = :line.Purchase_Order__c
-          LIMIT 1
-        ];
-        if (!poRows.isEmpty()) {
-          parentPo = poRows[0];
-        }
+      Id parentPoId = line.Purchase_Order__c;
+      if (parentPoId == null && oldLine != null) {
+        parentPoId = oldLine.Purchase_Order__c;
       }
+      Purchase_Order__c parentPo = poById.get(parentPoId);
 
       if (parentPo != null) {
         if (
@@ -304,18 +302,6 @@ public with sharing class ProcurementAutomationHandler {
       ) {
         effectivePoId = dbLine.Purchase_Order__c;
         parentPo = poById2.get(effectivePoId);
-      }
-      if (parentPo == null && effectivePoId != null) {
-        List<Purchase_Order__c> parentRows = [
-          SELECT Id, Status__c, Warehouse__c
-          FROM Purchase_Order__c
-          WHERE Id = :effectivePoId
-          LIMIT 1
-        ];
-        if (!parentRows.isEmpty()) {
-          parentPo = parentRows[0];
-          poById2.put(parentPo.Id, parentPo);
-        }
       }
       if (parentPo == null) {
         continue;
@@ -763,7 +749,7 @@ public with sharing class ProcurementAutomationHandler {
         .contains(newStatus);
     }
     if (oldStatus == 'Submitted') {
-      return new Set<String>{ 'Draft', 'Approved', 'Cancelled' }
+      return new Set<String>{ 'Approved', 'Cancelled' }
         .contains(newStatus);
     }
     if (oldStatus == 'Approved') {

@@ -33,6 +33,7 @@ public with sharing class ProductInventoryController {
           Stock_Status__c
         FROM Inventory__c
         WHERE Product__c = :productId
+        WITH SECURITY_ENFORCED
         ORDER BY Warehouse__r.Name ASC
       ];
 
@@ -55,7 +56,7 @@ public with sharing class ProductInventoryController {
       }
     } catch (QueryException e) {
       throw new AuraHandledException(
-        'Error retrieving inventory: ' + e.getMessage()
+        'Unable to retrieve inventory details for this product.'
       );
     }
 

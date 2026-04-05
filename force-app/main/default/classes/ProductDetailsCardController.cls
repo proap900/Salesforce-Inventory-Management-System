@@ -30,6 +30,7 @@ public with sharing class ProductDetailsCardController {
             Purchase_Order__r.Name
           FROM PO_Line__c
           WHERE Id = :recordId
+          WITH SECURITY_ENFORCED
           LIMIT 1
         ];
 
@@ -79,6 +80,7 @@ public with sharing class ProductDetailsCardController {
             Order__r.Order_Number__c
           FROM Order_Line_Item__c
           WHERE Id = :recordId
+          WITH SECURITY_ENFORCED
           LIMIT 1
         ];
 
@@ -111,8 +113,8 @@ public with sharing class ProductDetailsCardController {
         }
       }
     } catch (Exception e) {
-      System.debug('Error in getProductDetails: ' + e.getMessage());
-      result.error = e.getMessage();
+      result.error =
+        'Unable to load product details. Please contact your administrator if the issue persists.';
     }
 
     return result;

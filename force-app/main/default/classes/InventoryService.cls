@@ -16,14 +16,42 @@ public with sharing class InventoryService {
       return;
     }
 
-    List<Inventory__c> inventoriesToUpdate = new List<Inventory__c>();
+    Map<Id, Decimal> positiveReserveDeltasById = new Map<Id, Decimal>();
     for (Id inventoryId : reserveQuantityByInventoryId.keySet()) {
       Decimal reserveQty = reserveQuantityByInventoryId.get(inventoryId);
-      if (reserveQty > 0) {
-        inventoriesToUpdate.add(
-          new Inventory__c(Id = inventoryId, Reserved_Qty__c = reserveQty)
-        );
+      if (inventoryId != null && reserveQty != null && reserveQty > 0) {
+        positiveReserveDeltasById.put(inventoryId, reserveQty);
       }
+    }
+
+    if (positiveReserveDeltasById.isEmpty()) {
+      return;
+    }
+
+    List<Inventory__c> existingInventories = [
+      SELECT Id, Quantity__c, Reserved_Qty__c
+      FROM Inventory__c
+      WHERE Id IN :positiveReserveDeltasById.keySet()
+      FOR UPDATE
+    ];
+
+    List<Inventory__c> inventoriesToUpdate = new List<Inventory__c>();
+    for (Inventory__c existingInventory : existingInventories) {
+      Decimal currentReserved =
+        existingInventory.Reserved_Qty__c == null
+          ? 0
+          : existingInventory.Reserved_Qty__c;
+      Decimal currentQuantity =
+        existingInventory.Quantity__c == null ? 0 : existingInventory.Quantity__c;
+      Decimal reserveDelta = positiveReserveDeltasById.get(existingInventory.Id);
+      Decimal newReserved = currentReserved + reserveDelta;
+
+      // Enforce invariant: reserved quantity cannot exceed total quantity.
+      newReserved = Math.min(newReserved, currentQuantity);
+
+      inventoriesToUpdate.add(
+        new Inventory__c(Id = existingInventory.Id, Reserved_Qty__c = newReserved)
+      );
     }
 
     if (!inventoriesToUpdate.isEmpty()) {
@@ -72,37 +100,61 @@ public with sharing class InventoryService {
       ]
     );
 
-    List<Inventory__c> inventoriesToUpdate = new List<Inventory__c>();
+    Map<Id, Decimal> workingQuantityByInventoryId = new Map<Id, Decimal>();
+    Set<Id> touchedInventoryIds = new Set<Id>();
+    for (Inventory__c inventoryRow : inventoriesById.values()) {
+      workingQuantityByInventoryId.put(
+        inventoryRow.Id,
+        inventoryRow.Quantity__c == null ? 0 : inventoryRow.Quantity__c
+      );
+    }
 
     for (Stock_Transaction__c txn : newTransactions) {
       if (!inventoriesById.containsKey(txn.Inventory__c)) {
         continue;
       }
 
-      Inventory__c inv = inventoriesById.get(txn.Inventory__c);
-      Decimal currentQty = inv.Quantity__c == null ? 0 : inv.Quantity__c;
+      Decimal currentQty = workingQuantityByInventoryId.get(txn.Inventory__c);
       Decimal txnQty = txn.Quantity__c == null ? 0 : txn.Quantity__c;
 
       if (txn.Type__c == 'In') {
         // Stock In: Increase quantity
-        inv.Quantity__c = currentQty + txnQty;
+        currentQty = currentQty + txnQty;
       } else if (txn.Type__c == 'Out') {
         // Stock Out: Decrease quantity
-        inv.Quantity__c = Math.max(0, currentQty - txnQty);
+        currentQty = Math.max(0, currentQty - txnQty);
       } else if (txn.Type__c == 'Transfer') {
         // Transfer Out: Decrease from source inventory
-        inv.Quantity__c = Math.max(0, currentQty - txnQty);
+        currentQty = Math.max(0, currentQty - txnQty);
 
         // Transfer In: Increase destination inventory if specified
-        if (txn.To_Inventory__c != null && inventoriesById.containsKey(txn.To_Inventory__c)) {
-          Inventory__c destInv = inventoriesById.get(txn.To_Inventory__c);
-          Decimal destCurrentQty = destInv.Quantity__c == null ? 0 : destInv.Quantity__c;
-          destInv.Quantity__c = destCurrentQty + txnQty;
-          inventoriesToUpdate.add(destInv);
+        if (
+          txn.To_Inventory__c != null &&
+          workingQuantityByInventoryId.containsKey(txn.To_Inventory__c)
+        ) {
+          Decimal destCurrentQty = workingQuantityByInventoryId.get(
+            txn.To_Inventory__c
+          );
+          workingQuantityByInventoryId.put(
+            txn.To_Inventory__c,
+            destCurrentQty + txnQty
+          );
+          touchedInventoryIds.add(txn.To_Inventory__c);
         }
       }
 
-      inventoriesToUpdate.add(inv);
+      workingQuantityByInventoryId.put(txn.Inventory__c, currentQty);
+      touchedInventoryIds.add(txn.Inventory__c);
+    }
+
+    List<Inventory__c> inventoriesToUpdate = new List<Inventory__c>();
+    for (Id inventoryId : touchedInventoryIds) {
+      inventoriesToUpdate.add(
+        new Inventory__c(
+          Id = inventoryId,
+          Quantity__c = workingQuantityByInventoryId.get(inventoryId)
+        )
+      );
     }
 
     if (!inventoriesToUpdate.isEmpty()) {
@@ -183,7 +235,7 @@ public with sharing class InventoryService {
     }
 
     // Update destination inventory quantities
-    List<Inventory__c> destInventoriesToUpdate = new List<Inventory__c>();
+    Map<Id, Decimal> destQtyDeltaByInventoryId = new Map<Id, Decimal>();
     for (Stock_Transaction__c txn : autoMatchTransfers) {
       if (!sourceInventoriesById.containsKey(txn.Inventory__c)) {
         continue;
@@ -194,11 +246,28 @@ public with sharing class InventoryService {
 
       if (destInventoriesByKey.containsKey(key)) {
         Inventory__c destInv = destInventoriesByKey.get(key);
-        Decimal currentQty = destInv.Quantity__c == null ? 0 : destInv.Quantity__c;
         Decimal txnQty = txn.Quantity__c == null ? 0 : txn.Quantity__c;
-        destInv.Quantity__c = currentQty + txnQty;
-        destInventoriesToUpdate.add(destInv);
+        Decimal existingDelta = destQtyDeltaByInventoryId.containsKey(destInv.Id)
+          ? destQtyDeltaByInventoryId.get(destInv.Id)
+          : 0;
+        destQtyDeltaByInventoryId.put(destInv.Id, existingDelta + txnQty);
       }
+    }
+
+    List<Inventory__c> destInventoriesToUpdate = new List<Inventory__c>();
+    for (Inventory__c destInventory : destInventoriesByKey.values()) {
+      if (!destQtyDeltaByInventoryId.containsKey(destInventory.Id)) {
+        continue;
+      }
+
+      Decimal currentQty =
+        destInventory.Quantity__c == null ? 0 : destInventory.Quantity__c;
+      destInventoriesToUpdate.add(
+        new Inventory__c(
+          Id = destInventory.Id,
+          Quantity__c = currentQty + destQtyDeltaByInventoryId.get(destInventory.Id)
+        )
+      );
     }
 
     if (!destInventoriesToUpdate.isEmpty()) {

@@ -15,8 +15,8 @@ public class InventoryServiceTest {
     // Create test product
     Product__c product = new Product__c(
       Name = 'Test Product',
-      SKU__c = 'SKU001',
-      Category__c = 'Electronics',
+      SKU__c = 'SKU-12345678',
+      Category__c = 'Finished',
       Selling_Price__c = 100,
       Cost_Price__c = 50
     );
@@ -44,8 +44,20 @@ public class InventoryServiceTest {
     InventoryService.reserveStock(reservMap);
     Test.stopTest();
 
-    inventory = [SELECT Reserved_Qty__c FROM Inventory__c WHERE Id = :inventory.Id];
-    System.assertNotEquals(null, inventory);
+    inventory = [
+      SELECT Reserved_Qty__c, Quantity__c
+      FROM Inventory__c
+      WHERE Id = :inventory.Id
+    ];
+    System.assertEquals(
+      20,
+      inventory.Reserved_Qty__c,
+      'Reservation should increment existing reserved quantity (10 + 10).'
+    );
+    System.assert(
+      inventory.Reserved_Qty__c <= inventory.Quantity__c,
+      'Reserved quantity must never exceed total quantity.'
+    );
   }
 
   @isTest
@@ -57,22 +69,28 @@ public class InventoryServiceTest {
 
   @isTest
   static void testApplyStockTransactions() {
-    Inventory__c inventory = [SELECT Id FROM Inventory__c LIMIT 1];
-
-    Stock_Transaction__c txn = new Stock_Transaction__c(
-      Inventory__c = inventory.Id,
-      Type__c = 'In',
-      Quantity__c = 50
-    );
-    insert txn;
+    Inventory__c inventory = [
+      SELECT Id, Quantity__c
+      FROM Inventory__c
+      LIMIT 1
+    ];
 
     Test.startTest();
-    List<Stock_Transaction__c> transactions = new List<Stock_Transaction__c>();
-    transactions.add(txn);
+    List<Stock_Transaction__c> transactions = new List<Stock_Transaction__c>{
+      new Stock_Transaction__c(
+        Inventory__c = inventory.Id,
+        Type__c = 'In',
+        Quantity__c = 50
+      )
+    };
     InventoryService.applyStockTransactions(transactions);
     Test.stopTest();
 
     inventory = [SELECT Quantity__c FROM Inventory__c WHERE Id = :inventory.Id];
-    System.assertNotEquals(null, inventory);
+    System.assertEquals(
+      150,
+      inventory.Quantity__c,
+      'Stock In should increase quantity by transaction amount.'
+    );
   }
 }
