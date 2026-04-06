@@ -1,0 +1,137 @@
+<template>
+  <section class="queue-shell">
+    <header class="queue-header">
+      <div>
+        <p class="eyebrow">Operations Queue</p>
+        <h2>Stock Transaction Requests</h2>
+      </div>
+      <lightning-button
+        label="Refresh"
+        icon-name="utility:refresh"
+        variant="neutral"
+        onclick={handleRefresh}
+        disabled={isLoading}
+      ></lightning-button>
+    </header>
+
+    <template if:true={errorMessage}>
+      <div class="alert alert-error" role="alert">{errorMessage}</div>
+    </template>
+
+    <div class="filter-grid">
+      <lightning-combobox
+        label="Status"
+        value={statusFilter}
+        options={statusFilterOptions}
+        onchange={handleStatusFilterChange}
+      ></lightning-combobox>
+
+      <lightning-combobox
+        label="Type"
+        value={typeFilter}
+        options={typeFilterOptions}
+        onchange={handleTypeFilterChange}
+      ></lightning-combobox>
+
+      <lightning-combobox
+        label="Warehouse"
+        value={warehouseFilter}
+        options={warehouseFilterOptions}
+        onchange={handleWarehouseFilterChange}
+      ></lightning-combobox>
+
+      <lightning-combobox
+        label="Requested By"
+        value={requesterFilter}
+        options={requesterFilterOptions}
+        onchange={handleRequesterFilterChange}
+      ></lightning-combobox>
+
+      <lightning-input
+        type="search"
+        label="Search"
+        value={searchTerm}
+        placeholder="Request no, product, reference, reason, remarks"
+        onchange={handleSearchChange}
+      ></lightning-input>
+
+      <lightning-input
+        type="date"
+        label="From date"
+        value={fromDate}
+        onchange={handleFromDateChange}
+      ></lightning-input>
+
+      <lightning-input
+        type="date"
+        label="To date"
+        value={toDate}
+        onchange={handleToDateChange}
+      ></lightning-input>
+
+      <lightning-combobox
+        label="Rows Per Page"
+        value={pageSize}
+        options={pageSizeOptions}
+        onchange={handlePageSizeChange}
+      ></lightning-combobox>
+
+      <div class="filter-actions">
+        <lightning-button
+          label="Clear Filters"
+          variant="neutral"
+          onclick={handleClearFilters}
+        ></lightning-button>
+      </div>
+    </div>
+
+    <template if:true={isLoading}>
+      <div class="loading-wrap">
+        <lightning-spinner
+          size="medium"
+          alternative-text="Loading queue"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasRows}>
+        <lightning-datatable
+          key-field="id"
+          data={displayRows}
+          columns={columns}
+          hide-checkbox-column
+          sorted-by={sortedBy}
+          sorted-direction={sortDirection}
+          onsort={handleSort}
+          onrowaction={handleRowAction}
+        ></lightning-datatable>
+        <div class="table-footer">
+          <p class="row-count">{displayCountLabel}</p>
+          <div class="pagination-controls">
+            <lightning-button
+              label="Previous"
+              variant="neutral"
+              onclick={handlePreviousPage}
+              disabled={isFirstPage}
+            ></lightning-button>
+            <span class="page-indicator">{pageIndicatorLabel}</span>
+            <lightning-button
+              label="Next"
+              variant="neutral"
+              onclick={handleNextPage}
+              disabled={isLastPage}
+            ></lightning-button>
+          </div>
+        </div>
+      </template>
+
+      <template if:false={hasRows}>
+        <div class="empty-state">
+          <h3>No requests found</h3>
+          <p>Try adjusting the filters or refresh the queue.</p>
+        </div>
+      </template>
+    </template>
+  </section>
+</template>

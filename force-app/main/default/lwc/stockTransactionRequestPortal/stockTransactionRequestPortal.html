@@ -1,0 +1,97 @@
+<template>
+  <section class="portal-shell">
+    <header class="portal-header">
+      <p class="eyebrow">Inventory Operations</p>
+      <h1>Stock Transaction Request Portal</h1>
+      <p>
+        Submit stock movement requests for manager approval. Approved requests
+        create final stock transactions automatically.
+      </p>
+    </header>
+
+    <template if:true={errorMessage}>
+      <div class="alert alert-error" role="alert">{errorMessage}</div>
+    </template>
+
+    <template if:true={successMessage}>
+      <div class="alert alert-success" role="status">{successMessage}</div>
+    </template>
+
+    <lightning-record-edit-form
+      object-api-name={objectApiName}
+      onsuccess={handleSuccess}
+      onerror={handleError}
+      onsubmit={handleSubmit}
+      class="request-form"
+    >
+      <lightning-messages></lightning-messages>
+
+      <div class="grid">
+        <lightning-combobox
+          name="requestType"
+          label="Request Type"
+          value={selectedType}
+          options={typeOptions}
+          required
+          onchange={handleTypeChange}
+        ></lightning-combobox>
+
+        <lightning-input-field
+          field-name={inventoryField}
+          required
+        ></lightning-input-field>
+
+        <lightning-input-field
+          field-name={quantityField}
+          required
+        ></lightning-input-field>
+
+        <template if:true={isStockIn}>
+          <lightning-input-field
+            field-name={sourceTypeField}
+            required
+          ></lightning-input-field>
+        </template>
+
+        <template if:true={isStockOut}>
+          <lightning-input-field
+            field-name={outReasonField}
+            required
+          ></lightning-input-field>
+        </template>
+
+        <template if:true={isStockTransfer}>
+          <lightning-input-field
+            field-name={destWarehouseField}
+            required
+          ></lightning-input-field>
+          <lightning-input-field
+            field-name={toInventoryField}
+          ></lightning-input-field>
+        </template>
+
+        <lightning-input-field
+          field-name={referenceField}
+        ></lightning-input-field>
+
+        <lightning-input-field
+          field-name={staffReasonField}
+          class="full-width"
+        ></lightning-input-field>
+      </div>
+
+      <footer class="form-actions">
+        <lightning-button
+          label="Reset"
+          variant="neutral"
+          onclick={handleReset}
+        ></lightning-button>
+        <lightning-button
+          type="submit"
+          label="Send Request"
+          variant="brand"
+        ></lightning-button>
+      </footer>
+    </lightning-record-edit-form>
+  </section>
+</template>
