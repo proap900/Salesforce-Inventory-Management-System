@@ -10,11 +10,11 @@
             OR(
                 AND(TEXT(PRIORVALUE(Status__c)) = &quot;Draft&quot;, OR(TEXT(Status__c) = &quot;Submitted&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
                 AND(TEXT(PRIORVALUE(Status__c)) = &quot;Submitted&quot;, OR(TEXT(Status__c) = &quot;Approved&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
-                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Approved&quot;, OR(TEXT(Status__c) = &quot;Received&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)),
+                    AND(TEXT(PRIORVALUE(Status__c)) = &quot;Approved&quot;, TEXT(Status__c) = &quot;Received&quot;),
                 AND(TEXT(PRIORVALUE(Status__c)) = &quot;Received&quot;, TEXT(Status__c) = &quot;Closed&quot;),
-                AND(TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;, TEXT(Status__c) = &quot;Closed&quot;)
+                    AND(TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;, TEXT(Status__c) = &quot;Cancelled&quot;)
             )
         )
     )</errorConditionFormula>
-    <errorMessage>Invalid status transition. Allowed flow: Draft → Submitted → Approved → Received → Closed (or Cancelled, then Closed).</errorMessage>
+        <errorMessage>Invalid status transition. Allowed flow: Draft → Submitted → Approved → Received → Closed, or Draft/Submitted → Cancelled. Cancelled is terminal.</errorMessage>
 </ValidationRule>

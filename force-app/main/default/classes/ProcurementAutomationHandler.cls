@@ -147,7 +147,8 @@ public with sharing class ProcurementAutomationHandler {
         if (
           parentPo.Status__c == 'Approved' ||
           parentPo.Status__c == 'Received' ||
-          parentPo.Status__c == 'Closed'
+          parentPo.Status__c == 'Closed' ||
+          parentPo.Status__c == 'Cancelled'
         ) {
           // Allow changes only to Received_Qty for stock receipt
           if (
@@ -771,7 +772,8 @@ public with sharing class ProcurementAutomationHandler {
       if (
         po.Status__c == 'Approved' ||
         po.Status__c == 'Received' ||
-        po.Status__c == 'Closed'
+        po.Status__c == 'Closed' ||
+        po.Status__c == 'Cancelled'
       ) {
         po.addError(
           'Cannot delete Purchase Order with status: ' +
@@ -807,12 +809,13 @@ public with sharing class ProcurementAutomationHandler {
         if (
           parentPo.Status__c == 'Approved' ||
           parentPo.Status__c == 'Received' ||
-          parentPo.Status__c == 'Closed'
+          parentPo.Status__c == 'Closed' ||
+          parentPo.Status__c == 'Cancelled'
         ) {
           line.addError(
             'Cannot delete PO Line Item when the parent Purchase Order has status: ' +
               parentPo.Status__c +
-              '. Line items cannot be deleted from approved or received POs.'
+              '. Line items cannot be deleted from approved, received, or cancelled POs.'
           );
         }
       }

@@ -1,0 +1,37 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>66.0</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>Workspace Record List</masterLabel>
+  <description>Reusable operational list for Orders and Purchase Orders with status actions and workspace launch.</description>
+  <targets>
+    <target>lightning__AppPage</target>
+    <target>lightning__HomePage</target>
+    <target>lightning__RecordPage</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+      <property
+        name="objectApiName"
+        type="String"
+        label="Object API Name"
+        description="Use Order__c or Purchase_Order__c"
+        default="Order__c"
+      />
+      <property
+        name="pageSize"
+        type="Integer"
+        label="Row Limit"
+        description="Number of records to load (max 200)"
+        default="60"
+      />
+      <property
+        name="cardTitle"
+        type="String"
+        label="Card Title"
+        description="Header title shown at the top of the list"
+        default="Workspace Records"
+      />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

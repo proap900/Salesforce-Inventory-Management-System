@@ -5,11 +5,31 @@
     <description>Prevents editing of Orders once they have been Fulfilled or Cancelled</description>
     <errorConditionFormula>AND(
         NOT(ISNEW()),
-        NOT(ISCHANGED(Status__c)),
         OR(
-            TEXT(PRIORVALUE(Status__c)) = &quot;Fulfilled&quot;,
-            TEXT(PRIORVALUE(Status__c)) = &quot;Partially Fulfilled&quot;,
-            TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;
+            AND(
+                OR(
+                    TEXT(PRIORVALUE(Status__c)) = &quot;Fulfilled&quot;,
+                    TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;
+                ),
+                NOT(ISCHANGED(Status__c))
+            ),
+            AND(
+                TEXT(PRIORVALUE(Status__c)) = &quot;Partially Fulfilled&quot;,
+                NOT(ISCHANGED(Status__c)),
+                OR(
+                    ISCHANGED(Name),
+                    ISCHANGED(Customer_Name__c),
+                    ISCHANGED(Customer_Email__c),
+                    ISCHANGED(Warehouse__c),
+                    ISCHANGED(Order_Date__c),
+                    ISCHANGED(Shipping_Address__c),
+                    ISCHANGED(Shipping_City__c),
+                    ISCHANGED(Shipping_State__c),
+                    ISCHANGED(Shipping_Country__c),
+                    ISCHANGED(Shipping_Postal_Code__c),
+                    ISCHANGED(Shipping_Method__c)
+                )
+            )
         )
     )</errorConditionFormula>
     <errorMessage>This Order cannot be edited because it has been Fulfilled, Partially Fulfilled, or Cancelled. To make changes, please create a new order or contact your administrator.</errorMessage>

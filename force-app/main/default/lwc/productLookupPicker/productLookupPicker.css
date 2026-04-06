@@ -1,0 +1,140 @@
+:host {
+  display: block;
+}
+
+.picker-label {
+  display: inline-block;
+  margin-bottom: 0.2rem;
+  color: #181818;
+  font-size: 0.9rem;
+  font-weight: 700;
+}
+
+.picker-combobox {
+  position: relative;
+}
+
+.picker-input {
+  position: relative;
+}
+
+.picker-input::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  border-radius: 0.6rem;
+}
+
+.picker-input :global(.slds-input) {
+  border-radius: 0.6rem;
+  min-height: 2.65rem;
+  font-size: 1rem;
+  border-width: 2px;
+}
+
+.picker-input--placeholder :global(.slds-input) {
+  color: #5c5c5c;
+}
+
+.picker-input :global(.slds-input:focus) {
+  box-shadow: 0 0 0 1px #0f2f78;
+  border-color: #0f2f78;
+}
+
+.picker-dropdown {
+  position: absolute;
+  z-index: 120;
+  left: 0;
+  right: 0;
+  margin-top: 0.3rem;
+  border: 1px solid #d8dde6;
+  border-radius: 0.8rem;
+  background: #fff;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  max-height: 22rem;
+  overflow: hidden;
+}
+
+.picker-header {
+  padding: 0.85rem 1rem 0.4rem;
+}
+
+.picker-header h3 {
+  margin: 0;
+  line-height: 1.1;
+  font-weight: 700;
+  color: #353535;
+  font-size: 1rem;
+}
+
+.picker-options {
+  margin: 0;
+  padding: 0 0 0.35rem;
+  list-style: none;
+  max-height: 14rem;
+  overflow: auto;
+}
+
+.picker-option {
+  width: 100%;
+  border: none;
+  background: transparent;
+  text-align: left;
+  padding: 0.45rem 1rem;
+  color: #2f2f2f;
+  display: flex;
+  align-items: center;
+  gap: 0.8rem;
+}
+
+.picker-option:hover {
+  background: #f6f9ff;
+}
+
+.picker-option--selected {
+  background: #eef4ff;
+  color: #0a3f94;
+  font-weight: 600;
+}
+
+.picker-option :global(.slds-icon) {
+  --slds-c-icon-color-foreground-default: #8a77de;
+}
+
+.picker-option__label {
+  font-size: 1rem;
+  line-height: 1.25;
+}
+
+.picker-empty {
+  margin: 0;
+  padding: 0.75rem 1rem;
+  color: #666;
+  font-size: 0.92rem;
+}
+
+.picker-actions {
+  border-top: 1px solid #eef1f6;
+}
+
+.picker-new {
+  width: 100%;
+  border: none;
+  background: #fff;
+  text-align: left;
+  display: flex;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 0.8rem 1rem;
+  color: #2f2f2f;
+  font-size: 1rem;
+}
+
+.picker-new:hover {
+  background: #f6f9ff;
+}
+
+.picker-new :global(.slds-icon) {
+  --slds-c-icon-color-foreground-default: #707070;
+}

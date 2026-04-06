@@ -1,0 +1,257 @@
+<template>
+  <section class="list-shell">
+    <header class="list-header">
+      <div>
+        <p class="eyebrow">Workspace operations</p>
+        <h2>{cardTitle}</h2>
+      </div>
+      <div class="header-actions">
+        <lightning-button
+          label={createButtonLabel}
+          variant="brand"
+          icon-name="utility:add"
+          onclick={handleOpenComposer}
+          disabled={isLoading}
+        ></lightning-button>
+        <lightning-button
+          label="Refresh"
+          variant="neutral"
+          icon-name="utility:refresh"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button>
+      </div>
+    </header>
+
+    <div class="filter-row">
+      <lightning-input
+        type="search"
+        label="Search"
+        value={filters.search}
+        placeholder="Search number, name, warehouse, status"
+        onchange={handleSearchChange}
+      ></lightning-input>
+      <lightning-combobox
+        label="Status"
+        value={filters.status}
+        options={statusFilterOptions}
+        onchange={handleStatusFilterChange}
+      ></lightning-combobox>
+      <lightning-combobox
+        label="Scope"
+        value={filters.scope}
+        options={scopeFilterOptions}
+        onchange={handleScopeFilterChange}
+      ></lightning-combobox>
+      <lightning-input
+        type="date"
+        label="Created from"
+        value={filters.createdFrom}
+        onchange={handleCreatedFromChange}
+      ></lightning-input>
+      <lightning-input
+        type="date"
+        label="Created to"
+        value={filters.createdTo}
+        onchange={handleCreatedToChange}
+      ></lightning-input>
+      <lightning-combobox
+        label="Sort"
+        value={filters.sortBy}
+        options={sortOptions}
+        onchange={handleSortChange}
+      ></lightning-combobox>
+      <div class="filter-actions">
+        <lightning-button
+          label="Apply"
+          variant="brand"
+          onclick={handleApplyFilters}
+          disabled={isLoading}
+        ></lightning-button>
+        <lightning-button
+          label="Clear"
+          variant="neutral"
+          onclick={handleResetFilters}
+          disabled={isLoading}
+        ></lightning-button>
+      </div>
+    </div>
+
+    <template if:true={isLoading}>
+      <div class="loading-wrap">
+        <lightning-spinner
+          size="medium"
+          alternative-text="Loading records"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:true={errorMessage}>
+      <div class="error-banner" role="alert">{errorMessage}</div>
+    </template>
+
+    <template if:true={hasRows}>
+      <div class="table-wrap">
+        <table class="records-table">
+          <thead>
+            <tr>
+              <th>{numberLabel}</th>
+              <th>{primaryLabel}</th>
+              <th>Warehouse</th>
+              <th>{dateLabel}</th>
+              <th>Created</th>
+              <th>Status</th>
+              <th>{completedLabel}</th>
+              <th>Total</th>
+              <th>Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            <template for:each={rows} for:item="row">
+              <tr
+                key={row.recordId}
+                class="record-row"
+                tabindex="0"
+                data-id={row.recordId}
+                onclick={handleRowClick}
+                onkeydown={handleRowKeyDown}
+              >
+                <td>
+                  <div class="cell-primary">{row.recordNumber}</div>
+                  <div class="cell-secondary">{row.recordName}</div>
+                </td>
+                <td>{row.primaryName}</td>
+                <td>{row.warehouseName}</td>
+                <td>{row.dateDisplay}</td>
+                <td>{row.createdDateDisplay}</td>
+                <td
+                  class="cell-status"
+                  onclick={handleStopRowNavigation}
+                  onkeydown={handleStopRowNavigation}
+                >
+                  <lightning-combobox
+                    variant="label-hidden"
+                    label="Status"
+                    value={row.status}
+                    options={row.statusOptions}
+                    data-id={row.recordId}
+                    onchange={handleStatusChange}
+                    disabled={row.isBusy}
+                  ></lightning-combobox>
+                </td>
+                <td>
+                  <div>{row.completionDisplay}</div>
+                  <lightning-progress-bar
+                    value={row.progressPercent}
+                    size="x-small"
+                  ></lightning-progress-bar>
+                  <div class="cell-secondary">{row.progressDisplay}</div>
+                </td>
+                <td>{row.amountDisplay}</td>
+                <td
+                  class="cell-actions"
+                  onclick={handleStopRowNavigation}
+                  onkeydown={handleStopRowNavigation}
+                >
+                  <div class="row-actions">
+                    <lightning-button
+                      label={row.quickActionLabel}
+                      variant="neutral"
+                      data-id={row.recordId}
+                      onclick={handleQuickComplete}
+                      disabled={row.isBusy}
+                    ></lightning-button>
+                    <template if:true={row.canOpenWorkspace}>
+                      <lightning-button
+                        label="Edit"
+                        variant="brand"
+                        data-id={row.recordId}
+                        onclick={handleOpenWorkspace}
+                        disabled={row.isBusy}
+                      ></lightning-button>
+                    </template>
+                  </div>
+                </td>
+              </tr>
+            </template>
+          </tbody>
+        </table>
+      </div>
+      <div class="pagination-row">
+        <p class="pagination-summary">{paginationSummary}</p>
+        <div class="pagination-actions">
+          <lightning-button-icon
+            icon-name="utility:chevronleft"
+            alternative-text="Previous page"
+            title="Previous page"
+            onclick={handlePreviousPage}
+            disabled={isPreviousDisabled}
+          ></lightning-button-icon>
+          <span class="pagination-text"
+            >Page {currentPage} of {totalPages}</span
+          >
+          <lightning-button-icon
+            icon-name="utility:chevronright"
+            alternative-text="Next page"
+            title="Next page"
+            onclick={handleNextPage}
+            disabled={isNextDisabled}
+          ></lightning-button-icon>
+        </div>
+      </div>
+    </template>
+
+    <template if:false={hasRows}>
+      <div class="empty-state">
+        <h3>No records found</h3>
+        <p>Try changing filters or refresh the list.</p>
+      </div>
+    </template>
+
+    <template if:true={modalState.open}>
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        class="slds-modal slds-fade-in-open slds-modal_large"
+      >
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <lightning-button-icon
+              icon-name="utility:close"
+              variant="bare-inverse"
+              alternative-text="Close"
+              class="slds-modal__close"
+              onclick={handleCloseModal}
+            ></lightning-button-icon>
+            <h2 class="slds-text-heading_medium">{modalTitle}</h2>
+          </header>
+          <div class="slds-modal__content modal-content" id="modal-content-id">
+            <template if:true={isWorkspaceModalOpen}>
+              <template if:true={isOrderMode}>
+                <c-order-workspace
+                  record-id={modalState.recordId}
+                ></c-order-workspace>
+              </template>
+              <template if:true={isPurchaseOrderMode}>
+                <c-purchase-order-workspace
+                  record-id={modalState.recordId}
+                ></c-purchase-order-workspace>
+              </template>
+            </template>
+
+            <template if:true={isComposerModalOpen}>
+              <template if:true={isOrderMode}>
+                <c-order-composer></c-order-composer>
+              </template>
+              <template if:true={isPurchaseOrderMode}>
+                <c-purchase-order-composer></c-purchase-order-composer>
+              </template>
+            </template>
+          </div>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+  </section>
+</template>

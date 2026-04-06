@@ -161,4 +161,112 @@ private class ProcurementAutomationHandlerTest {
     }
     Test.stopTest();
   }
+
+  @isTest
+  static void testCancelledPurchaseOrderCannotBeDeleted() {
+    Supplier__c supplier = [SELECT Id FROM Supplier__c LIMIT 1];
+    Warehouse__c warehouse = [SELECT Id FROM Warehouse__c LIMIT 1];
+
+    Purchase_Order__c po = new Purchase_Order__c(
+      Supplier__c = supplier.Id,
+      Warehouse__c = warehouse.Id,
+      Order_Date__c = Date.today(),
+      Expected_Date__c = Date.today().addDays(5),
+      Status__c = 'Cancelled'
+    );
+    insert po;
+
+    Test.startTest();
+    try {
+      delete po;
+      System.assert(false, 'Cancelled PO delete should be blocked.');
+    } catch (DmlException e) {
+      System.assert(
+        e.getMessage().contains('Cannot delete Purchase Order with status'),
+        'Expected delete block for cancelled PO.'
+      );
+    }
+    Test.stopTest();
+  }
+
+  @isTest
+  static void testCancelledPoLineLocksBusinessFields() {
+    Supplier__c supplier = [SELECT Id FROM Supplier__c LIMIT 1];
+    Warehouse__c warehouse = [SELECT Id FROM Warehouse__c LIMIT 1];
+    Product__c product = [SELECT Id FROM Product__c LIMIT 1];
+
+    Purchase_Order__c po = new Purchase_Order__c(
+      Supplier__c = supplier.Id,
+      Warehouse__c = warehouse.Id,
+      Order_Date__c = Date.today(),
+      Expected_Date__c = Date.today().addDays(5),
+      Status__c = 'Draft'
+    );
+    insert po;
+
+    PO_Line__c poLine = new PO_Line__c(
+      Purchase_Order__c = po.Id,
+      Product__c = product.Id,
+      Quantity__c = 10,
+      Unit_Price__c = 100
+    );
+    insert poLine;
+
+    po.Status__c = 'Cancelled';
+    update po;
+
+    poLine.Quantity__c = 12;
+
+    Test.startTest();
+    try {
+      update poLine;
+      System.assert(false, 'Cancelled PO line edits should be blocked.');
+    } catch (DmlException e) {
+      System.assert(
+        e.getMessage().contains('Cannot edit PO Line Items') ||
+          e.getMessage().contains('PO Line Items cannot be edited'),
+        'Expected PO line lock error when parent PO is cancelled.'
+      );
+    }
+    Test.stopTest();
+  }
+
+  @isTest
+  static void testCancelledPoLineCannotBeDeleted() {
+    Supplier__c supplier = [SELECT Id FROM Supplier__c LIMIT 1];
+    Warehouse__c warehouse = [SELECT Id FROM Warehouse__c LIMIT 1];
+    Product__c product = [SELECT Id FROM Product__c LIMIT 1];
+
+    Purchase_Order__c po = new Purchase_Order__c(
+      Supplier__c = supplier.Id,
+      Warehouse__c = warehouse.Id,
+      Order_Date__c = Date.today(),
+      Expected_Date__c = Date.today().addDays(5),
+      Status__c = 'Draft'
+    );
+    insert po;
+
+    PO_Line__c poLine = new PO_Line__c(
+      Purchase_Order__c = po.Id,
+      Product__c = product.Id,
+      Quantity__c = 10,
+      Unit_Price__c = 100
+    );
+    insert poLine;
+
+    po.Status__c = 'Cancelled';
+    update po;
+
+    Test.startTest();
+    try {
+      delete poLine;
+      System.assert(false, 'Cancelled PO line delete should be blocked.');
+    } catch (DmlException e) {
+      System.assert(
+        e.getMessage().contains('Cannot delete PO Line Item'),
+        'Expected PO line delete error when parent PO is cancelled.'
+      );
+    }
+    Test.stopTest();
+  }
 }

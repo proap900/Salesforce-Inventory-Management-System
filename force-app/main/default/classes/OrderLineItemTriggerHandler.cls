@@ -43,15 +43,22 @@ public with sharing class OrderLineItemTriggerHandler {
     );
 
     for (Order_Line_Item__c lineItem : lineItems) {
-      if (
-        lineItem.Product__c == null ||
-        !productsById.containsKey(lineItem.Product__c)
-      ) {
+      if (lineItem.Product__c == null || !productsById.containsKey(lineItem.Product__c)) {
         continue;
       }
 
-      lineItem.Unit_Price__c = productsById.get(lineItem.Product__c)
-        .Selling_Price__c;
+      if (oldMap != null) {
+        Order_Line_Item__c oldLineItem = oldMap.get(lineItem.Id);
+        if (
+          oldLineItem != null &&
+          oldLineItem.Product__c == lineItem.Product__c &&
+          lineItem.Unit_Price__c == oldLineItem.Unit_Price__c
+        ) {
+          continue;
+        }
+      }
+
+      lineItem.Unit_Price__c = productsById.get(lineItem.Product__c).Selling_Price__c;
     }
   }
 

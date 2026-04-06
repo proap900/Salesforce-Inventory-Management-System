@@ -1,0 +1,346 @@
+<template>
+  <section class="workspace-shell">
+    <template if:true={isLoading}>
+      <div class="loading-overlay">
+        <lightning-spinner
+          alternative-text="Loading order composer"
+          size="medium"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:true={hasData}>
+      <header class="record-header">
+        <div class="record-title">
+          <p class="eyebrow">Order composer</p>
+          <h1>Create order</h1>
+          <p class="record-subtitle">
+            Build a customer order with shipping details and line items.
+          </p>
+        </div>
+        <div class="record-actions">
+          <lightning-button
+            label="Reset"
+            variant="neutral"
+            onclick={handleReset}
+            disabled={isSaving}
+          ></lightning-button>
+          <lightning-button
+            label="Create order"
+            variant="brand"
+            onclick={handleSave}
+            disabled={isSaving}
+          ></lightning-button>
+        </div>
+      </header>
+
+      <template if:true={errorMessage}>
+        <div class="alert alert--error" role="alert">{errorMessage}</div>
+      </template>
+
+      <div class="summary-strip" aria-label="Order summary">
+        <template for:each={summaryCards} for:item="card">
+          <article class="summary-card" key={card.label}>
+            <span>{card.label}</span>
+            <strong>{card.value}</strong>
+            <p class="summary-card__detail">{card.detail}</p>
+          </article>
+        </template>
+      </div>
+
+      <section class="panel panel--header">
+        <div class="panel-header panel-header--tight">
+          <div>
+            <p class="panel-eyebrow">Header</p>
+            <h2>Order details</h2>
+          </div>
+          <span class="panel-hint"
+            >Shipping address is captured here for fulfillment and
+            invoicing.</span
+          >
+        </div>
+
+        <div class="field-grid field-grid--single-row">
+          <lightning-input
+            type="text"
+            label="Customer name"
+            required
+            value={headerState.customerName}
+            data-field="customerName"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-input
+            type="email"
+            label="Customer email"
+            value={headerState.customerEmail}
+            data-field="customerEmail"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-combobox
+            label="Warehouse"
+            placeholder="Select warehouse"
+            required
+            value={headerState.warehouseId}
+            options={warehouseOptions}
+            data-field="warehouseId"
+            onchange={handleHeaderChange}
+          ></lightning-combobox>
+          <lightning-input
+            type="date"
+            label="Order date"
+            required
+            value={headerState.orderDate}
+            data-field="orderDate"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-combobox
+            label="Shipping method"
+            required
+            value={headerState.shippingMethod}
+            options={shippingMethodOptions}
+            data-field="shippingMethod"
+            onchange={handleHeaderChange}
+          ></lightning-combobox>
+          <lightning-combobox
+            label="Status"
+            required
+            value={headerState.status}
+            options={statusOptions}
+            data-field="status"
+            onchange={handleHeaderChange}
+          ></lightning-combobox>
+          <lightning-input
+            type="text"
+            label="Shipping address"
+            value={headerState.shippingAddress}
+            data-field="shippingAddress"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-input
+            type="text"
+            label="City"
+            value={headerState.shippingCity}
+            data-field="shippingCity"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-input
+            type="text"
+            label="State/Province"
+            value={headerState.shippingState}
+            data-field="shippingState"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-input
+            type="text"
+            label="Country"
+            value={headerState.shippingCountry}
+            data-field="shippingCountry"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+          <lightning-input
+            type="text"
+            label="Postal code"
+            value={headerState.shippingPostalCode}
+            data-field="shippingPostalCode"
+            onchange={handleHeaderChange}
+          ></lightning-input>
+        </div>
+      </section>
+
+      <section class="panel panel--lines">
+        <div class="panel-header panel-header--spaced">
+          <div>
+            <p class="panel-eyebrow">Lines</p>
+            <h2>Order line items</h2>
+          </div>
+          <lightning-button
+            icon-name="utility:add"
+            label="Add line"
+            variant="neutral"
+            onclick={addLineItem}
+          ></lightning-button>
+        </div>
+
+        <template if:false={isCompactLayout}>
+          <div class="line-table" role="table" aria-label="Order line items">
+            <div class="line-table__header" role="row">
+              <span>#</span>
+              <span>Product</span>
+              <span>Quantity</span>
+              <span>Unit price</span>
+              <span>Line total</span>
+              <span></span>
+            </div>
+            <template for:each={lineRows} for:item="lineItem">
+              <article
+                class="line-table__row"
+                key={lineItem.lineKey}
+                role="row"
+              >
+                <span class="line-index">{lineItem.lineNumber}</span>
+                <div class="line-product-cell">
+                  <c-product-lookup-picker
+                    label="Product"
+                    hide-label
+                    placeholder="Choose product"
+                    required
+                    hide-add-new
+                    value={lineItem.productId}
+                    options={productSelectionOptions}
+                    line-key={lineItem.lineKey}
+                    onpickerfocus={handleProductPickerFocus}
+                    onvaluechange={handleProductPickerChange}
+                  ></c-product-lookup-picker>
+                  <p class="line-meta">
+                    <template if:true={lineItem.productSku}
+                      >{lineItem.productSku}</template
+                    >
+                    <template if:true={lineItem.unitOfMeasure}>
+                      <span>{lineItem.unitOfMeasure}</span>
+                    </template>
+                    <template if:true={lineItem.helperText}>
+                      <span>{lineItem.helperText}</span>
+                    </template>
+                    <template if:true={lineItem.hasStockMessage}>
+                      <span class={lineItem.stockClassName}
+                        >{lineItem.stockMessage}</span
+                      >
+                    </template>
+                  </p>
+                </div>
+                <lightning-input
+                  type="number"
+                  label="Quantity"
+                  variant="label-hidden"
+                  min="1"
+                  step="1"
+                  required
+                  value={lineItem.quantity}
+                  data-key={lineItem.lineKey}
+                  data-field="quantity"
+                  onchange={handleLineChange}
+                ></lightning-input>
+                <span>{lineItem.unitPriceValue}</span>
+                <strong class="line-total">{lineItem.lineTotalDisplay}</strong>
+                <lightning-button-icon
+                  icon-name="utility:delete"
+                  alternative-text="Remove line"
+                  title="Remove line"
+                  variant="bare"
+                  data-key={lineItem.lineKey}
+                  onclick={removeLineItem}
+                ></lightning-button-icon>
+              </article>
+            </template>
+          </div>
+        </template>
+
+        <template if:true={isCompactLayout}>
+          <div class="card-stack">
+            <template for:each={lineRows} for:item="lineItem">
+              <article class="line-card" key={lineItem.lineKey}>
+                <div class="line-card__header">
+                  <div>
+                    <p class="line-card__eyebrow">Line {lineItem.lineNumber}</p>
+                    <h3>{lineItem.cardTitle}</h3>
+                  </div>
+                  <lightning-button-icon
+                    icon-name="utility:delete"
+                    alternative-text="Remove line"
+                    title="Remove line"
+                    variant="bare"
+                    data-key={lineItem.lineKey}
+                    onclick={removeLineItem}
+                  ></lightning-button-icon>
+                </div>
+
+                <c-product-lookup-picker
+                  label="Product"
+                  placeholder="Choose product"
+                  required
+                  hide-add-new
+                  value={lineItem.productId}
+                  options={productSelectionOptions}
+                  line-key={lineItem.lineKey}
+                  onpickerfocus={handleProductPickerFocus}
+                  onvaluechange={handleProductPickerChange}
+                ></c-product-lookup-picker>
+
+                <div class="card-fields">
+                  <lightning-input
+                    type="number"
+                    label="Quantity"
+                    min="1"
+                    step="1"
+                    required
+                    value={lineItem.quantity}
+                    data-key={lineItem.lineKey}
+                    data-field="quantity"
+                    onchange={handleLineChange}
+                  ></lightning-input>
+                  <div class="line-card__summary">
+                    <div>
+                      <span>Unit price</span>
+                      <strong>{lineItem.unitPriceValue}</strong>
+                    </div>
+                    <div>
+                      <span>Line total</span>
+                      <strong>{lineItem.lineTotalDisplay}</strong>
+                    </div>
+                  </div>
+                </div>
+
+                <p class="line-meta line-meta--stacked">
+                  <template if:true={lineItem.productSku}
+                    >{lineItem.productSku}</template
+                  >
+                  <template if:true={lineItem.unitOfMeasure}>
+                    <span>{lineItem.unitOfMeasure}</span>
+                  </template>
+                  <template if:true={lineItem.helperText}>
+                    <span>{lineItem.helperText}</span>
+                  </template>
+                  <template if:true={lineItem.hasStockMessage}>
+                    <span class={lineItem.stockClassName}
+                      >{lineItem.stockMessage}</span
+                    >
+                  </template>
+                </p>
+              </article>
+            </template>
+          </div>
+        </template>
+      </section>
+
+      <footer class="action-bar">
+        <div>
+          <p>
+            Orders default to Draft and can be confirmed before fulfillment
+            starts.
+          </p>
+        </div>
+        <div class="action-bar__buttons">
+          <lightning-button
+            label="Reset"
+            variant="neutral"
+            onclick={handleReset}
+            disabled={isSaving}
+          ></lightning-button>
+          <lightning-button
+            label="Create order"
+            variant="brand"
+            onclick={handleSave}
+            disabled={isSaving}
+          ></lightning-button>
+        </div>
+      </footer>
+    </template>
+
+    <template if:false={hasData}>
+      <div class="empty-state">
+        <h2>Order composer unavailable</h2>
+        <p>Load this component on a Lightning page to create new orders.</p>
+      </div>
+    </template>
+  </section>
+</template>

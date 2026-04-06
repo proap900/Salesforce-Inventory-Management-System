@@ -12,6 +12,19 @@
             TEXT(PRIORVALUE(Status__c)) = &quot;Cancelled&quot;
         ),
         NOT(ISCHANGED(Status__c))
+        ,
+        OR(
+            ISCHANGED(Name),
+            ISCHANGED(Supplier__c),
+            ISCHANGED(Warehouse__c),
+            ISCHANGED(Order_Date__c),
+            ISCHANGED(Expected_Date__c),
+            ISCHANGED(PO_Number__c),
+            ISCHANGED(Total_Ordered_Qty__c),
+            ISCHANGED(Total_Amount__c),
+            ISCHANGED(Approved_By__c),
+            ISCHANGED(Approved_Date__c)
+        )
     )</errorConditionFormula>
-    <errorMessage>Only status updates are allowed once the Purchase Order reaches Approved/Received/Cancelled/Closed. Other fields are locked.</errorMessage>
+    <errorMessage>Only status updates and receipt-driven total updates are allowed once the Purchase Order reaches Approved/Received/Cancelled/Closed. Other fields are locked.</errorMessage>
 </ValidationRule>

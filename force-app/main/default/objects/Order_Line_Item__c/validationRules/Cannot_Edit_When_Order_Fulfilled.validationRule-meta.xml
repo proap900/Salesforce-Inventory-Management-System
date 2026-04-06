@@ -7,8 +7,11 @@
         NOT(ISNEW()),
         OR(
             TEXT(Order__r.Status__c) = &quot;Fulfilled&quot;,
-            TEXT(Order__r.Status__c) = &quot;Partially Fulfilled&quot;,
-            TEXT(Order__r.Status__c) = &quot;Cancelled&quot;
+            TEXT(Order__r.Status__c) = &quot;Cancelled&quot;,
+            AND(
+                TEXT(Order__r.Status__c) = &quot;Partially Fulfilled&quot;,
+                NOT(ISCHANGED(Shipped_Qty__c))
+            )
         )
     )</errorConditionFormula>
     <errorMessage>Order Line Items cannot be edited after the Order has been Fulfilled, Partially Fulfilled, or Cancelled. To make changes, please create a new order or contact your administrator.</errorMessage>

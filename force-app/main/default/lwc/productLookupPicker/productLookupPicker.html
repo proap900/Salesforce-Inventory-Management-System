@@ -1,0 +1,78 @@
+<template>
+  <div class={comboboxClass} onkeydown={handleKeyDown}>
+    <template if:false={hideLabel}>
+      <label class="picker-label">{label}{requiredIndicator}</label>
+    </template>
+
+    <div class={inputClass}>
+      <lightning-input
+        type="search"
+        variant="label-hidden"
+        label="Search products"
+        placeholder={searchPlaceholder}
+        value={inputValue}
+        disabled={disabled}
+        onclick={handleInputClick}
+        onfocus={handleInputFocus}
+        onblur={handleInputBlur}
+        oninput={handleSearchInput}
+      ></lightning-input>
+    </div>
+
+    <template if:true={isOpen}>
+      <section
+        class="picker-dropdown"
+        role="listbox"
+        onmousedown={handleDropdownMouseDown}
+        onmouseup={handleDropdownMouseUp}
+      >
+        <div class="picker-header">
+          <h3>{listHeading}</h3>
+        </div>
+
+        <template if:true={hasFilteredOptions}>
+          <ul class="picker-options">
+            <template for:each={filteredOptions} for:item="option">
+              <li key={option.value}>
+                <button
+                  class={option.optionClass}
+                  type="button"
+                  data-value={option.value}
+                  onclick={handleOptionClick}
+                >
+                  <lightning-icon
+                    icon-name="utility:desktop"
+                    size="x-small"
+                    alternative-text="Product"
+                  ></lightning-icon>
+                  <span class="picker-option__label">{option.label}</span>
+                </button>
+              </li>
+            </template>
+          </ul>
+        </template>
+
+        <template if:false={hasFilteredOptions}>
+          <p class="picker-empty">{noResultsMessage}</p>
+        </template>
+
+        <template if:false={hideAddNew}>
+          <div class="picker-actions">
+            <button
+              class="picker-new"
+              type="button"
+              onclick={handleAddNewClick}
+            >
+              <lightning-icon
+                icon-name="utility:add"
+                size="x-small"
+                alternative-text="New"
+              ></lightning-icon>
+              <span>{addButtonLabel}</span>
+            </button>
+          </div>
+        </template>
+      </section>
+    </template>
+  </div>
+</template>
