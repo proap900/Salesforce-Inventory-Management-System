@@ -1,0 +1,66 @@
+<template>
+  <section class="dashboard-shell">
+    <header class="dashboard-header">
+      <div>
+        <p class="eyebrow">Manager Console</p>
+        <h1>{resolvedPageLabel}</h1>
+        <template if:true={resolvedSubLabel}>
+          <p class="subtitle">{resolvedSubLabel}</p>
+        </template>
+      </div>
+      <div class="header-meta">
+        <p class="last-updated">{lastUpdatedLabel}</p>
+        <lightning-button
+          label="Refresh"
+          icon-name="utility:refresh"
+          variant="neutral"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button>
+      </div>
+    </header>
+
+    <template if:true={errorMessage}>
+      <div class="alert alert-error" role="alert">{errorMessage}</div>
+    </template>
+
+    <template if:true={isLoading}>
+      <div class="loading-wrap">
+        <lightning-spinner
+          size="medium"
+          alternative-text="Loading manager dashboard"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasData}>
+        <c-manager-dashboard-metrics
+          cards={metricCards}
+        ></c-manager-dashboard-metrics>
+
+        <div class="dashboard-grid">
+          <c-manager-dashboard-alerts
+            alerts={alertCards}
+            low-stock-items={lowStockItems}
+          ></c-manager-dashboard-alerts>
+
+          <c-manager-dashboard-activity
+            pending-requests={pendingRequests}
+            recent-transactions={recentTransactions}
+          ></c-manager-dashboard-activity>
+        </div>
+      </template>
+
+      <template if:false={hasData}>
+        <div class="empty-state">
+          <h2>No operational data available</h2>
+          <p>
+            Once inventory and requests exist, the dashboard will surface live
+            metrics here.
+          </p>
+        </div>
+      </template>
+    </template>
+  </section>
+</template>

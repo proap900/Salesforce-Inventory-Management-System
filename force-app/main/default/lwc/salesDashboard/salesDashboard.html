@@ -1,0 +1,371 @@
+<template>
+  <section class="dashboard-shell">
+    <header class="hero">
+      <div class="hero-copy">
+        <p class="eyebrow">Sales Console</p>
+        <h1>{resolvedPageLabel}</h1>
+        <p class="subtitle">{resolvedSubLabel}</p>
+        <p class="scope">{scopeLabel}</p>
+      </div>
+      <div class="hero-actions">
+        <lightning-button-icon
+          icon-name="utility:refresh"
+          variant="bare"
+          alternative-text="Refresh dashboard"
+          title="Refresh"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button-icon>
+      </div>
+    </header>
+
+    <div class="filter-bar">
+      <lightning-combobox
+        label="Period"
+        value={selectedPeriodKey}
+        options={periodOptions}
+        onchange={handlePeriodChange}
+      ></lightning-combobox>
+      <lightning-combobox
+        label="Warehouse"
+        value={selectedWarehouseId}
+        options={warehouseFilterOptions}
+        onchange={handleWarehouseChange}
+      ></lightning-combobox>
+      <div class="filter-meta">
+        <p class="last-updated">{lastUpdatedLabel}</p>
+      </div>
+    </div>
+
+    <template if:true={errorMessage}>
+      <div class="alert alert-error" role="alert">{errorMessage}</div>
+    </template>
+
+    <template if:true={isLoading}>
+      <div class="loading-wrap">
+        <lightning-spinner
+          size="medium"
+          alternative-text="Loading sales dashboard"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <template if:true={hasData}>
+        <section class="metric-grid">
+          <template for:each={metricCards} for:item="card">
+            <article key={card.label} class={card.className}>
+              <div class="metric-icon-wrap">
+                <lightning-icon
+                  icon-name={card.iconName}
+                  size="small"
+                  alternative-text={card.label}
+                ></lightning-icon>
+              </div>
+              <div class="metric-copy">
+                <p class="metric-label">{card.label}</p>
+                <p class="metric-value">{card.value}</p>
+                <p class="metric-detail">{card.detail}</p>
+              </div>
+            </article>
+          </template>
+        </section>
+
+        <section class="chart-grid">
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Sales mix</p>
+                <h2>Order pipeline</h2>
+              </div>
+              <div class="chart-kpi">
+                <span class="chart-kpi-value"
+                  >{orderPipelineChart.totalDisplay}</span
+                >
+                <span class="chart-kpi-label">orders</span>
+              </div>
+            </div>
+            <div class="chart-layout">
+              <div class="donut-chart" style={orderPipelineChart.ringStyle}>
+                <div class="donut-chart__inner">
+                  <span class="donut-chart__value"
+                    >{orderPipelineChart.totalDisplay}</span
+                  >
+                  <span class="donut-chart__label">Orders</span>
+                </div>
+              </div>
+              <div class="chart-legend">
+                <template
+                  for:each={orderPipelineChart.segments}
+                  for:item="segment"
+                >
+                  <div key={segment.label} class="chart-legend__item">
+                    <div class="chart-legend__row">
+                      <span class="chart-legend__label">{segment.label}</span>
+                      <span class="chart-legend__value"
+                        >{segment.countDisplay}</span
+                      >
+                    </div>
+                    <div class="chart-legend__bar">
+                      <span
+                        class="chart-legend__fill"
+                        style={segment.barStyle}
+                      ></span>
+                    </div>
+                    <div class="chart-legend__meta">
+                      {segment.percentDisplay}
+                    </div>
+                  </div>
+                </template>
+              </div>
+            </div>
+          </article>
+
+          <article class="panel chart-panel">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Revenue recovery</p>
+                <h2>Booked, billed, collected</h2>
+              </div>
+              <div class="chart-kpi">
+                <span class="chart-kpi-value">{recoveryChart.baseDisplay}</span>
+                <span class="chart-kpi-label">booked value</span>
+              </div>
+            </div>
+            <div class="recovery-chart">
+              <template for:each={recoveryChart.series} for:item="item">
+                <div key={item.label} class="recovery-chart__item">
+                  <div class="recovery-chart__row">
+                    <span class="recovery-chart__label">{item.label}</span>
+                    <span class="recovery-chart__value"
+                      >{item.valueDisplay}</span
+                    >
+                  </div>
+                  <div class="recovery-chart__bar">
+                    <span
+                      class="recovery-chart__fill"
+                      style={item.barStyle}
+                    ></span>
+                  </div>
+                  <div class="recovery-chart__meta">
+                    {item.shareDisplay} of booked value
+                  </div>
+                </div>
+              </template>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-grid panel-grid--four">
+          <article class="panel panel--scroll panel--summary">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Sales mix</p>
+                <h2>Order status</h2>
+              </div>
+            </div>
+            <div class="bucket-list">
+              <template for:each={orderStatusBuckets} for:item="bucket">
+                <div key={bucket.label} class="bucket-item">
+                  <div class="bucket-row">
+                    <span class="bucket-label">{bucket.label}</span>
+                    <span class={bucket.toneClass}>{bucket.countDisplay}</span>
+                  </div>
+                  <div class="bucket-bar">
+                    <span class="bucket-fill" style={bucket.barStyle}></span>
+                  </div>
+                  <div class="bucket-meta">
+                    <span>{bucket.percentDisplay}</span>
+                    <span>{bucket.totalDisplay}</span>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </article>
+
+          <article class="panel panel--scroll panel--summary">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Sales mix</p>
+                <h2>Fulfillment status</h2>
+              </div>
+            </div>
+            <div class="bucket-list">
+              <template for:each={fulfillmentStatusBuckets} for:item="bucket">
+                <div key={bucket.label} class="bucket-item">
+                  <div class="bucket-row">
+                    <span class="bucket-label">{bucket.label}</span>
+                    <span class={bucket.toneClass}>{bucket.countDisplay}</span>
+                  </div>
+                  <div class="bucket-bar">
+                    <span class="bucket-fill" style={bucket.barStyle}></span>
+                  </div>
+                  <div class="bucket-meta">
+                    <span>{bucket.percentDisplay}</span>
+                    <span>{bucket.totalDisplay}</span>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </article>
+
+          <article class="panel panel--scroll panel--summary">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Billing</p>
+                <h2>Invoice status</h2>
+              </div>
+            </div>
+            <div class="bucket-list">
+              <template for:each={invoiceStatusBuckets} for:item="bucket">
+                <div key={bucket.label} class="bucket-item">
+                  <div class="bucket-row">
+                    <span class="bucket-label">{bucket.label}</span>
+                    <span class={bucket.toneClass}>{bucket.countDisplay}</span>
+                  </div>
+                  <div class="bucket-bar">
+                    <span class="bucket-fill" style={bucket.barStyle}></span>
+                  </div>
+                  <div class="bucket-meta">
+                    <span>{bucket.percentDisplay}</span>
+                    <span>{bucket.totalDisplay}</span>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </article>
+
+          <article class="panel panel--scroll panel--priority">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Urgent</p>
+                <h2>Priority watchlist</h2>
+              </div>
+            </div>
+            <div class="priority-list">
+              <template for:each={priorityItems} for:item="item">
+                <article key={item.title} class={item.severityClass}>
+                  <div class="priority-head">
+                    <span class="priority-count">{item.countDisplay}</span>
+                    <span class="priority-title">{item.title}</span>
+                  </div>
+                  <p class="priority-message">{item.message}</p>
+                </article>
+              </template>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-grid panel-grid--two">
+          <article class="panel panel--span-2 panel--scroll panel--wide">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Customers</p>
+                <h2>Top accounts</h2>
+              </div>
+            </div>
+            <div class="customer-list">
+              <template for:each={topCustomers} for:item="customer">
+                <div key={customer.customerName} class="customer-item">
+                  <div class="customer-rank">{customer.rank}</div>
+                  <div class="customer-copy">
+                    <div class="customer-row">
+                      <span class="customer-name">{customer.customerName}</span>
+                      <span class="customer-value"
+                        >{customer.totalValueDisplay}</span
+                      >
+                    </div>
+                    <div class="customer-bar">
+                      <span
+                        class="customer-fill"
+                        style={customer.shareStyle}
+                      ></span>
+                    </div>
+                    <div class="customer-meta">
+                      <span>{customer.orderCountDisplay} orders</span>
+                      <span>Avg {customer.averageOrderValueDisplay}</span>
+                    </div>
+                  </div>
+                </div>
+              </template>
+            </div>
+          </article>
+        </section>
+
+        <section class="panel-grid panel-grid--two">
+          <article class="panel panel--scroll panel--activity">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Activity</p>
+                <h2>Recent orders</h2>
+              </div>
+            </div>
+            <div class="activity-list">
+              <template for:each={recentOrders} for:item="item">
+                <article key={item.recordId} class="activity-item">
+                  <div class="activity-copy">
+                    <a href={item.recordUrl} class="activity-link"
+                      >{item.recordNumber}</a
+                    >
+                    <p class="activity-primary">{item.primaryText}</p>
+                    <p class="activity-secondary">{item.secondaryText}</p>
+                    <p class="activity-detail">{item.detailText}</p>
+                  </div>
+                  <div class="activity-meta-wrap">
+                    <span class={item.toneClass}>{item.status}</span>
+                    <p class="activity-amount">{item.amountDisplay}</p>
+                    <p class="activity-date">
+                      {item.dateLabel}: {item.dateDisplay}
+                    </p>
+                    <span class="activity-flag">{item.flagLabel}</span>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </article>
+
+          <article class="panel panel--scroll panel--activity">
+            <div class="panel-header">
+              <div>
+                <p class="panel-eyebrow">Billing</p>
+                <h2>Recent invoices</h2>
+              </div>
+            </div>
+            <div class="activity-list">
+              <template for:each={recentInvoices} for:item="item">
+                <article key={item.recordId} class="activity-item">
+                  <div class="activity-copy">
+                    <a href={item.recordUrl} class="activity-link"
+                      >{item.recordNumber}</a
+                    >
+                    <p class="activity-primary">{item.primaryText}</p>
+                    <p class="activity-secondary">{item.secondaryText}</p>
+                    <p class="activity-detail">{item.detailText}</p>
+                  </div>
+                  <div class="activity-meta-wrap">
+                    <span class={item.toneClass}>{item.status}</span>
+                    <p class="activity-amount">{item.amountDisplay}</p>
+                    <p class="activity-date">
+                      {item.dateLabel}: {item.dateDisplay}
+                    </p>
+                    <span class="activity-flag">{item.flagLabel}</span>
+                  </div>
+                </article>
+              </template>
+            </div>
+          </article>
+        </section>
+      </template>
+
+      <template if:false={hasData}>
+        <div class="empty-state">
+          <h2>No sales data available</h2>
+          <p>
+            Once orders and invoices exist for the selected scope, the dashboard
+            will surface live sales metrics here.
+          </p>
+        </div>
+      </template>
+    </template>
+  </section>
+</template>

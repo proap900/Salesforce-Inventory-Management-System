@@ -1,0 +1,50 @@
+<template>
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <p class="panel-eyebrow">Operational Activity</p>
+        <h2>Requests and transactions</h2>
+      </div>
+    </div>
+
+    <lightning-tabset variant="scoped">
+      <lightning-tab label={pendingTabLabel}>
+        <div class="tab-body">
+          <template if:true={hasPendingRequests}>
+            <lightning-datatable
+              key-field="recordId"
+              data={pendingRequests}
+              columns={pendingColumns}
+              hide-checkbox-column
+            ></lightning-datatable>
+          </template>
+
+          <template if:false={hasPendingRequests}>
+            <div class="empty-copy">
+              No submitted requests are waiting for a manager decision.
+            </div>
+          </template>
+        </div>
+      </lightning-tab>
+
+      <lightning-tab label={transactionTabLabel}>
+        <div class="tab-body">
+          <template if:true={hasRecentTransactions}>
+            <lightning-datatable
+              key-field="recordId"
+              data={recentTransactions}
+              columns={transactionColumns}
+              hide-checkbox-column
+            ></lightning-datatable>
+          </template>
+
+          <template if:false={hasRecentTransactions}>
+            <div class="empty-copy">
+              No stock transactions have been recorded yet.
+            </div>
+          </template>
+        </div>
+      </lightning-tab>
+    </lightning-tabset>
+  </section>
+</template>

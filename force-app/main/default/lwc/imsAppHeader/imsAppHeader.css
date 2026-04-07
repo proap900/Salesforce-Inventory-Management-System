@@ -1,0 +1,43 @@
+:host {
+  display: block;
+}
+
+.ims-header {
+  border: 1px solid rgba(20, 34, 56, 0.1);
+  border-radius: 0.9rem;
+  background: linear-gradient(135deg, #ffffff 0%, #f6faff 100%);
+  padding: 1rem 1.15rem;
+  box-shadow: 0 10px 20px rgba(20, 34, 56, 0.05);
+}
+
+.ims-header__eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.72rem;
+  font-weight: 700;
+  color: #5d6e84;
+}
+
+.ims-header__title {
+  margin: 0.25rem 0 0;
+  color: #13263f;
+  font-size: 1.35rem;
+  line-height: 1.2;
+}
+
+.ims-header__subtext {
+  margin: 0.35rem 0 0;
+  color: #4f6178;
+  font-size: 0.86rem;
+}
+
+@media (max-width: 768px) {
+  .ims-header {
+    padding: 0.9rem 1rem;
+  }
+
+  .ims-header__title {
+    font-size: 1.15rem;
+  }
+}

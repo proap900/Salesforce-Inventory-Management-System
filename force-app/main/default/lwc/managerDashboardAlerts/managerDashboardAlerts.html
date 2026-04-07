@@ -1,0 +1,55 @@
+<template>
+  <section class="panel">
+    <div class="panel-header">
+      <div>
+        <p class="panel-eyebrow">Operational Alerts</p>
+        <h2>What needs attention</h2>
+      </div>
+      <p class="panel-count">{alerts.length} active</p>
+    </div>
+
+    <template if:true={hasAlerts}>
+      <div class="alert-list">
+        <template for:each={alerts} for:item="alert">
+          <article key={alert.id} class={alert.className}>
+            <div class="alert-main">
+              <span class={alert.badgeClass}>{alert.severity}</span>
+              <div>
+                <h3>{alert.title}</h3>
+                <p>{alert.message}</p>
+              </div>
+            </div>
+          </article>
+        </template>
+      </div>
+    </template>
+
+    <template if:false={hasAlerts}>
+      <div class="empty-copy">
+        No active alerts. Operations are within the expected range.
+      </div>
+    </template>
+
+    <div class="table-card">
+      <div class="table-card-header">
+        <h3>Low stock watchlist</h3>
+        <p>{lowStockItems.length} records</p>
+      </div>
+
+      <template if:true={hasLowStockItems}>
+        <lightning-datatable
+          key-field="recordId"
+          data={lowStockItems}
+          columns={lowStockColumns}
+          hide-checkbox-column
+        ></lightning-datatable>
+      </template>
+
+      <template if:false={hasLowStockItems}>
+        <div class="empty-copy">
+          No inventory records are currently below reorder level.
+        </div>
+      </template>
+    </div>
+  </section>
+</template>

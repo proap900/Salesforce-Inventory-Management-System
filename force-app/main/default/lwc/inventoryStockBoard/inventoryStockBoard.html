@@ -1,0 +1,142 @@
+<template>
+  <section class="board-shell">
+    <header class="board-header">
+      <div>
+        <p class="eyebrow">Inventory Monitor</p>
+        <h1>{resolvedPageLabel}</h1>
+        <template if:true={resolvedSubLabel}>
+          <p class="subtitle">{resolvedSubLabel}</p>
+        </template>
+      </div>
+      <div class="header-meta">
+        <p class="last-updated">{lastUpdatedLabel}</p>
+        <lightning-button
+          label="Reset Filters"
+          variant="neutral"
+          onclick={handleResetFilters}
+          disabled={isLoading}
+        ></lightning-button>
+        <lightning-button-icon
+          icon-name="utility:refresh"
+          variant="border-filled"
+          alternative-text="Refresh inventory list"
+          onclick={handleRefresh}
+          disabled={isLoading}
+        ></lightning-button-icon>
+      </div>
+    </header>
+
+    <template if:true={errorMessage}>
+      <div class="alert alert-error" role="alert">{errorMessage}</div>
+    </template>
+
+    <section class="filters-panel" aria-label="Inventory filters">
+      <div class="filters-grid">
+        <lightning-combobox
+          name="warehouse"
+          label="Warehouse"
+          value={selectedWarehouseId}
+          options={warehouseOptionsWithAll}
+          onchange={handleWarehouseChange}
+        ></lightning-combobox>
+        <lightning-combobox
+          name="product"
+          label="Product"
+          value={selectedProductId}
+          options={productOptionsWithAll}
+          onchange={handleProductChange}
+        ></lightning-combobox>
+        <lightning-combobox
+          name="stockView"
+          label="Stock View"
+          value={selectedStockView}
+          options={stockViewOptions}
+          onchange={handleStockViewChange}
+        ></lightning-combobox>
+        <lightning-input
+          name="searchTerm"
+          type="search"
+          label="Search"
+          value={searchTerm}
+          onchange={handleSearchChange}
+          placeholder="Inventory, product, warehouse, location"
+        ></lightning-input>
+      </div>
+      <p class="filter-hint">
+        Select a product to show its inventory rows. If the selected product has
+        no inventory, a no-inventory row is shown.
+      </p>
+    </section>
+
+    <template if:true={isLoading}>
+      <div class="loading-wrap">
+        <lightning-spinner
+          size="medium"
+          alternative-text="Loading inventories"
+        ></lightning-spinner>
+      </div>
+    </template>
+
+    <template if:false={isLoading}>
+      <section class="summary-grid" aria-label="Inventory summary">
+        <template for:each={summaryCards} for:item="card">
+          <article key={card.label} class={card.className}>
+            <p class="summary-label">{card.label}</p>
+            <p class="summary-value">{card.value}</p>
+            <p class="summary-detail">{card.detail}</p>
+          </article>
+        </template>
+      </section>
+
+      <section class="table-shell">
+        <div class="table-header">
+          <div>
+            <h2>Inventory Records</h2>
+            <p>{filteredCountLabel}</p>
+          </div>
+        </div>
+
+        <template if:true={hasRows}>
+          <lightning-datatable
+            key-field="rowKey"
+            data={paginatedRows}
+            columns={columns}
+            hide-checkbox-column
+            onrowaction={handleRowAction}
+          ></lightning-datatable>
+
+          <template if:true={hasPagination}>
+            <div class="pagination-bar">
+              <p class="pagination-label">{pageRangeLabel}</p>
+              <div class="pagination-actions">
+                <lightning-button
+                  label="Previous"
+                  variant="neutral"
+                  onclick={handlePreviousPage}
+                  disabled={isFirstPage}
+                ></lightning-button>
+                <span class="pagination-page">{pageIndicatorLabel}</span>
+                <lightning-button
+                  label="Next"
+                  variant="neutral"
+                  onclick={handleNextPage}
+                  disabled={isLastPage}
+                ></lightning-button>
+              </div>
+            </div>
+          </template>
+        </template>
+
+        <template if:false={hasRows}>
+          <div class="empty-state">
+            <h3>No inventory rows match the current filters</h3>
+            <p>
+              Change the warehouse, product, or stock view to see matching
+              inventory records.
+            </p>
+          </div>
+        </template>
+      </section>
+    </template>
+  </section>
+</template>

@@ -1,0 +1,11 @@
+<template>
+  <section class="ims-header" role="banner">
+    <div class="ims-header__text">
+      <p class="ims-header__eyebrow">Inventory Management System</p>
+      <h1 class="ims-header__title">{resolvedPageLabel}</h1>
+      <template if:true={resolvedSubLabel}>
+        <p class="ims-header__subtext">{resolvedSubLabel}</p>
+      </template>
+    </div>
+  </section>
+</template>

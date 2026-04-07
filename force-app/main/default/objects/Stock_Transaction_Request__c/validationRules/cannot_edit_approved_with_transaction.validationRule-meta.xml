@@ -5,6 +5,7 @@
     <errorConditionFormula>AND(
     NOT(ISNEW()),
     NOT(ISCHANGED(Approval_Status__c)),
+    NOT(ISCHANGED(Stock_Transaction__c)),
     TEXT(PRIORVALUE(Approval_Status__c)) = &quot;Approved&quot;,
     NOT(ISBLANK(Stock_Transaction__c))
 )</errorConditionFormula>

@@ -1,0 +1,22 @@
+<template>
+  <section class="metrics-grid" aria-label="Manager dashboard metrics">
+    <template for:each={cards} for:item="card">
+      <article key={card.label} class={card.className}>
+        <div class="metric-icon-wrap">
+          <template if:true={card.iconName}>
+            <lightning-icon
+              icon-name={card.iconName}
+              size="small"
+              alternative-text={card.label}
+            ></lightning-icon>
+          </template>
+        </div>
+        <div class="metric-copy">
+          <p class="metric-label">{card.label}</p>
+          <p class="metric-value">{card.value}</p>
+          <p class="metric-detail">{card.detail}</p>
+        </div>
+      </article>
+    </template>
+  </section>
+</template>

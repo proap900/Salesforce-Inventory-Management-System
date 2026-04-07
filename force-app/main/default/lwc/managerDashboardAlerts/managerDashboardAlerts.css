@@ -1,0 +1,137 @@
+:host {
+  display: block;
+}
+
+.panel {
+  border: 1px solid rgba(20, 34, 56, 0.1);
+  border-radius: 0.95rem;
+  background: #ffffff;
+  padding: 1rem;
+  box-shadow: 0 8px 18px rgba(20, 34, 56, 0.05);
+}
+
+.panel-header,
+.table-card-header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: 0.75rem;
+}
+
+.panel-eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: #5d6e84;
+}
+
+.panel h2,
+.table-card h3 {
+  margin: 0.1rem 0 0;
+  color: #13263f;
+  font-size: 1rem;
+}
+
+.panel-count,
+.table-card-header p {
+  margin: 0;
+  color: #5d6e84;
+  font-size: 0.8rem;
+}
+
+.alert-list {
+  margin-top: 0.9rem;
+  display: grid;
+  gap: 0.7rem;
+}
+
+.alert-card {
+  border-radius: 0.8rem;
+  border: 1px solid rgba(20, 34, 56, 0.08);
+  padding: 0.8rem 0.85rem;
+  background: #fbfcfe;
+}
+
+.alert-card--warning {
+  background: rgba(255, 248, 238, 0.95);
+  border-color: rgba(217, 130, 43, 0.2);
+}
+
+.alert-card--critical {
+  background: rgba(255, 243, 243, 0.95);
+  border-color: rgba(184, 32, 32, 0.2);
+}
+
+.alert-card--info {
+  background: rgba(239, 246, 255, 0.95);
+  border-color: rgba(31, 111, 235, 0.18);
+}
+
+.alert-main {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.75rem;
+}
+
+.alert-main h3 {
+  margin: 0;
+  font-size: 0.92rem;
+  color: #13263f;
+}
+
+.alert-main p {
+  margin: 0.2rem 0 0;
+  color: #4f6178;
+  font-size: 0.84rem;
+}
+
+.severity-pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-width: 5rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  text-transform: uppercase;
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: #ffffff;
+}
+
+.severity-pill--warning {
+  background: #d9822b;
+}
+
+.severity-pill--critical {
+  background: #b82020;
+}
+
+.severity-pill--info {
+  background: #1f6feb;
+}
+
+.table-card {
+  margin-top: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid rgba(20, 34, 56, 0.08);
+}
+
+.empty-copy {
+  margin-top: 0.75rem;
+  border: 1px dashed rgba(93, 110, 132, 0.25);
+  border-radius: 0.75rem;
+  background: #fbfcfe;
+  color: #5d6e84;
+  padding: 0.8rem 0.85rem;
+  font-size: 0.85rem;
+}
+
+@media (max-width: 960px) {
+  .panel-header,
+  .table-card-header {
+    flex-direction: column;
+  }
+}

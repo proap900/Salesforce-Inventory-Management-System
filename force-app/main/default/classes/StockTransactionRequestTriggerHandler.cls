@@ -76,8 +76,45 @@ public with sharing class StockTransactionRequestTriggerHandler {
       return;
     }
 
-    List<Stock_Transaction__c> transactionsToCreate = new List<Stock_Transaction__c>();
+    Set<Id> approvedRequestIds = new Set<Id>();
     for (Stock_Transaction_Request__c requestRecord : approvedRequests) {
+      approvedRequestIds.add(requestRecord.Id);
+    }
+
+    List<Stock_Transaction_Request__c> fullApprovedRequests = [
+      SELECT
+        Id,
+        Type__c,
+        Inventory__c,
+        Dest_Warehouse__c,
+        To_Inventory__c,
+        Quantity__c,
+        Reference__c,
+        Staff_Reason__c,
+        Manager_Remarks__c,
+        Approved_By__c
+      FROM Stock_Transaction_Request__c
+      WHERE Id IN :approvedRequestIds
+      ORDER BY CreatedDate ASC
+    ];
+
+    Set<Id> sourceInventoryIds = new Set<Id>();
+    for (Stock_Transaction_Request__c requestRecord : fullApprovedRequests) {
+      if (requestRecord.Inventory__c != null) {
+        sourceInventoryIds.add(requestRecord.Inventory__c);
+      }
+    }
+
+    Map<Id, Inventory__c> sourceInventoryById = sourceInventoryIds.isEmpty()
+      ? new Map<Id, Inventory__c>()
+      : new Map<Id, Inventory__c>([
+        SELECT Id, Warehouse__c
+        FROM Inventory__c
+        WHERE Id IN :sourceInventoryIds
+      ]);
+
+    List<Stock_Transaction__c> transactionsToCreate = new List<Stock_Transaction__c>();
+    for (Stock_Transaction_Request__c requestRecord : fullApprovedRequests) {
       String referenceNote =
         'Ref: ' +
         (String.isBlank(requestRecord.Reference__c)
@@ -112,6 +149,10 @@ public with sharing class StockTransactionRequestTriggerHandler {
 
       // For Transfer type transactions, populate destination fields
       if (requestRecord.Type__c == 'Transfer') {
+          Inventory__c sourceInventory = sourceInventoryById.get(requestRecord.Inventory__c);
+          newTxn.Source_Warehouse__c = sourceInventory == null
+            ? null
+            : sourceInventory.Warehouse__c;
         newTxn.Dest_Warehouse__c = requestRecord.Dest_Warehouse__c;
         newTxn.To_Inventory__c = requestRecord.To_Inventory__c;
         newTxn.Transaction_Date__c = System.now();
@@ -125,10 +166,10 @@ public with sharing class StockTransactionRequestTriggerHandler {
     insert transactionsToCreate;
 
     List<Stock_Transaction_Request__c> requestUpdates = new List<Stock_Transaction_Request__c>();
-    for (Integer i = 0; i < approvedRequests.size(); i++) {
+      for (Integer i = 0; i < fullApprovedRequests.size(); i++) {
       requestUpdates.add(
         new Stock_Transaction_Request__c(
-          Id = approvedRequests[i].Id,
+            Id = fullApprovedRequests[i].Id,
           Stock_Transaction__c = transactionsToCreate[i].Id
         )
       );

@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<LightningComponentBundle xmlns="http://soap.sforce.com/2006/04/metadata">
+  <apiVersion>66.0</apiVersion>
+  <isExposed>true</isExposed>
+  <masterLabel>Manager Dashboard</masterLabel>
+  <description>Operational dashboard for inventory managers.</description>
+  <targets>
+    <target>lightning__AppPage</target>
+    <target>lightning__HomePage</target>
+    <target>lightning__RecordPage</target>
+  </targets>
+  <targetConfigs>
+    <targetConfig targets="lightning__AppPage,lightning__HomePage,lightning__RecordPage">
+      <property
+        name="pageLabel"
+        type="String"
+        label="Page Label"
+        description="Main title shown in the dashboard header"
+        default="Manager Dashboard"
+      />
+      <property
+        name="subLabel"
+        type="String"
+        label="Sub Label"
+        description="Optional helper text shown below the page label"
+        default="Live inventory, requests, and stock movement at a glance."
+      />
+    </targetConfig>
+  </targetConfigs>
+</LightningComponentBundle>

@@ -1,0 +1,154 @@
+<template>
+  <section class="decision-shell">
+    <header class="decision-header">
+      <div>
+        <p class="eyebrow">Manager Console</p>
+        <h2>Stock Transaction Decision Portal</h2>
+      </div>
+      <lightning-button
+        label="Refresh"
+        icon-name="utility:refresh"
+        variant="neutral"
+        onclick={handleRefresh}
+        disabled={isLoading}
+      ></lightning-button>
+    </header>
+
+    <template if:true={errorMessage}>
+      <div class="alert alert-error" role="alert">{errorMessage}</div>
+    </template>
+
+    <template if:false={canDecide}>
+      <div class="alert alert-error" role="alert">
+        You do not have manager access to approve or reject transaction
+        requests.
+      </div>
+    </template>
+
+    <template if:true={canDecide}>
+      <div class="filter-grid">
+        <lightning-combobox
+          label="Type"
+          value={typeFilter}
+          options={typeFilterOptions}
+          onchange={handleTypeFilterChange}
+        ></lightning-combobox>
+
+        <lightning-input
+          type="search"
+          label="Search"
+          value={searchTerm}
+          placeholder="Request no, product, reference, requester"
+          onchange={handleSearchChange}
+        ></lightning-input>
+
+        <div class="filter-actions">
+          <lightning-button
+            label="Clear"
+            variant="neutral"
+            onclick={handleClearFilters}
+          ></lightning-button>
+        </div>
+      </div>
+
+      <template if:true={isLoading}>
+        <div class="loading-wrap">
+          <lightning-spinner
+            size="medium"
+            alternative-text="Loading manager portal"
+          ></lightning-spinner>
+        </div>
+      </template>
+
+      <template if:false={isLoading}>
+        <template if:true={hasRows}>
+          <lightning-datatable
+            key-field="id"
+            data={paginatedRows}
+            columns={columns}
+            hide-checkbox-column
+            sorted-by={sortedBy}
+            sorted-direction={sortDirection}
+            onsort={handleSort}
+            onrowaction={handleRowAction}
+          ></lightning-datatable>
+
+          <template if:true={hasPagination}>
+            <div class="pagination-bar">
+              <p class="pagination-label">{displayCountLabel}</p>
+              <div class="pagination-actions">
+                <lightning-button
+                  label="Previous"
+                  variant="neutral"
+                  onclick={handlePreviousPage}
+                  disabled={isFirstPage}
+                ></lightning-button>
+                <span class="pagination-page">{pageIndicatorLabel}</span>
+                <lightning-button
+                  label="Next"
+                  variant="neutral"
+                  onclick={handleNextPage}
+                  disabled={isLastPage}
+                ></lightning-button>
+              </div>
+            </div>
+          </template>
+        </template>
+
+        <template if:false={hasRows}>
+          <div class="empty-state">
+            <h3>No submitted requests found</h3>
+            <p>All queued requests are already processed.</p>
+          </div>
+        </template>
+      </template>
+    </template>
+
+    <template if:true={isDecisionModalOpen}>
+      <section
+        role="dialog"
+        tabindex="-1"
+        aria-modal="true"
+        aria-labelledby="decision-modal-heading"
+        class="slds-modal slds-fade-in-open"
+      >
+        <div class="slds-modal__container">
+          <header class="slds-modal__header">
+            <h2
+              id="decision-modal-heading"
+              class="slds-modal__title slds-hyphenate"
+            >
+              {decisionModalTitle}
+            </h2>
+          </header>
+          <div class="slds-modal__content slds-p-around_medium">
+            <p class="modal-context">{decisionContextLabel}</p>
+            <lightning-textarea
+              label="Manager Remarks"
+              value={decisionRemarks}
+              maxlength="500"
+              required
+              onchange={handleRemarksChange}
+            ></lightning-textarea>
+          </div>
+          <footer class="slds-modal__footer">
+            <lightning-button
+              label="Cancel"
+              variant="neutral"
+              onclick={closeDecisionModal}
+              disabled={isSubmittingDecision}
+            ></lightning-button>
+            <lightning-button
+              label="Submit Decision"
+              variant="brand"
+              onclick={submitDecision}
+              disabled={isSubmittingDecision}
+              class="slds-m-left_small"
+            ></lightning-button>
+          </footer>
+        </div>
+      </section>
+      <div class="slds-backdrop slds-backdrop_open"></div>
+    </template>
+  </section>
+</template>
