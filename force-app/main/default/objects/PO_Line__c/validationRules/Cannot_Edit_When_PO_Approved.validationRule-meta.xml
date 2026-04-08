@@ -18,5 +18,5 @@
             ISCHANGED(Name)
         )
     )</errorConditionFormula>
-        <errorMessage>PO Line Items cannot be edited after the Purchase Order is Approved, Received, Closed, or Cancelled. Only the Received Quantity can be updated during stock receipt.</errorMessage>
+    <errorMessage>PO Line Items cannot be edited after the Purchase Order is Approved, Received, Closed, or Cancelled. Only the Received Quantity can be updated during stock receipt.</errorMessage>
 </ValidationRule>

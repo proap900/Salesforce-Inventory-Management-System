@@ -4,7 +4,6 @@
     <deleteConstraint>SetNull</deleteConstraint>
     <label>Order</label>
     <referenceTo>Order__c</referenceTo>
-    <relationshipLabel>Invoices</relationshipLabel>
     <relationshipName>Invoices</relationshipName>
     <required>false</required>
     <trackTrending>false</trackTrending>

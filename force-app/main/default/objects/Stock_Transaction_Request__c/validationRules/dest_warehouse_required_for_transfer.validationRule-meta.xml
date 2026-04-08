@@ -3,7 +3,7 @@
     <fullName>dest_warehouse_required_for_transfer</fullName>
     <active>true</active>
     <errorConditionFormula>AND(
-    ISPICKVAL(Type__c, "Transfer"),
+    ISPICKVAL(Type__c, &quot;Transfer&quot;),
     ISBLANK(Dest_Warehouse__c)
 )</errorConditionFormula>
     <errorMessage>Destination Warehouse is mandatory for transfer requests.</errorMessage>

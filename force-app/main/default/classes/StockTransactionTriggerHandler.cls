@@ -131,4 +131,3 @@ public with sharing class StockTransactionTriggerHandler {
     return String.valueOf(productId) + '#' + String.valueOf(warehouseId);
   }
 }
-

@@ -4,14 +4,6 @@
         <application>Inventory_Management_System</application>
         <visible>true</visible>
     </applicationVisibilities>
-    <classAccesses>
-        <apexClass>IMSExperienceController</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
-    <classAccesses>
-        <apexClass>IMSUiController</apexClass>
-        <enabled>true</enabled>
-    </classAccesses>
     <description>Full IMS administrative access for system administrators across all IMS objects, tabs, and operations.</description>
     <hasActivationRequired>false</hasActivationRequired>
     <label>IMS Admin Full Access</label>
@@ -125,25 +117,6 @@
         <viewAllFields>true</viewAllFields>
         <viewAllRecords>true</viewAllRecords>
     </objectPermissions>
-    <tabSettings>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>IMS_Navigation_Hub</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>IMS_Procurement_Hub</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>IMS_Sales_Home</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
-    <tabSettings>
-        <tab>IMS_Warehouse_Home</tab>
-        <visibility>Visible</visibility>
-    </tabSettings>
     <tabSettings>
         <tab>Inventory__c</tab>
         <visibility>Visible</visibility>

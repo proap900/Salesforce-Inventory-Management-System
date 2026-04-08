@@ -3,5 +3,5 @@
     <fullName>All_Invoices</fullName>
     <columns>NAME</columns>
     <filterScope>Everything</filterScope>
-    <label>All Invoices</label>
+    <label>All Receipts</label>
 </ListView>

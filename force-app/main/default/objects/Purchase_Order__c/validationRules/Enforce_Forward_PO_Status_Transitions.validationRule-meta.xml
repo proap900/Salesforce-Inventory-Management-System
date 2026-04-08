@@ -16,5 +16,5 @@
             )
         )
     )</errorConditionFormula>
-        <errorMessage>Invalid status transition. Allowed flow: Draft → Submitted → Approved → Received → Closed, or Draft/Submitted → Cancelled. Cancelled is terminal.</errorMessage>
+    <errorMessage>Invalid status transition. Allowed flow: Draft → Submitted → Approved → Received → Closed, or Draft/Submitted → Cancelled. Cancelled is terminal.</errorMessage>
 </ValidationRule>

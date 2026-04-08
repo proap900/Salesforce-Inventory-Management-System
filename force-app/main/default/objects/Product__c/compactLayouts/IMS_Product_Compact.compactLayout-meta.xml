@@ -4,6 +4,11 @@
     <fields>Name</fields>
     <fields>SKU__c</fields>
     <fields>Category__c</fields>
+    <fields>Unit_of_Measure__c</fields>
+    <fields>Margin__c</fields>
+    <fields>Is_Active__c</fields>
+    <fields>Cost_Price__c</fields>
     <fields>Selling_Price__c</fields>
+    <fields>CreatedById</fields>
     <label>IMS Product Compact</label>
 </CompactLayout>

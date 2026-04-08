@@ -155,12 +155,12 @@
     <enableSharing>true</enableSharing>
     <enableStreamingApi>true</enableStreamingApi>
     <externalSharingModel>Private</externalSharingModel>
-    <label>Invoice</label>
+    <label>Receipt</label>
     <nameField>
         <label>Invoice Name</label>
         <type>Text</type>
     </nameField>
-    <pluralLabel>Invoices</pluralLabel>
+    <pluralLabel>Receipts</pluralLabel>
     <searchLayouts></searchLayouts>
     <sharingModel>ReadWrite</sharingModel>
     <visibility>Public</visibility>
